@@ -2,15 +2,23 @@
 
 **Avoin kansalais-, tutkimus- ja uudistumisprojekti. Rakennetaan tulevaisuutta yhdessä.**
 
-Tämä repositorio sisältää projektin julkisen etusivun: [suomi2050.github.io](https://suomi2050.github.io/).
+Tämä repositorio sisältää projektin julkisen sivuston: **[suomi2050.fi](https://suomi2050.fi/)**.
+
+### Aloita tästä
+
+1. **[Tutustu alueisiin](https://suomi2050.fi/karkihankkeet/alueet/)** – Kaakkois-, Järvi- ja Pohjois-Suomen maantiede, historia, väestö ja tuotanto.
+2. **[Lue kärkihankkeet](https://suomi2050.fi/karkihankkeet/)** – tavoitteet, kartat, laskurit ja näytön tasot.
+3. **[Ota kantaa](https://suomi2050.fi/aanestys/)** – yhdeksän kysymystä, kolme hanketta. Tulokset ovat avoimia.
+
+Kaikki aineisto on luonnosta: toteutus- tai rahoituspäätöksiä ei ole tehty, eikä mainittuja toimijoita ole vahvistettu kumppaneiksi.
 
 SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). [Kärkihankkeiden valmisteluaineisto](https://suomi2050.fi/karkihankkeet/) sisältää TTT:n lähtöaineiston, kartat, laskurit ja tavoitteet. Alkuperäinen ehdotusaineisto on arkistoitu [TTT:n muutoshistoriaan](https://github.com/tilastomuuttujat/TTT/tree/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/). TTT rajautuu rakennemuutosten tutkimukseen.
 
 ## Valmistelualusta 0.3
 
 - [Kärkihankkeiden aineisto](https://suomi2050.fi/karkihankkeet/) – ylläpito tässä repossa
-- [Valmistelupöytä](https://suomi2050.github.io/valmistelu/)
-- [Perustamiskirjan luonnos 0.5](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.github.io/valmistelu/perustamiskirja.html)
+- [Valmistelupöytä](https://suomi2050.fi/valmistelu/)
+- [Perustamiskirjan luonnos 0.5](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.fi/valmistelu/perustamiskirja.html)
 - [Kehityspolku](ROADMAP.md)
 - [Tutkimusohjelma](tutkimus/README.md)
 - [Osaamisverkosto](osallistujat/README.md)
@@ -34,7 +42,7 @@ Jos tiedostossa tai sen yhteydessä mainitaan toinen lisenssi, sitä noudatetaan
 
 **Mitä sinun pitää tehdä:** Mainitse lähde, esimerkiksi näin:
 
-> Lähde: SUOMI 2050 -projekti, https://suomi2050.github.io/ (CC BY 4.0)
+> Lähde: SUOMI 2050 -projekti, https://suomi2050.fi/ (CC BY 4.0)
 
 Kerro myös, jos olet muokannut sisältöä.
 
