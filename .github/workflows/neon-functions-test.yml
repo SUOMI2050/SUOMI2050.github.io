@@ -1,0 +1,117 @@
+name: Neon Functions - testihaara
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/neon-functions-test.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suomi2050-neon-functions-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEON_PROJECT_ID: long-thunder-69174194
+      TEST_BRANCH: functions-test
+      MAIL_DELIVERY_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and unit tests
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm run build
+          npm test
+          npm install -g neon@9.26.0
+      - name: Prepare isolated Neon branch and deploy
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          SUOMI2050_ADMIN_EMAIL: ${{ secrets.SUOMI2050_ADMIN_EMAIL || 'workspace-test@example.invalid' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "$NEON_API_KEY" ]; then
+            echo "::error::NEON_API_KEY repository secret is missing"
+            exit 1
+          fi
+          # Never publish CLI output: generated database and storage credentials
+          # may appear in it, and Actions logs are public for this repository.
+          log="$(mktemp)"
+          trap 'rm -f "$log" .env.local' EXIT
+          safe() {
+            local label="$1"; shift
+            if ! "$@" >"$log" 2>&1; then
+              echo "::error::$label failed"
+              if grep -qiE '401|unauthorized|unauthenticated|not signed in' "$log"; then echo 'Category: authentication'; 
+              elif grep -qiE '403|forbidden|permission' "$log"; then echo 'Category: permissions';
+              elif grep -qiE '404|not found' "$log"; then echo 'Category: resource not found';
+              elif grep -qiE 'quota|limit|upgrade|plan' "$log"; then echo 'Category: quota or plan';
+              elif grep -qiE 'bundle|build|module' "$log"; then echo 'Category: bundle or build';
+              else echo 'Category: other CLI or connection error'; fi
+              exit 1
+            fi
+            echo "$label: OK"
+          }
+          safe "List branches (authorization)" neon branches list --project-id "$NEON_PROJECT_ID" --output json
+          if ! node -e 'const x=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const rows=Array.isArray(x)?x:x.branches;if(!Array.isArray(rows))process.exit(2);process.exit(rows.some(b=>b.name===process.env.TEST_BRANCH)?0:1)' "$log"; then
+            expires="$(date -u -d '+7 days' +%Y-%m-%dT%H:%M:%SZ)"
+            safe "Create schema-only test branch" neon branches create --project-id "$NEON_PROJECT_ID" --parent production --name "$TEST_BRANCH" --schema-only --expires-at "$expires" --no-secrets
+          fi
+          safe "Pull test Postgres credentials" neon env pull --project-id "$NEON_PROJECT_ID" --branch "$TEST_BRANCH" --file .env.local --services postgres
+          node --env-file=.env.local --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          import {readFileSync} from 'node:fs';
+          const {Client}=createRequire(new URL('./backend/package.json',import.meta.url))('pg');
+          const url=process.env.DATABASE_URL_UNPOOLED;
+          if(!url) process.exit(1);
+          const client=new Client({connectionString:url.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
+          try {
+            await client.connect();
+            for(const f of ['001-workspace.sql','002-collaboration.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+            await client.query('BEGIN');
+            await client.query("INSERT INTO suomi2050_private.members(user_id,email) VALUES ('ci-smoke','ci@example.invalid') ON CONFLICT DO NOTHING");
+            const res=await client.query("SELECT role FROM suomi2050_private.members WHERE user_id='ci-smoke'");
+            if(res.rows[0]?.role!=='pending') throw Error('unexpected default role');
+            await client.query('ROLLBACK');
+            console.log('Frankfurt Postgres: migrations and rolled-back read/write verified');
+          } catch { console.error('Test branch SQL migration or query failed'); process.exitCode=1; }
+          finally { await client.end().catch(()=>{}); }
+          JS
+          safe "Plan test deployment" neon config plan --project-id "$NEON_PROJECT_ID" --branch "$TEST_BRANCH" --env .env.local
+          safe "Deploy test Functions" neon deploy --project-id "$NEON_PROJECT_ID" --branch "$TEST_BRANCH" --env .env.local --no-env-pull -y
+          safe "Pull test service configuration" neon env pull --project-id "$NEON_PROJECT_ID" --branch "$TEST_BRANCH" --file .env.local --services functions,realtime,object-storage
+          safe "Deploy with Realtime configuration" neon deploy --project-id "$NEON_PROJECT_ID" --branch "$TEST_BRANCH" --env .env.local --no-env-pull -y
+          node --env-file=.env.local --input-type=module <<'JS'
+          const id=process.env.NEON_BRANCH_ID,suffix=process.env.NEON_FUNCTION_HOST_SUFFIX;
+          if(!/^br-[a-z0-9-]+$/.test(id??'')||!/^\.?compute\.[a-z0-9.-]+\.neon\.tech$/.test(suffix??'')) {console.error('Function host configuration unavailable');process.exit(1);}
+          const host=(slug)=>'https://'+id+'-'+slug+(suffix.startsWith('.')?'':'.')+suffix;
+          async function check(slug,path,status,method='GET',body){
+            const r=await fetch(host(slug)+path,{method,body,headers:body?{'Content-Type':'application/json'}:{},signal:AbortSignal.timeout(90000)});
+            if(r.status!==status)throw Error(slug+' '+path+' expected '+status+' got '+r.status);
+            if(path==='/api/health'){const data=await r.json();if(data.service!==slug||data.status!=='ok')throw Error('Incorrect health response');}
+            console.log(slug+' '+path+' HTTP '+r.status);
+          }
+          try{
+            await check('tyotila','/api/health',200);
+            await check('tyotila','/api/drafts',401);
+            await check('kirjautumisposti','/api/health',200);
+            await check('kirjautumisposti','/api/admin/mail-test',401,'POST','{}');
+            await check('kirjautumisposti','/api/webhooks/neon-auth',401,'POST','{}');
+            console.log('Test Functions URLs: '+host('tyotila')+' '+host('kirjautumisposti'));
+          }catch(e){console.error('Function smoke test failed: '+e.message);process.exit(1);}
+          JS
+          echo "Test only. Production Auth and webhook settings were not changed."
