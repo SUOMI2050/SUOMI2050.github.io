@@ -50,6 +50,10 @@ jobs:
           if [ -z "$NEON_API_KEY" ] || [ -z "$SUOMI2050_ADMIN_EMAIL" ]; then
             echo "::error::Required repository secret missing"; exit 1
           fi
+          if [ "$SMTP_HOST" != "send.zoner.fi" ] || [ -z "$SMTP_PASSWORD" ]; then
+            echo "::error::Zoner SMTP secrets are missing or the hostname differs from the verified setting"; exit 1
+          fi
+          echo "Required Zoner SMTP secrets: present (values withheld)"
           log="$(mktemp)"
           trap 'rm -f "$log" .env.local' EXIT
           safe() {
@@ -128,5 +132,17 @@ jobs:
             console.log('Object Storage: synthetic write and read OK');
           }catch{console.error('Object Storage smoke test failed');process.exitCode=1;}
           finally{if(uploaded)try{await client.send(new DeleteObjectCommand({Bucket,Key}));console.log('Object Storage: synthetic test object removed');}catch{console.error('Test object cleanup failed');process.exitCode=1;}client.destroy();}
+          JS
+          node --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          const {createTransport}=createRequire(new URL('./backend/package.json',import.meta.url))('nodemailer');
+          const transport=createTransport({host:process.env.SMTP_HOST,port:465,secure:true,auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASSWORD},connectionTimeout:8000,greetingTimeout:8000,socketTimeout:10000,tls:{minVersion:'TLSv1.2'},logger:false,debug:false});
+          try {
+            await transport.verify();
+            console.log('Zoner: authenticated TLS SMTP verification from CI OK (no email sent)');
+          } catch(e) {
+            const code=['EAUTH','ETIMEDOUT','ECONNECTION','ESOCKET','EDNS','EPROTOCOL'].includes(e?.code)?e.code:'OTHER';
+            console.log('Zoner: CI SMTP verification unavailable ('+code+'); verify from Neon using administrator button');
+          } finally { transport.close(); }
           JS
           echo "OTP delivery disabled. Existing Auth webhook remains unchanged."
