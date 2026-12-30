@@ -145,19 +145,25 @@ h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.2rem,4.6vw,3.6re
 .region p{color:var(--muted);font-size:.97rem}
 .note{margin-top:22px;font-size:.88rem;color:var(--muted)}
 .note a{color:var(--aurora)}
-/* pipeline */
-.pipe{margin-top:70px;position:relative}
-.pipe ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:0;counter-reset:s;position:relative}
-.pipe ol::before{content:"";position:absolute;left:6%;right:6%;top:27px;height:2px;background:var(--line)}
-.pipe .prog{position:absolute;left:6%;top:27px;height:2px;width:0;background:linear-gradient(90deg,var(--aurora2),var(--aurora),var(--sun));transition:width 2.4s cubic-bezier(.3,.7,.2,1)}
-.pipe.in .prog{width:88%}
-.pipe li{counter-increment:s;text-align:center;padding:0 6px;position:relative}
-.pipe li::before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:var(--night);border:1.5px solid rgba(234,242,245,.25);font-family:Fraunces,serif;font-size:1.2rem;position:relative;z-index:1;transition:border-color .4s,background .4s,color .4s}
-.pipe.in li::before{border-color:var(--aurora);color:var(--aurora)}
-.pipe.in li:last-child::before{background:var(--sun);border-color:var(--sun);color:var(--night)}
-.pipe li b{display:block;font-size:.95rem;font-weight:600;margin-bottom:4px}
-.pipe li span{font-size:.8rem;color:var(--muted);line-height:1.4;display:block}
-.pipe.in li:nth-child(1)::before{transition-delay:.1s}.pipe.in li:nth-child(2)::before{transition-delay:.4s}.pipe.in li:nth-child(3)::before{transition-delay:.7s}.pipe.in li:nth-child(4)::before{transition-delay:1s}.pipe.in li:nth-child(5)::before{transition-delay:1.3s}.pipe.in li:nth-child(6)::before{transition-delay:1.6s}.pipe.in li:nth-child(7)::before{transition-delay:1.9s}.pipe.in li:nth-child(8)::before{transition-delay:2.2s}
+/* path: ideasta vaikutukseen */
+.path{margin-top:64px;display:grid;grid-template-columns:5fr auto 3fr;gap:0;align-items:stretch}
+.phase{border-radius:22px;padding:30px 30px 26px;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.path.in .phase{opacity:1;transform:none}.path.in .p2{transition-delay:.5s}
+.p1{background:linear-gradient(160deg,#123a39,#0e2a2f);border:1px solid rgba(127,224,196,.35)}
+.p2{background:rgba(242,195,107,.06);border:1.5px dashed rgba(242,195,107,.55)}
+.ph-head{padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.ph-head b{display:block;font-size:1.12rem;font-weight:600}
+.ph-head span{font-size:.88rem;color:var(--muted)}
+.p2 .ph-head b{color:var(--sun)}
+.phase ol{list-style:none;display:grid;gap:16px}
+.phase li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center}
+.phase li i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.05rem;border:1.5px solid var(--aurora);color:var(--aurora)}
+.p2 li i{border:1.5px dashed var(--sun);color:var(--sun)}
+.phase li b{display:block;font-size:1rem;font-weight:600;line-height:1.3}
+.phase li span{font-size:.86rem;color:var(--muted);line-height:1.4;display:block}
+.gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:180px;padding:0 14px;text-align:center;color:var(--ink)}
+.gate svg{width:30px;height:30px;color:var(--sun)}
+.gate b{font-size:.86rem;font-weight:600;line-height:1.35;text-wrap:balance}
 /* principles */
 .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:64px}
 .pr{background:var(--night);padding:40px 38px;display:grid;grid-template-columns:44px 1fr;gap:20px;transition:background .3s}
@@ -188,12 +194,7 @@ footer .lic{max-width:520px}
   .region-list{grid-template-columns:1fr}
   .atlas-grid{gap:0}.atlas-text{display:contents}.atlas-map{order:1;margin-top:10px}.panel{order:2;min-height:0;margin-top:34px}.fin{max-width:290px}.dots{margin-top:22px}
   .cards{grid-template-columns:1fr}
-  .pipe ol{grid-template-columns:1fr;gap:22px;text-align:left}
-  .pipe ol::before{left:27px;right:auto;top:10px;bottom:10px;width:2px;height:auto}
-  .pipe .prog{display:none}
-  .pipe li{display:grid;grid-template-columns:56px 1fr;gap:0 18px;text-align:left;padding:0;align-items:center}
-  .pipe li::before{margin:0;grid-row:span 2}
-  .pipe li b{align-self:end;margin:0}.pipe li span{align-self:start}
+  .path{grid-template-columns:1fr}.gate{width:auto;padding:22px 0}.gate svg{transform:rotate(90deg)}.phase{padding:24px 22px}
   .principles{grid-template-columns:1fr}
   .ways{grid-template-columns:1fr 1fr}
   section{padding:96px 0}
@@ -301,20 +302,28 @@ footer .lic{max-width:520px}
 <section id="eteneminen">
   <div class="wrap">
     <div class="eyebrow reveal">Ideasta vaikutukseen</div>
-    <h2 class="reveal d1">Kokeillaan pienesti. Mitataan rehellisesti. Laajennetaan vain se, mikä toimii.</h2>
-    <p class="intro reveal d2">Jokainen ehdotus kulkee saman avoimen polun. Perusteet, päätökset ja hylkäykset kirjataan näkyviin.</p>
-    <div class="pipe" id="pipe">
-      <div class="prog"></div>
-      <ol>
-        <li><b>Ehdotus</b><span>Kuka tahansa voi tehdä ehdotuksen</span></li>
-        <li><b>Keskustelu</b><span>Avoimesti ja asiallisesti</span></li>
-        <li><b>Arviointi</b><span>Tutkimuksellinen ja taloudellinen</span></li>
-        <li><b>Suunnitelma</b><span>Kokeilu ja sen mittarit</span></li>
-        <li><b>Kumppanit</b><span>Toteuttajat ja rahoitus</span></li>
-        <li><b>Pilotti</b><span>Pienessä mittakaavassa</span></li>
-        <li><b>Vaikutukset</b><span>Mitataan, mitä syntyi</span></li>
-        <li><b>Jatkopäätös</b><span>Laajennus tai lopetus</span></li>
-      </ol>
+    <h2 class="reveal d1">Valmistellaan yhdessä. Toteutuksesta päätetään erikseen.</h2>
+    <p class="intro reveal d2">SUOMI 2050 tutkii ja valmistelee ehdotuksia avoimesti. Pilotit ja muut toteutukset edellyttävät toteuttajaa, rahoitusta ja niistä tehtäviä erillisiä päätöksiä. Perusteet, päätökset ja hylkäykset kirjataan näkyviin.</p>
+    <div class="path" id="pipe">
+      <div class="phase p1">
+        <div class="ph-head"><b>I · Yhteinen tutkimus ja valmistelu</b><span>SUOMI 2050:n varsinainen toiminta</span></div>
+        <ol>
+          <li><i>1</i><div><b>Ehdotus</b><span>Idea tai tunnistettu kehittämistarve</span></div></li>
+          <li><i>2</i><div><b>Keskustelu</b><span>Avoin yhteinen tarkastelu</span></div></li>
+          <li><i>3</i><div><b>Tutkimus ja arviointi</b><span>Vaihtoehdot, vaikutukset ja toteuttamiskelpoisuus</span></div></li>
+          <li><i>4</i><div><b>Hankesuunnitelma</b><span>Tavoitteet, resurssit ja mittarit</span></div></li>
+          <li><i>5</i><div><b>Kumppanuudet</b><span>Mahdolliset toteuttajat ja rahoittajat</span></div></li>
+        </ol>
+      </div>
+      <div class="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>Erilliset toteutus- ja rahoituspäätökset</b></div>
+      <div class="phase p2">
+        <div class="ph-head"><b>II · Mahdollinen toteutus</b><span>Toteuttajakumppaneiden ja päätöksentekijöiden vastuulla</span></div>
+        <ol>
+          <li><i>6</i><div><b>Mahdollinen pilotti</b><span>Edellyttää toteuttajaa, rahoitusta ja tarvittavia päätöksiä</span></div></li>
+          <li><i>7</i><div><b>Vaikutusten arviointi</b><span>Toteutuneiden tulosten riippumaton tarkastelu</span></div></li>
+          <li><i>8</i><div><b>Jatkomahdollisuudet</b><span>Kehittäminen, laajentaminen tai lopettaminen</span></div></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
