@@ -1,0 +1,103 @@
+name: Neon Auth - Finnish OTP test branch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/neon-otp-test.yml']
+permissions:
+  contents: read
+concurrency:
+  group: suomi2050-otp-test
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEON_PROJECT_ID: long-thunder-69174194
+      MAIL_DELIVERY_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm run build
+          npm test
+          npm install -g neon@9.26.0
+      - name: Exercise signed OTP event only on isolated test branch
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          SUOMI2050_ADMIN_EMAIL: ${{ secrets.SUOMI2050_ADMIN_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_USER: info@suomi2050.fi
+          SMTP_FROM: info@suomi2050.fi
+          SMTP_PORT: '465'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          log="$(mktemp)"
+          trap 'rm -f "$log" .env.local' EXIT
+          safe() {
+            local label="$1"; shift
+            if ! "$@" >"$log" 2>&1; then
+              echo "::error::$label failed"
+              if grep -qiE '401|unauthorized|unauthenticated' "$log"; then echo 'Category: authentication';
+              elif grep -qiE '403|forbidden|permission' "$log"; then echo 'Category: permissions';
+              elif grep -qiE '404|not found' "$log"; then echo 'Category: resource not found';
+              elif grep -qiE 'quota|limit|upgrade|plan' "$log"; then echo 'Category: quota or plan';
+              else echo 'Category: other CLI or connection error'; fi
+              exit 1
+            fi
+            echo "$label: OK"
+          }
+          test -n "$NEON_API_KEY" && test -n "$SUOMI2050_ADMIN_EMAIL" && test -n "$SMTP_PASSWORD" && test "$SMTP_HOST" = send.zoner.fi
+          safe "Pull isolated branch configuration" neon env pull --project-id "$NEON_PROJECT_ID" --branch functions-test --file .env.local --services postgres,auth,functions
+          node --env-file=.env.local --input-type=module <<'JS'
+          if(process.env.NEON_BRANCH_ID!=='br-jolly-unit-bh1sx99a'||!process.env.NEON_AUTH_BASE_URL||process.env.NEON_AUTH_BASE_URL.includes('ep-patient-dew-bhr5oj3y')) {console.error('Test branch safety check failed');process.exit(1);}
+          console.log('Isolated test branch confirmed');
+          JS
+          safe "Deploy test Functions with OTP enabled" neon deploy --project-id "$NEON_PROJECT_ID" --branch functions-test --env .env.local --no-env-pull -y
+          node --env-file=.env.local --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          const {Client}=createRequire(new URL('./backend/package.json',import.meta.url))('pg');
+          const auth=process.env.NEON_AUTH_BASE_URL.replace(/\/$/,'');
+          const branch=process.env.NEON_BRANCH_ID;
+          const target='https://br-jolly-unit-bh1sx99a-kirjautumisposti.compute.c-10.eu-central-1.aws.neon.tech/api/webhooks/neon-auth';
+          const api='https://console.neon.tech/api/v2/projects/long-thunder-69174194/branches/'+branch+'/auth/webhooks';
+          const headers={Authorization:'Bearer '+process.env.NEON_API_KEY,'Content-Type':'application/json'};
+          const client=new Client({connectionString:process.env.DATABASE_URL_UNPOOLED.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
+          const request=async (url,options={})=>fetch(url,{...options,signal:AbortSignal.timeout(60000)});
+          try {
+            if(branch!=='br-jolly-unit-bh1sx99a'||auth.includes('ep-patient-dew-bhr5oj3y'))throw Error('Branch guard');
+            await client.connect();
+            const count=async()=>Number((await client.query("SELECT count(*)::int AS n FROM suomi2050_private.mail_deliveries WHERE status='sent'")).rows[0].n);
+            const before=await count();
+            const keys=await request(auth+'/.well-known/jwks.json');
+            if(!keys.ok||!(await keys.json()).keys?.length) throw Error('JWKS unavailable HTTP '+keys.status);
+            console.log('Auth signing keys initialized');
+            const config=await request(api,{headers});
+            if(!config.ok)throw Error('Read test webhook HTTP '+config.status);
+            const old=await config.json();
+            if(old.enabled&&(old.webhook_url!==target||old.enabled_events?.some(e=>e!=='send.otp'))) throw Error('Existing unrelated test webhook; refusing overwrite');
+            const put=await request(api,{method:'PUT',headers,body:JSON.stringify({enabled:true,webhook_url:target,enabled_events:['send.otp'],timeout_seconds:10})});
+            if(!put.ok)throw Error('Configure test webhook HTTP '+put.status);
+            console.log('Test-only send.otp webhook enabled');
+            const otp=await request(auth+'/email-otp/send-verification-otp',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://suomi2050.fi'},body:JSON.stringify({email:process.env.SUOMI2050_ADMIN_EMAIL.trim(),type:'sign-in'})});
+            console.log('Auth OTP request HTTP '+otp.status);
+            if(!otp.ok)throw Error('Auth OTP request failed');
+            let delivered=false;
+            for(let i=0;i<20;i++){if(await count()>before){delivered=true;break;}await new Promise(r=>setTimeout(r,1500));}
+            if(!delivered)throw Error('No signed event recorded as sent');
+            console.log('Signed test webhook and SMTP delivery: OK');
+          }catch(e){const allowed=/^(Branch guard|JWKS unavailable HTTP \d+|Read test webhook HTTP \d+|Existing unrelated test webhook; refusing overwrite|Configure test webhook HTTP \d+|Auth OTP request failed|No signed event recorded as sent)$/;console.error(allowed.test(e.message)?e.message:'Test failed (details withheld)');process.exitCode=1;}
+          finally{await client.end().catch(()=>{});}
+          JS
