@@ -1,1 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
+contact_links:
+  - name: "Äänestä ja keskustele ilman tunnusta"
+    url: "https://harrikayhko.fi/karkihankkeet/#aanesta"
+    about: "Ota kantaa kärkihankkeiden keskeisiin toimiin ja kommentoi nimimerkillä."
+  - name: "Osallistumisohje"
+    url: "https://suomi2050.github.io/valmistelu/osallistu.html"
+    about: "Kaikki tavat osallistua SUOMI 2050:n valmisteluun."

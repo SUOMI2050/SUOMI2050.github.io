@@ -9,14 +9,16 @@ SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisi
 ## Valmistelualusta 0.1
 
 - [Valmistelupöytä](https://suomi2050.github.io/valmistelu/)
-- [Perustamiskirjan luonnos 0.3](perustamiskirja.md)
+- [Perustamiskirjan luonnos 0.4](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.github.io/valmistelu/perustamiskirja.html)
 - [Kehityspolku](ROADMAP.md)
 - [Tutkimusohjelma](tutkimus/README.md)
 - [Osaamisverkosto](osallistujat/README.md)
 - [Osallistumisohje](CONTRIBUTING.md) ja [keskustelun periaatteet](CODE_OF_CONDUCT.md)
 - [Valmisteluloki](paatosloki/README.md)
 
-Työpaketit ovat avoimia valmistelukohteita. Mahdollinen toteutus, rahoitus ja kumppanuudet edellyttävät erillisiä päätöksiä. Sivuston työpakettinäkymät generoidaan komennolla `node scripts/generate-workspace.mjs`. Tarkistus: `python3 scripts/check-workspace.py`.
+Kärkihankkeista voi äänestää ja keskustella ilman tunnusta: [harrikayhko.fi/karkihankkeet](https://harrikayhko.fi/karkihankkeet/#aanesta).
+
+Sivuston työpakettinäkymät sekä perustamiskirjan, kehityspolun ja keskustelun periaatteiden HTML-sivut generoidaan Markdown- ja JSON-lähteistä komennolla `node scripts/generate-workspace.mjs`. Tarkistus: `python3 scripts/check-workspace.py`.
 
 ## Lisenssit
 

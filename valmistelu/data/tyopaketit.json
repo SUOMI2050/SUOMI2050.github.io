@@ -58,7 +58,7 @@
         ],
         [
           "JS-02",
-          "Älykäs luksusasuminen ja vienti",
+          "Älykäs asuminen ja asumiskonseptien vienti",
           "Millainen suomalainen asumiskonsepti kiinnostaisi kansainvälisiä rakennuttajia, hotellitoimijoita tai kiinteistösijoittajia?",
           "Kohdemarkkinat, paikalliset rakennusmääräykset, asiakkaiden maksuhalukkuus, tekoälyn hyöty, yksityisyys ja elinkaarikulut.",
           "Arkkitehdit, teknologia- ja automaatioyritykset, paikalliset rakennuttajat, mahdollinen Business Finland / Team Finland -neuvonta.",
@@ -71,7 +71,7 @@
           "Voisiko Etelä-Savossa syntyä kohtuuhintaisia, eri-ikäisten yhteisöllisiä asumismalleja?",
           "Asuntojen kysyntä, käyttöaste, hoivan ja arjen palvelutarve, esteettömyys, asumismenot.",
           "Kunnat, asukkaat, rakentajat, hyvinvointialueet ja järjestöt.",
-          "Asumisen koekentän vaihtoehdot ja arviointisuunnitelma erillään luksusviennin liiketoiminnasta.",
+          "Asumisen koekentän vaihtoehdot ja arviointisuunnitelma erillään asumiskonseptien vientiliiketoiminnasta.",
           "Vapaaehtoiset asukkaat, turvallinen ja saavutettava ratkaisu, toteuttaja ja rahoitus."
         ],
         [
@@ -147,6 +147,7 @@
       "color": "#f2c36b",
       "problem": "Miten eri vaihtoehdot pääsevät tasapuolisesti tutkittaviksi ja päätöksentekoon? Tämä on kaikkia kolmea kärkihanketta palveleva tutkimusteema, ei neljäs aluehanke.",
       "source": "https://harrikayhko.fi/karkihankkeet/toimintaymparisto.html",
+      "vote": "https://harrikayhko.fi/karkihankkeet/#aanesta",
       "items": [
         [
           "TY-01",

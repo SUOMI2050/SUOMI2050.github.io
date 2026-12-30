@@ -182,6 +182,7 @@ h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.2rem,4.6vw,3.6re
 .way{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
 .way b{display:block;font-size:1rem;margin-bottom:6px}
 .way span{font-size:.88rem;color:var(--muted)}
+a.way{display:block;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}a.way:hover{border-color:rgba(127,224,196,.5);background:rgba(127,224,196,.06);transform:translateY(-2px)}a.way:focus-visible{outline:2px solid var(--sun);outline-offset:3px}.way small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin-bottom:8px;font-weight:600}
 /* footer */
 footer{border-top:1px solid var(--line);padding:50px 0 60px;font-size:.88rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
@@ -326,7 +327,7 @@ footer .lic{max-width:520px}
         <div class="region reveal" data-r="ks"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><small>Kaakkois-Suomi</small><h3>Energia- ja datakeskusteknologian verkosto</h3><p>Energia-, pienreaktori- ja datakeskusteknologian osaaminen, teollisia työpaikkoja ja kokeiluja, jotka tuovat nuoria ja perheitä alueelle.</p></div></div>
         <div class="region reveal d1" data-r="js"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 9h-4l5 7H4l5-7H5z"/><path d="M12 18v4"/></svg></div><div><small>Järvi-Suomi</small><h3>Teollinen asuminen, matkailu ja logistiikka</h3><p>Teollinen puurakentaminen ja sen vienti, vajaakäyttöisten tehdaskiinteistöjen uusi elämä ja monisukupolvinen yhteisöasuminen. Ympärivuotinen järvimatkailu, vesiliikenne ja laivanrakennus ovat omia tutkimus- ja kehittämiskokonaisuuksiaan.</p></div></div>
         <div class="region reveal d2" data-r="ps"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.2 3.6 6 7.2 6 10.8a6 6 0 01-12 0c0-3.6 2.8-7.2 6-10.8z"/><path d="M9 14a3 3 0 003 3"/></svg></div><div><small>Pohjois-Suomi</small><h3>Ympäristö- ja infrastruktuuriteknologian keskus</h3><p>Oulun tutkimusosaaminen ja Kemin teollinen tuotanto yhdessä: vientikelpoisia vesi-, energia- ja kiertotalousratkaisuja maailmalle.</p></div></div>
-        <p class="note reveal">Kärkihankkeet ovat avoimia kehittämiskehyksiä, eivät päätettyjä investointeja. Tavoitteet, kustannukset ja vaikutusmekanismit: <a href="https://harrikayhko.fi/karkihankkeet/">harrikayhko.fi/karkihankkeet</a></p>
+        <p class="note reveal">Tavoitteet, kustannukset, vaikutusmekanismit ja lukijaäänestys: <a href="https://harrikayhko.fi/karkihankkeet/">harrikayhko.fi/karkihankkeet</a> · Työpaketit: <a href="valmistelu/">valmistelupöytä</a></p>
       </div>
     </div>
   </div>
@@ -336,7 +337,7 @@ footer .lic{max-width:520px}
   <div class="wrap">
     <div class="eyebrow reveal">Ideasta vaikutukseen</div>
     <h2 class="reveal d1">Valmistellaan yhdessä. Toteutuksesta päätetään erikseen.</h2>
-    <p class="intro reveal d2">SUOMI 2050 tutkii ja valmistelee ehdotuksia avoimesti. Pilotit ja muut toteutukset edellyttävät toteuttajaa, rahoitusta ja niistä tehtäviä erillisiä päätöksiä. Perusteet, päätökset ja hylkäykset kirjataan näkyviin.</p>
+    <p class="intro reveal d2">SUOMI 2050 tutkii ja valmistelee ehdotuksia avoimesti, ja riippumaton arviointiraati arvioi ne samoilla perusteilla. Perusteet, päätökset ja hylkäykset kirjataan näkyviin.</p>
     <div class="path" id="pipe">
       <div class="phase p1">
         <div class="ph-head"><b>I · Yhteinen tutkimus ja valmistelu</b><span>SUOMI 2050:n varsinainen toiminta</span></div>
@@ -352,7 +353,7 @@ footer .lic{max-width:520px}
       <div class="phase p2">
         <div class="ph-head"><b>II · Mahdollinen toteutus</b><span>Toteuttajakumppaneiden ja päätöksentekijöiden vastuulla</span></div>
         <ol>
-          <li><i>6</i><div><b>Mahdollinen pilotti</b><span>Edellyttää toteuttajaa, rahoitusta ja tarvittavia päätöksiä</span></div></li>
+          <li><i>6</i><div><b>Mahdollinen pilotti</b><span>Rajattu kokeilu ennalta sovituin mittarein</span></div></li>
           <li><i>7</i><div><b>Vaikutusten arviointi</b><span>Toteutuneiden tulosten riippumaton tarkastelu</span></div></li>
           <li><i>8</i><div><b>Jatkomahdollisuudet</b><span>Kehittäminen, laajentaminen tai lopettaminen</span></div></li>
         </ol>
@@ -378,17 +379,19 @@ footer .lic{max-width:520px}
   <div class="wrap" style="position:relative">
     <div class="eyebrow reveal">Osallistu</div>
     <h2 class="reveal d1">Suomen seuraava vaihe tehdään yhdessä.</h2>
-    <p class="intro reveal d2">Tuo mukaan oma osaamisesi, paikallistuntemuksesi tai rohkea ideasi. Valmistelupöydällä voit tarkastella työpaketteja ja tehdä niihin ehdotuksia.</p>
+    <p class="intro reveal d2">Ota kantaa kärkihankkeisiin ilman tunnusta tai tuo mukaan oma osaamisesi, paikallistuntemuksesi ja rohkea ideasi.</p>
     <div class="ctas reveal d3">
-      <a class="btn btn-primary" href="valmistelu/osallistu.html">Osallistu valmisteluun <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="https://github.com/SUOMI2050"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>Seuraa GitHubissa</a>
+      <a class="btn btn-primary" href="https://harrikayhko.fi/karkihankkeet/#aanesta">Äänestä ja keskustele <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="valmistelu/osallistu.html">Kaikki osallistumistavat</a>
     </div>
-    <div class="ctas" style="margin-top:16px"><a class="btn btn-ghost" href="valmistelu/">Avaa valmistelupöytä</a><a class="btn btn-ghost" href="https://harrikayhko.fi/karkihankkeet/">TTT:n hankeaineistot ja lukijaäänestys</a></div><div class="ways">
-      <div class="way reveal"><b>Esitä idea</b><span>Ratkaisu, kokeilu tai uusi kärkihanke</span></div>
-      <div class="way reveal d1"><b>Täydennä aineistoa</b><span>Tutkimustietoa, tilastoja ja lähteitä</span></div>
-      <div class="way reveal d2"><b>Tuo paikallistuntemusta</b><span>Mitä omalla alueellasi oikeasti tarvitaan</span></div>
-      <div class="way reveal d3"><b>Arvioi ehdotuksia</b><span>Kriittinen näkökulma vie hankkeita eteenpäin</span></div>
+    <div class="ways">
+      <a class="way reveal" href="https://harrikayhko.fi/karkihankkeet/#aanesta"><small>Ei tunnusta</small><b>Ota kantaa →</b><span>Äänestä hankkeiden keskeisistä toimista ja kommentoi nimimerkillä</span></a>
+      <a class="way reveal d1" href="https://github.com/SUOMI2050/SUOMI2050.github.io/issues/new?template=ehdotus.yml"><small>GitHub-tunnus</small><b>Esitä idea →</b><span>Ratkaisu, kokeilu tai uusi kärkihanke</span></a>
+      <a class="way reveal d2" href="https://github.com/SUOMI2050/SUOMI2050.github.io/issues/new?template=aineisto.yml"><small>GitHub-tunnus</small><b>Täydennä aineistoa →</b><span>Tutkimustietoa, tilastoja ja lähteitä</span></a>
+      <a class="way reveal d3" href="https://github.com/SUOMI2050/SUOMI2050.github.io/issues/new?template=osaaminen.yml"><small>GitHub-tunnus</small><b>Tarjoa osaamista →</b><span>Paikallistuntemus tai asiantuntemus valmisteluun</span></a>
     </div>
+    <p class="note" style="margin-top:28px"><a href="https://github.com/SUOMI2050/SUOMI2050.github.io">Seuraa projektia GitHubissa</a></p>
+  </div>
   </div>
 </section>
 

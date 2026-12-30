@@ -1,9 +1,11 @@
 name: "Täydennä tutkimusaineistoa"
 description: "Lähde, havainto tai korjaus"
+title: "[Aineisto] "
+labels: ["aineisto"]
 body:
   - type: markdown
     attributes:
-      value: "Ehdotus on julkinen. Älä lisää yksityisiä yhteystietoja, henkilötietoja tai luottamuksellista aineistoa. Osallistuminen ei ole sitoumus eikä toteutuspäätös."
+      value: "Ehdotus on julkinen. Älä lisää yksityisiä yhteystietoja, henkilötietoja tai luottamuksellista aineistoa. Ilman GitHub-tunnusta voit ottaa kantaa kärkihankkeisiin osoitteessa harrikayhko.fi/karkihankkeet."
   - type: textarea
     id: kentta1
     attributes:
