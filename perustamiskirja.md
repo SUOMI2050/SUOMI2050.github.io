@@ -3,13 +3,13 @@
 **Avoin kansalais-, tutkimus- ja uudistumisprojekti**  
 *Rakennetaan tulevaisuutta yhdessä.*
 
-Versio 0.5 · 30.12.2026 · Luonnos julkiselle kommenttikierrokselle
+Versio 0.6 · 30.12.2026 · Luonnos julkiselle kommenttikierrokselle
 
 Kohtien 6–8 luvut, määräajat ja kokoonpanot ovat ehdotuksia. Ne vahvistetaan tai muutetaan kommenttikierroksen jälkeen kohdan 10 mukaisesti.
 
 ## 1. Tarkoitus
 
-SUOMI 2050 on avoin kansalais-, tutkimus- ja uudistumisprojekti, joka kokoaa yhteen kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita pohtimaan ja kehittämään Suomen tulevaisuutta.
+SUOMI 2050 on avoin kansalais-, tutkimus- ja uudistumisprojekti, joka kokoaa yhteen kansalaisia, tutkijoita, yrittäjiä, järjestöjä, poliittisia toimijoita, päättäjiä ja julkisia toimijoita pohtimaan ja kehittämään Suomen tulevaisuutta.
 
 Hankkeen taustalla on muun muassa Suomen rakennemuutoksia vuosina 1850–2050 käsittelevä tutkimustyö (TTT) sekä sen ympärille syntynyt yhteiskunnallinen keskustelu. TTT säilyy itsenäisenä tutkimus- ja julkaisukokonaisuutena. SUOMI 2050 käyttää sitä yhtenä lähtökohtana, mutta ei sitoudu sen johtopäätöksiin: myös TTT:n havaintoja voi haastaa samalla menettelyllä kuin muita ehdotuksia (kohta 8).
 
@@ -24,7 +24,9 @@ Pyrkimyksenä on yhdistää tutkimustietoa, käytännön kokemusta, paikallistun
 - Lisätä kotimaista jalostusarvoa ja kestävän omistajuuden mahdollisuuksia.
 - Tunnistaa uudistumista estäviä hallinnollisia, taloudellisia ja institutionaalisia rakenteita.
 
-Hanke on puoluepoliittisesti sitoutumaton, mutta ei arvoneutraali. Edellä luetellut tavoitteet ovat sen arvopohja. Niistä voi olla eri mieltä, ja erimielisyys kirjataan.
+SUOMI 2050 on avoin eri poliittisille ja yhteiskunnallisille näkemyksille, eikä toiminta ole sidottu yksittäiseen puolueeseen tai poliittiseen suuntaukseen. Kansalaiset, asiantuntijat, poliittiset toimijat ja päättäjät ovat tervetulleita yhteiseen valmisteluun. Edellä luetellut tavoitteet muodostavat hankkeen avoimesti ilmaistun arvopohjan. Niitä voi arvioida ja haastaa, ja eriävät näkemykset kirjataan.
+
+Tavoitteena on kehittää perusteltuja ja toteuttamiskelpoisia ratkaisuehdotuksia, joita voidaan hyödyntää alueellisessa ja valtakunnallisessa päätöksenteossa, puolueiden ohjelmatyössä sekä tulevien hallitusohjelmien valmistelussa. Toteutuksesta päättävät toimivaltaiset tahot; mahdollinen hallitusvastuussa olevien puolueiden sitoutuminen ehdotuksiin on yksi väylä käytännön toteutukseen. Pitkäjänteinen valmistelu voi jatkua yli hallituskausien.
 
 ## 3. Kolme rinnakkaista strategiaa
 
@@ -136,6 +138,10 @@ Raadin työ on alkuvaiheessa vapaaehtoista. Mahdollinen rahoitus ilmoitetaan jul
 *SUOMI 2050 – rakennetaan tulevaisuutta yhdessä.*
 
 ---
+
+## Muutokset versioon 0.6
+
+- Täsmennetty poliittisen osallistumisen avoimuutta sekä yhteyttä puolueiden ohjelmatyöhön ja päätöksentekoon. Arvioinnin riippumattomuus ja eriävien näkemysten kirjaaminen säilyvät.
 
 ## Muutokset versioon 0.4
 
