@@ -6,7 +6,7 @@
       "id": "kaakkois-suomi",
       "name": "Kaakkois-Suomi",
       "title": "Energia- ja teollisuusteknologian verkosto",
-      "color": "#e5b57a",
+      "color": "#a45d37",
       "problem": "Miten olemassa olevasta energia-, teollisuus- ja satamaosaamisesta voi syntyä uutta vientiä ja monipuolisia työmahdollisuuksia?",
       "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/etela-kymenlaakso.html",
       "items": [
@@ -45,7 +45,7 @@
       "id": "jarvi-suomi",
       "name": "Järvi-Suomi",
       "title": "Teollisen asumisen, matkailun ja logistiikan ekosysteemi",
-      "color": "#7fe0c4",
+      "color": "#37765b",
       "problem": "Voidaanko vajaakäyttöisiä teollisia voimavaroja, osaamista ja vesistöjä yhdistää kannattavaksi uudeksi tuotannoksi ilman, että yksittäinen investointi lukitsee koko kehityspolun?",
       "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/etela-savo.html",
       "items": [
@@ -111,7 +111,7 @@
       "id": "pohjois-suomi",
       "name": "Pohjois-Suomi",
       "title": "Ympäristö- ja infrastruktuuriteknologian keskus",
-      "color": "#c2aedf",
+      "color": "#755b9a",
       "problem": "Miten Oulun tutkimus- ja teknologiaosaaminen ja Kemin teolliset valmiudet voisivat täydentää toisiaan?",
       "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/oulu-kemi.html",
       "items": [
@@ -150,7 +150,7 @@
       "id": "toimintaymparisto",
       "name": "Kansallinen toimintaympäristö",
       "title": "Uudistumista mahdollistavat rakenteet",
-      "color": "#f2c36b",
+      "color": "#b0893a",
       "problem": "Miten eri vaihtoehdot pääsevät tasapuolisesti tutkittaviksi ja päätöksentekoon? Tämä on kaikkia kolmea kärkihanketta palveleva tutkimusteema, ei neljäs aluehanke.",
       "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/toimintaymparisto.html",
       "vote": "../../aanestys/",
