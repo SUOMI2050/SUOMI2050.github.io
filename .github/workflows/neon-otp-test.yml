@@ -91,13 +91,27 @@ jobs:
             const put=await request(api,{method:'PUT',headers,body:JSON.stringify({enabled:true,webhook_url:target,enabled_events:['send.otp'],timeout_seconds:10})});
             if(!put.ok)throw Error('Configure test webhook HTTP '+put.status);
             console.log('Test-only send.otp webhook enabled');
+            const domains=api.replace(/webhooks$/,'domains');
+            const list=await request(domains,{headers});
+            if(!list.ok)throw Error('Read trusted domains HTTP '+list.status);
+            const listJson=await list.json();
+            if(!JSON.stringify(listJson).includes('"https://suomi2050.fi"')){
+              const added=await request(domains,{method:'POST',headers,body:JSON.stringify({domain:'https://suomi2050.fi',auth_provider:'better_auth'})});
+              if(!added.ok&&added.status!==409)throw Error('Add trusted domain HTTP '+added.status);
+            }
+            console.log('Test branch origin configured');
             const otp=await request(auth+'/email-otp/send-verification-otp',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://suomi2050.fi'},body:JSON.stringify({email:process.env.SUOMI2050_ADMIN_EMAIL.trim(),type:'sign-in'})});
             console.log('Auth OTP request HTTP '+otp.status);
-            if(!otp.ok)throw Error('Auth OTP request failed');
+            if(!otp.ok){
+              const data=await otp.json().catch(()=>({}));
+              const code=String(data.code??data.error?.code??'');
+              console.log('Auth error category: '+(['INVALID_ORIGIN','FORBIDDEN','EMAIL_OTP_DISABLED','INVALID_EMAIL','MISSING_ORIGIN','RATE_LIMITED','UNAUTHORIZED','WEBHOOK_DELIVERY_FAILED'].includes(code)?code:'UNCLASSIFIED'));
+              throw Error('Auth OTP request failed');
+            }
             let delivered=false;
             for(let i=0;i<20;i++){if(await count()>before){delivered=true;break;}await new Promise(r=>setTimeout(r,1500));}
             if(!delivered)throw Error('No signed event recorded as sent');
             console.log('Signed test webhook and SMTP delivery: OK');
-          }catch(e){const allowed=/^(Branch guard|JWKS unavailable HTTP \d+|Read test webhook HTTP \d+|Existing unrelated test webhook; refusing overwrite|Configure test webhook HTTP \d+|Auth OTP request failed|No signed event recorded as sent)$/;console.error(allowed.test(e.message)?e.message:'Test failed (details withheld)');process.exitCode=1;}
+          }catch(e){const allowed=/^(Branch guard|JWKS unavailable HTTP \d+|Read test webhook HTTP \d+|Existing unrelated test webhook; refusing overwrite|Configure test webhook HTTP \d+|Auth OTP request failed|No signed event recorded as sent|Read trusted domains HTTP \d+|Add trusted domain HTTP \d+)$/;console.error(allowed.test(e.message)?e.message:'Test failed (details withheld)');process.exitCode=1;}
           finally{await client.end().catch(()=>{});}
           JS
