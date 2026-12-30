@@ -1,0 +1,12 @@
+const assert = require("node:assert/strict");
+const {calculate,breakeven}=require("../karkihankkeet/laskuri.js");
+const {calculateCanalScenario}=require("../karkihankkeet/kanavalaskuri.js");
+const {payback}=require("../karkihankkeet/tavoitteet.js");
+const canal=require("../karkihankkeet/data/kanavakaytava.json");
+const goals=require("../karkihankkeet/data/tavoitteet.json");
+const opts={cost:10,jobs:50,benefit:10000,years:20,delay:0,rate:0};
+assert.equal(calculate(opts).npv,0); assert.equal(breakeven(opts),50); assert.equal(calculate({...opts,jobs:-1}),null);
+const ca=calculateCanalScenario(canal.scenario);assert.ok(Math.abs(ca.annual-118.2)<0.1);assert.equal(ca.wood,2);assert.equal(ca.total,22);assert.equal(calculateCanalScenario({...canal.scenario,years:0}),null);
+assert.equal(payback({jobs:600,per:15000,pub:70}).annual,9);assert.equal(payback({jobs:0,per:15000,pub:70}).years,null);
+for(const k of ["turnoverMillionEur","exportMillionEur","directJobs","valueAddedMillionEur"])assert.ok(Math.abs(goals.projects.reduce((sum,p)=>sum+p[k],0)-goals.economic2035[k])<1e-6,k);
+console.log("OK: 3 laskuria, virheelliset syötteet ja tavoitteiden yhteenlaskenta.");

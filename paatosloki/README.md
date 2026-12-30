@@ -10,4 +10,6 @@ Tämä loki kuvaa alustaan tehtyjä muutoksia ja niiden perusteluja.
 | 30.12.2026 | V-004 | Perustamiskirja 0.4 | Päätössäännöt, ensimmäisen vuoden tavoitteet ja riippumaton arviointiraati; lisenssit kirjattu | Julkinen kommenttikierros avoin |
 | 30.12.2026 | V-005 | Osallistuminen ilman tunnusta pääreitiksi | Facebookista tulevat lukijat voivat ottaa kantaa ilman GitHub-tunnusta | Sivuston valmisteluratkaisu |
 
+| 30.12.2026 | V-006 | Kärkihankkeiden aineisto siirretty SUOMI 2050:n valmisteluun | Yksi jatkokehityksen ylläpitopaikka; TTT:n versio, lähdeviitteet ja nykyinen äänestys säilyvät | Valmisteluratkaisu |
+
 Uudelle ratkaisulle kirjataan tunniste, ehdotuslinkki, perustelut, vaihtoehdot, mahdolliset eriävät näkemykset, vastuullinen taho ja tila. Tutkimustulos ja sen soveltamispäätös pidetään erillisinä.

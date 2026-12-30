@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "status": "valmisteluluonnos",
   "packs": [
     {
@@ -37,7 +37,9 @@
           "Kotitalouslähtöinen elinvoimasuunnitelma ja vaihtoehtoiset kokeilut.",
           "Mitoitetut palvelut ja työnantajien kiinnostus; vaikutukset vertailualueeseen."
         ]
-      ]
+      ],
+      "material": "../../karkihankkeet/etela-kymenlaakso.html",
+      "vote": "https://harrikayhko.fi/karkihankkeet/etela-kymenlaakso.html#aanesta"
     },
     {
       "id": "jarvi-suomi",
@@ -101,7 +103,9 @@
           "Aluskonseptien ja yhteisen testaus- ja kehittämisympäristön tarveselvitys.",
           "Varmennetut käyttötapaukset ja teknis-taloudellinen toteutettavuus."
         ]
-      ]
+      ],
+      "material": "../../karkihankkeet/etela-savo.html",
+      "vote": "https://harrikayhko.fi/karkihankkeet/etela-savo.html#aanesta"
     },
     {
       "id": "pohjois-suomi",
@@ -138,7 +142,9 @@
           "Vertailu liiketoiminta- ja kumppanuusmalleista; rahoituksen kelpoisuus tarkistettava.",
           "Paikalliset kumppanit, todennettu tarve ja läpinäkyvä, kestävä rahoitus."
         ]
-      ]
+      ],
+      "material": "../../karkihankkeet/oulu-kemi.html",
+      "vote": "https://harrikayhko.fi/karkihankkeet/oulu-kemi.html#aanesta"
     },
     {
       "id": "toimintaymparisto",
@@ -185,7 +191,8 @@
           "Yhteinen mittaristo, vertailu-urat, epävarmuudet ja riippumaton arviointi.",
           "Ennalta määritetyt mittarit ja ulkopuolisesti arvioitavissa oleva näyttö."
         ]
-      ]
+      ],
+      "material": "../../karkihankkeet/toimintaymparisto.html"
     }
   ]
 }

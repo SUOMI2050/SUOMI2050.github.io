@@ -4,10 +4,11 @@
 
 Tämä repositorio sisältää projektin julkisen etusivun: [suomi2050.github.io](https://suomi2050.github.io/).
 
-SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). Ensimmäisten kärkihankkeiden suunnitelmat ja lukijaäänestys löytyvät osoitteesta [harrikayhko.fi/karkihankkeet](https://harrikayhko.fi/karkihankkeet/).
+SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). [Kärkihankkeiden valmisteluaineisto](https://suomi2050.fi/karkihankkeet/) sisältää TTT:n lähtöaineiston, kartat, laskurit ja tavoitteet. Alkuperäinen aineisto ja lukijaäänestys säilyvät [TTT:ssä](https://harrikayhko.fi/karkihankkeet/).
 
-## Valmistelualusta 0.1
+## Valmistelualusta 0.2
 
+- [Kärkihankkeiden aineisto](https://suomi2050.fi/karkihankkeet/) – ylläpito tässä repossa
 - [Valmistelupöytä](https://suomi2050.github.io/valmistelu/)
 - [Perustamiskirjan luonnos 0.4](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.github.io/valmistelu/perustamiskirja.html)
 - [Kehityspolku](ROADMAP.md)
@@ -16,9 +17,9 @@ SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisi
 - [Osallistumisohje](CONTRIBUTING.md) ja [keskustelun periaatteet](CODE_OF_CONDUCT.md)
 - [Valmisteluloki](paatosloki/README.md)
 
-Kärkihankkeista voi äänestää ja keskustella ilman tunnusta: [harrikayhko.fi/karkihankkeet](https://harrikayhko.fi/karkihankkeet/#aanesta).
+Äänestys säilyy TTT:ssä yhtenä kanavana, jotta äänet eivät jakaudu verkkotunnusten välillä. Kärkihankkeista voi äänestää ja keskustella ilman tunnusta: [harrikayhko.fi/karkihankkeet](https://harrikayhko.fi/karkihankkeet/#aanesta).
 
-Sivuston työpakettinäkymät sekä perustamiskirjan, kehityspolun ja keskustelun periaatteiden HTML-sivut generoidaan Markdown- ja JSON-lähteistä komennolla `node scripts/generate-workspace.mjs`. Tarkistus: `python3 scripts/check-workspace.py`.
+Sivuston työpakettinäkymät sekä perustamiskirjan, kehityspolun ja keskustelun periaatteiden HTML-sivut generoidaan Markdown- ja JSON-lähteistä komennolla `node scripts/generate-workspace.mjs`. Tarkistukset: `python3 scripts/check-workspace.py` ja `node scripts/check-calculators.cjs`.
 
 ## Lisenssit
 

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "status": "preliminary",
+  "updated": "2026-12-29",
+  "projects": [
+    {
+      "id": "etela-kymenlaakso",
+      "status": "proposal",
+      "metrics": [
+        "25–34-vuotiaiden nettomuutto",
+        "Valmistuneiden työllistyminen",
+        "Kahden työllisen kotitaloudet",
+        "Työn pysyvyys tuen päätyttyä",
+        "Perheellistymistoiveiden toteutumisen edellytykset",
+        "Uusien yritysten arvonlisä",
+        "Kotimainen ja alueellinen nettolisäarvonlisä sekä toteutuneet vientitilaukset",
+        "Pysyvät nettolisätyöpaikat ammattiryhmittäin; rakennusvaiheen työ erikseen",
+        "Todellinen sähkön ja lämmön käyttö, lämmön talteenotto, elinkaaripäästöt ja verkkokustannukset"
+      ],
+      "gaps": "Kuntatason ikä- ja muuttoliike, parien työllisyys ja ammattirakenne, asuntokannan käyttöaste; etuuden oikeudellinen arviointi sekä yhteisvaikutus etuuksiin. Lisäksi asiakaskysyntä, sähköverkon kapasiteetti ja sähkön vaihtoehtoiskäyttö, lämpökuorman kausivaihtelu, Sunilan tilojen saatavuus ja kunto, lupa- ja laatuvaatimukset sekä kaupallisten hankkeiden rahoitus.",
+      "failure": "Jos työllistyminen, pysyvyys ja kotitalouksien toimeentulo eivät parane verrokkeihin nähden, tarkista kannustinten koko, kohdentuminen ja työpaikkojen saatavuus. Lapsiluvun muutos ei ole yksilön onnistumismittari.",
+      "baseline": "täydennettävä aluekohtaisesti",
+      "timeline": {
+        "preparation": 2027,
+        "pilot": [
+          2028,
+          2030
+        ],
+        "review": 2031,
+        "followup": [
+          2032,
+          2035
+        ]
+      },
+      "randomization": "Arvonta, kun hakijoita on enemmän kuin paikkoja (kotiseutuvähennys, rekrytointikannustin).",
+      "portfolioRole": "flagship",
+      "structuralMetrics": [
+        "Liittymisen ja lupaprosessien kesto ja kustannus",
+        "Työllistymisen ja etuuksien yhteisvaikutus verrokkeihin nähden"
+      ],
+      "structuralQuestion": "Heikentävätkö verkkoon liittymisen ehdot, lupaprosessit tai koulutus- ja työllisyyspalvelujen työnjako uuden tuotannon ja kahden työuran mahdollisuuksia?"
+    },
+    {
+      "id": "etela-savo",
+      "status": "proposal",
+      "metrics": [
+        "Uudelleenkäytetty teollisuus- ja asuintila (m²) sekä elinkaarikustannus (€/m²)",
+        "Paikallinen nettolisäarvonlisä, pysyvät nettolisätyöpaikat ja toteutuneet vientitilaukset",
+        "Kuljetusten kokonaiskustannus (€/toimitettu asuinneliö), päästöt ja toimitusvarmuus",
+        "Asumismenot, esteettömyys, käyttöaste ja kotitalouksien toimintavara",
+        "Toimintakyky, yksinäisyys, kotihoidon ja raskaan hoivan tarve sekä läheisten palkaton työ",
+        "Elinkaaripäästöt, luonnon monimuotoisuus ja julkisen sekä yhteiskunnan kokonaiskustannukset",
+        "Kanavakäytävän tavaravirrat (t/v), nettokuljetuskustannusero (€/t) ja erillinen hankearviointi"
+      ],
+      "gaps": "Tehdasalueiden nykyinen omistus, vapaat tilat, rakenne- ja maaperäkunto, hallikorkeus, laiturit ja raiteet; asuntokysyntä, korjauskelpoisuus, vientiasiakkaat, puun kestävä hankinta, reittien mitoitus ja talviliikenne, hoivapalvelujen vertailuaineisto ja luonnon monimuotoisuus.",
+      "failure": "Ei laajenneta, jos kysyntä, elinkaarikustannus tai toimitusvarmuus ei pärjää vaihtoehdoille. Hoivavaikutus osoitetaan ilman läheisten kuorman siirtämistä; kanavainvestoinneille tarvitaan erillinen yhteiskuntataloudellinen arviointi.",
+      "baseline": "täydennettävä aluekohtaisesti",
+      "timeline": {
+        "preparation": 2027,
+        "pilot": [
+          2028,
+          2030
+        ],
+        "review": 2031,
+        "followup": [
+          2032,
+          2035
+        ]
+      },
+      "portfolioRole": "flagship",
+      "structuralMetrics": [
+        "Vertailukelpoisen toimitusketjun kustannus, aika ja toimitusvarmuus",
+        "Asumisen ja hoivan kokonaiskustannus sekä kustannusten siirtyminen"
+      ],
+      "structuralQuestion": "Rajoittavatko kuljetusvaihtoehtojen arviointi, väyläinvestointien kohdentaminen tai asumisen ja hoivan erilliset rahoitusjärjestelmät elinkelpoista tuotantoa ja asumista?"
+    },
+    {
+      "id": "oulu-kemi",
+      "status": "proposal",
+      "metrics": [
+        "Toimipaikkatason jalostusarvo",
+        "Alueelliset palkat ja hankinnat",
+        "Uusi vienti ja omistustulot",
+        "Työpaikkojen pysyvyys",
+        "Julkinen riski ja tuotto",
+        "Asiakaspilotit ja maksavat tilaukset",
+        "Tuotteen elinkaarikustannus ja veden laatu",
+        "Huollon saatavuus ja kohdemaiden kehitysvaikutus"
+      ],
+      "gaps": "Toimipaikka- ja omistustiedot, liikesalaisuudet, tulovirrat, rajat ylittävä hankinta ja luonnonvarojen ympäristövaikutukset. Toimipaikkatason tiedot ovat luottamuksellisia. Vuonna 2027 selvitetään, saadaanko ne Tilastokeskuksen etäkäyttöpalvelun (FIONA) ja yritysten vapaaehtoisen tiedonannon kautta. Jos tietoja ei saada, arvovirtojen tilinpito suunnitellaan uudelleen ennen pilotteja.",
+      "failure": "Jos lisäarvo ei kasva tai kustannukset siirtyvät muille alueille tai ympäristöön, jatkorahoitusta ei perustella pelkällä liikevaihdolla.",
+      "baseline": "täydennettävä aluekohtaisesti",
+      "timeline": {
+        "preparation": 2027,
+        "pilot": [
+          2028,
+          2030
+        ],
+        "review": 2031,
+        "followup": [
+          2032,
+          2035
+        ]
+      },
+      "portfolioRole": "flagship",
+      "structuralMetrics": [
+        "Prototyypistä maksavaan tilaukseen kulunut aika",
+        "Hankinta- ja rahoitusehtojen dokumentoidut esteet sekä vaihtoehtoisten ratkaisujen vaikutukset"
+      ],
+      "structuralQuestion": "Vaikeuttavatko hankintojen ehdot, tutkimuksen kaupallistamisen rahoitus tai vientiin ja kehitysyhteistyöhön liittyvät toimintatavat muuten elinkelpoisten tuotteiden markkinoille pääsyä?"
+    }
+  ],
+  "portfolio": "karkiohjelma.json",
+  "activeProjectIds": [
+    "etela-kymenlaakso",
+    "etela-savo",
+    "oulu-kemi"
+  ],
+  "structuralReview": "toimintaymparisto.json"
+}

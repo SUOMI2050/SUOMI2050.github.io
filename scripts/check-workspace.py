@@ -20,7 +20,7 @@ class Page(HTMLParser):
                 self.links.append(d[attr])
 
 pages={}
-paths=[root/"index.html", *sorted((root/"valmistelu").rglob("*.html"))]
+paths=[root/"index.html", *sorted((root/"valmistelu").rglob("*.html")), *sorted((root/"karkihankkeet").rglob("*.html"))]
 for p in paths:
     parser=Page(); parser.feed(p.read_text(encoding="utf-8")); pages[p.resolve()]=parser
 for page, parser in pages.items():
@@ -48,4 +48,12 @@ for p in ["perustamiskirja.md","ROADMAP.md","CONTRIBUTING.md","CODE_OF_CONDUCT.m
 for f in ["ehdotus","aineisto","osaaminen"]:
     assert (root/".github/ISSUE_TEMPLATE"/(f+".yml")).is_file()
 assert "erilliset toteutus- ja rahoituspäätökset" in (root/"perustamiskirja.md").read_text().lower()
+for p in (root/"karkihankkeet/data").glob("*.json"):
+    json.loads(p.read_text(encoding="utf-8"))
+for p in (root/"karkihankkeet").glob("*.html"):
+    content=p.read_text(encoding="utf-8")
+    assert "Valmisteluluonnos – ei toteutus- tai rahoituspäätöstä" in content
+    assert 'src="aanestys.js"' not in content
+    assert "Alkuperäinen TTT-aineisto" in content
+assert all((root/"valmistelu/karkihankkeet"/(p["id"]+".html")).parent.joinpath(p["material"]).is_file() for p in data["packs"])
 print(f"OK: {len(pages)} HTML-sivua, {len(ids)} yksilöllistä työpakettia, paikalliset linkit ja olennaiset dokumentit.")
