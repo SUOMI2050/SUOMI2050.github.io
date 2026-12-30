@@ -1,6 +1,6 @@
 # Osallistu SUOMI 2050:n valmisteluun
 
-Ohjelmointitaitoja ei tarvita. Ilman tunnusta voit [äänestää ja keskustella kärkihankkeista](https://harrikayhko.fi/karkihankkeet/#aanesta). GitHub-tilillä voit avata ehdotuksen tai kommentoida julkista ehdotusta. Osallistuminen ei anna päätös- tai edustusoikeutta.
+Ohjelmointitaitoja ei tarvita. Ilman tunnusta voit lukea aineiston ja [äänestystulokset](https://suomi2050.fi/aanestys/). GitHub-tilillä voit äänestää, keskustella, avata ehdotuksen tai kommentoida julkista ehdotusta. Osallistuminen ei anna päätös- tai edustusoikeutta.
 
 1. Tutustu [valmistelupöytään](https://suomi2050.github.io/valmistelu/).
 2. Valitse [ehdotuslomake](https://github.com/SUOMI2050/SUOMI2050.github.io/issues/new/choose) tai etsi [keskeneräinen ehdotus](https://github.com/SUOMI2050/SUOMI2050.github.io/issues).

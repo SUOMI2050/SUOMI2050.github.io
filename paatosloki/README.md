@@ -12,4 +12,6 @@ Tämä loki kuvaa alustaan tehtyjä muutoksia ja niiden perusteluja.
 
 | 30.12.2026 | V-006 | Kärkihankkeiden aineisto siirretty SUOMI 2050:n valmisteluun | Yksi jatkokehityksen ylläpitopaikka; TTT:n versio, lähdeviitteet ja nykyinen äänestys säilyvät | Valmisteluratkaisu |
 
+| 30.12.2026 | V-007 | GitHub-äänestykset SUOMI 2050:ssa | TTT rajataan tutkimukseen; vanhoja ääniä ei yhdistetä, GitHub-tili vaaditaan | Korvaa V-005:n tunnuksettoman äänestysreitin; tunnukseton osallistuminen kehittämistavoite |
+
 Uudelle ratkaisulle kirjataan tunniste, ehdotuslinkki, perustelut, vaihtoehdot, mahdolliset eriävät näkemykset, vastuullinen taho ja tila. Tutkimustulos ja sen soveltamispäätös pidetään erillisinä.

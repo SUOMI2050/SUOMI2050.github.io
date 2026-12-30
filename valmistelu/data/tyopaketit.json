@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "status": "valmisteluluonnos",
   "packs": [
     {
@@ -8,7 +8,7 @@
       "title": "Energia- ja teollisuusteknologian verkosto",
       "color": "#e5b57a",
       "problem": "Miten olemassa olevasta energia-, teollisuus- ja satamaosaamisesta voi syntyä uutta vientiä ja monipuolisia työmahdollisuuksia?",
-      "source": "https://harrikayhko.fi/karkihankkeet/etela-kymenlaakso.html",
+      "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/etela-kymenlaakso.html",
       "items": [
         [
           "KS-01",
@@ -39,7 +39,7 @@
         ]
       ],
       "material": "../../karkihankkeet/etela-kymenlaakso.html",
-      "vote": "https://harrikayhko.fi/karkihankkeet/etela-kymenlaakso.html#aanesta"
+      "vote": "../../aanestys/#etela-kymenlaakso"
     },
     {
       "id": "jarvi-suomi",
@@ -47,7 +47,7 @@
       "title": "Teollisen asumisen, matkailun ja logistiikan ekosysteemi",
       "color": "#7fe0c4",
       "problem": "Voidaanko vajaakäyttöisiä teollisia voimavaroja, osaamista ja vesistöjä yhdistää kannattavaksi uudeksi tuotannoksi ilman, että yksittäinen investointi lukitsee koko kehityspolun?",
-      "source": "https://harrikayhko.fi/karkihankkeet/etela-savo.html",
+      "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/etela-savo.html",
       "items": [
         [
           "JS-01",
@@ -105,7 +105,7 @@
         ]
       ],
       "material": "../../karkihankkeet/etela-savo.html",
-      "vote": "https://harrikayhko.fi/karkihankkeet/etela-savo.html#aanesta"
+      "vote": "../../aanestys/#etela-savo"
     },
     {
       "id": "pohjois-suomi",
@@ -113,7 +113,7 @@
       "title": "Ympäristö- ja infrastruktuuriteknologian keskus",
       "color": "#c2aedf",
       "problem": "Miten Oulun tutkimus- ja teknologiaosaaminen ja Kemin teolliset valmiudet voisivat täydentää toisiaan?",
-      "source": "https://harrikayhko.fi/karkihankkeet/oulu-kemi.html",
+      "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/oulu-kemi.html",
       "items": [
         [
           "PS-01",
@@ -144,7 +144,7 @@
         ]
       ],
       "material": "../../karkihankkeet/oulu-kemi.html",
-      "vote": "https://harrikayhko.fi/karkihankkeet/oulu-kemi.html#aanesta"
+      "vote": "../../aanestys/#oulu-kemi"
     },
     {
       "id": "toimintaymparisto",
@@ -152,8 +152,8 @@
       "title": "Uudistumista mahdollistavat rakenteet",
       "color": "#f2c36b",
       "problem": "Miten eri vaihtoehdot pääsevät tasapuolisesti tutkittaviksi ja päätöksentekoon? Tämä on kaikkia kolmea kärkihanketta palveleva tutkimusteema, ei neljäs aluehanke.",
-      "source": "https://harrikayhko.fi/karkihankkeet/toimintaymparisto.html",
-      "vote": "https://harrikayhko.fi/karkihankkeet/#aanesta",
+      "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/toimintaymparisto.html",
+      "vote": "../../aanestys/",
       "items": [
         [
           "TY-01",

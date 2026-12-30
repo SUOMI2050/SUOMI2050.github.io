@@ -20,7 +20,7 @@ class Page(HTMLParser):
                 self.links.append(d[attr])
 
 pages={}
-paths=[root/"index.html", *sorted((root/"valmistelu").rglob("*.html")), *sorted((root/"karkihankkeet").rglob("*.html"))]
+paths=[root/"index.html", *sorted((root/"valmistelu").rglob("*.html")), *sorted((root/"karkihankkeet").rglob("*.html")), *sorted((root/"aanestys").rglob("*.html"))]
 for p in paths:
     parser=Page(); parser.feed(p.read_text(encoding="utf-8")); pages[p.resolve()]=parser
 for page, parser in pages.items():

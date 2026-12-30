@@ -4,20 +4,20 @@
 
 Tämä repositorio sisältää projektin julkisen etusivun: [suomi2050.github.io](https://suomi2050.github.io/).
 
-SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). [Kärkihankkeiden valmisteluaineisto](https://suomi2050.fi/karkihankkeet/) sisältää TTT:n lähtöaineiston, kartat, laskurit ja tavoitteet. Alkuperäinen aineisto ja lukijaäänestys säilyvät [TTT:ssä](https://harrikayhko.fi/karkihankkeet/).
+SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). [Kärkihankkeiden valmisteluaineisto](https://suomi2050.fi/karkihankkeet/) sisältää TTT:n lähtöaineiston, kartat, laskurit ja tavoitteet. Alkuperäinen ehdotusaineisto on arkistoitu [TTT:n muutoshistoriaan](https://github.com/tilastomuuttujat/TTT/tree/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/). TTT rajautuu rakennemuutosten tutkimukseen.
 
-## Valmistelualusta 0.2
+## Valmistelualusta 0.3
 
 - [Kärkihankkeiden aineisto](https://suomi2050.fi/karkihankkeet/) – ylläpito tässä repossa
 - [Valmistelupöytä](https://suomi2050.github.io/valmistelu/)
-- [Perustamiskirjan luonnos 0.4](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.github.io/valmistelu/perustamiskirja.html)
+- [Perustamiskirjan luonnos 0.5](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.github.io/valmistelu/perustamiskirja.html)
 - [Kehityspolku](ROADMAP.md)
 - [Tutkimusohjelma](tutkimus/README.md)
 - [Osaamisverkosto](osallistujat/README.md)
 - [Osallistumisohje](CONTRIBUTING.md) ja [keskustelun periaatteet](CODE_OF_CONDUCT.md)
 - [Valmisteluloki](paatosloki/README.md)
 
-Äänestys säilyy TTT:ssä yhtenä kanavana, jotta äänet eivät jakaudu verkkotunnusten välillä. Kärkihankkeista voi äänestää ja keskustella ilman tunnusta: [harrikayhko.fi/karkihankkeet](https://harrikayhko.fi/karkihankkeet/#aanesta).
+[Äänestys ja keskustelu](https://suomi2050.fi/aanestys/) toteutetaan GitHubin issue-reaktioilla, ks. [laskentasäännöt](aanestys/README.md). Tulokset avoimia, osallistuminen vaatii GitHub-tunnuksen. TTT:n aiempia vastauksia ei yhdistetä.
 
 Sivuston työpakettinäkymät sekä perustamiskirjan, kehityspolun ja keskustelun periaatteiden HTML-sivut generoidaan Markdown- ja JSON-lähteistä komennolla `node scripts/generate-workspace.mjs`. Tarkistukset: `python3 scripts/check-workspace.py` ja `node scripts/check-calculators.cjs`.
 
@@ -43,3 +43,5 @@ Kerro myös, jos olet muokannut sisältöä.
 **Kontribuutiot:** Kun lähetät tähän repositorioon tekstiä, aineistoa tai koodia, hyväksyt, että kontribuutiosi julkaistaan samalla lisenssillä kuin vastaava sisältö (tekstit CC BY 4.0, koodi MIT). Vakuutat samalla, että sinulla on oikeus luovuttaa se.
 
 **Nimi ja tunnus:** Lisenssit eivät anna oikeutta esiintyä SUOMI 2050 -projektin nimissä tai antaa ymmärtää, että projekti tukee muokattua versiota.
+
+Äänestysten laskentatestit: `node scripts/check-votes.cjs`.

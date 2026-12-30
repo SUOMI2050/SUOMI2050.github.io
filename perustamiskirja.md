@@ -3,7 +3,7 @@
 **Avoin kansalais-, tutkimus- ja uudistumisprojekti**  
 *Rakennetaan tulevaisuutta yhdessä.*
 
-Versio 0.4 · 30.12.2026 · Luonnos julkiselle kommenttikierrokselle
+Versio 0.5 · 30.12.2026 · Luonnos julkiselle kommenttikierrokselle
 
 Kohtien 6–8 luvut, määräajat ja kokoonpanot ovat ehdotuksia. Ne vahvistetaan tai muutetaan kommenttikierroksen jälkeen kohdan 10 mukaisesti.
 
@@ -48,7 +48,7 @@ Kärkihankkeet ovat avoimia kehittämiskehyksiä. Jokaiselle laaditaan samanmuot
 
 Osallistuminen ei edellytä tutkijan asemaa, ohjelmointitaitoja, puoluejäsenyyttä tai taloudellista panostusta. Jokaisella on mahdollisuus esittää ideoita, täydentää aineistoa, tuoda paikallistuntemusta, arvioida ehdotuksia ja tarjota osaamistaan.
 
-Verkkosivusto toimii julkisena sisäänkäyntinä. Kärkihankkeista voi äänestää ja keskustella ilman tunnusta. GitHub toimii ehdotusten, tutkimusaineiston ja muutosten seurannan alustana. Ehdotuslomake ilman GitHub-tunnusta otetaan käyttöön ensimmäisen vuoden tavoitteen 6 mukaisesti.
+Verkkosivusto toimii julkisena sisäänkäyntinä. Kärkihankkeiden aineisto ja äänestystulokset ovat luettavissa ilman tunnusta. Äänestäminen ja keskustelu vaativat nykyisessä toteutuksessa GitHub-tunnuksen; tunnukseton osallistuminen on kehittämistavoite. GitHub toimii äänestysten, keskustelujen, ehdotusten, tutkimusaineiston ja muutosten seurannan alustana. Ehdotuslomake ilman GitHub-tunnusta otetaan käyttöön ensimmäisen vuoden tavoitteen 6 mukaisesti.
 
 ## 6. Ensimmäisen vuoden tavoitteet (1.1.–31.12.2027)
 
@@ -136,6 +136,10 @@ Raadin työ on alkuvaiheessa vapaaehtoista. Mahdollinen rahoitus ilmoitetaan jul
 *SUOMI 2050 – rakennetaan tulevaisuutta yhdessä.*
 
 ---
+
+## Muutokset versioon 0.4
+
+- Äänestykset ja keskustelu siirretty GitHubiin. Tunnukseton osallistuminen säilyy kehittämistavoitteena; nykyinen äänestys edellyttää GitHub-tiliä.
 
 ## Muutokset versioon 0.3
 

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "method": "github-issue-reactions",
+  "repository": "SUOMI2050/SUOMI2050.github.io",
+  "questions": [
+    {
+      "id": "etela-kymenlaakso-1",
+      "project": "etela-kymenlaakso",
+      "question": "Tulisiko valtion tukea pienreaktoriteknologian tutkimusta ja testausta Lappeenrannassa?",
+      "number": 1,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/1"
+    },
+    {
+      "id": "etela-kymenlaakso-2",
+      "project": "etela-kymenlaakso",
+      "question": "Tulisiko valtion tukea datakeskusten jäähdytys- ja lämmöntalteenottolaitteiden valmistusta ja vientiä Kaakkois-Suomessa?",
+      "number": 2,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/2"
+    },
+    {
+      "id": "etela-kymenlaakso-3",
+      "project": "etela-kymenlaakso",
+      "question": "Tulisiko alueelle muuttaville ja siellä asuville nuorille aikuisille myöntää kotiseutuvähennys?",
+      "number": 3,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/3"
+    },
+    {
+      "id": "etela-savo-1",
+      "project": "etela-savo",
+      "question": "Tulisiko valtion investoida Mäntyharjun ja Kymijoen kanavapariin?",
+      "number": 4,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/4"
+    },
+    {
+      "id": "etela-savo-2",
+      "project": "etela-savo",
+      "question": "Tulisiko valtion tukea entisten tehdasalueiden, kuten Savonlinnan, Puhoksen ja Voikkaan, ottamista puurakentamisen tuotantoon?",
+      "number": 5,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/5"
+    },
+    {
+      "id": "etela-savo-3",
+      "project": "etela-savo",
+      "question": "Tulisiko valtion rahoittaa Etelä-Savoon monisukupolvisia, esteettömiä yhteisökortteleita?",
+      "number": 6,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/6"
+    },
+    {
+      "id": "oulu-kemi-1",
+      "project": "oulu-kemi",
+      "question": "Tulisiko valtion tukea Kemin Veitsiluodon tehdasalueen ottamista uuteen teolliseen käyttöön?",
+      "number": 7,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/7"
+    },
+    {
+      "id": "oulu-kemi-2",
+      "project": "oulu-kemi",
+      "question": "Tulisiko valtion tukea vedenpuhdistus- ja kierrätysteknologian vientiä kehitysyhteistyön rahoituksella?",
+      "number": 8,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/8"
+    },
+    {
+      "id": "oulu-kemi-3",
+      "project": "oulu-kemi",
+      "question": "Tulisiko valtion tukea pohjoissuomalaisia pk-yrityksiä suuryritysten toimittajiksi?",
+      "number": 9,
+      "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/9"
+    }
+  ]
+}
