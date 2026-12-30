@@ -201,6 +201,28 @@ footer .lic{max-width:520px}
 }
 @media (max-width:560px){.ways{grid-template-columns:1fr}.pr{padding:30px 24px}.region{padding:22px;grid-template-columns:44px 1fr;gap:16px}.region .ic{width:44px;height:44px}.hero-inner{padding-top:100px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* aikakaari 1850-2050 */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.arc{position:relative;padding:26px 26px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(12,31,48,.72),rgba(7,19,31,.45));backdrop-filter:blur(6px);box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
+.arc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:96px}
+.arc-era{min-width:0}
+.arc-era b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.arc-era span{display:block;margin-top:10px;font-size:1.02rem;font-weight:600;color:#cfdde4;min-height:1.6em;transition:opacity .35s}
+.arc-era span.out{opacity:0}
+.arc-era b.future{background:linear-gradient(100deg,var(--aurora),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.arc-replay{flex:none;background:none;border:1px solid rgba(234,242,245,.22);color:var(--muted);font:inherit;font-size:.8rem;border-radius:999px;padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,color .2s,border-color .2s}
+.arc-replay.on{opacity:1;pointer-events:auto}.arc-replay:hover{color:var(--ink);border-color:rgba(234,242,245,.5)}
+.arc svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.arc .ax{font:500 11px Inter,sans-serif;fill:#6f8795;font-variant-numeric:tabular-nums}
+.arc .node{fill:#0c1f30;stroke:#5c7383;stroke-width:1.5;transition:fill .4s,stroke .4s}
+.arc .node.on{fill:var(--aurora);stroke:var(--aurora)}
+.arc-note{margin-top:10px;font-size:.74rem;color:#6f8795}
+.arc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.78rem;color:var(--muted);opacity:0;transition:opacity .6s}
+.arc-legend.on{opacity:1}
+.arc-legend i{display:inline-block;width:18px;height:0;border-top:2px dashed currentColor;vertical-align:middle;margin-right:7px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:0}.arc{margin-top:52px;max-width:640px}}
+@media (max-width:560px){.arc{padding:20px 18px 14px;border-radius:18px}.arc-head{min-height:84px}.arc .ax{font-size:19px}.hero-inner{padding-bottom:120px}}
 </style>
 </head>
 <body>
@@ -215,6 +237,7 @@ footer .lic{max-width:520px}
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="wrap hero-inner">
+    <div class="hero-grid"><div>
     <div class="eyebrow reveal">Avoin kansalais-, tutkimus- ja uudistumisprojekti</div>
     <h1 class="reveal d1">Suomi<br><b>2050</b></h1>
     <p class="lede reveal d2">Suomen seuraava vaurastumisen vaihe voi löytyä samoista voimavaroista, joiden varaan aiemmat sukupolvet rakensivat tämän maan. <strong>Rakennetaan tulevaisuutta yhdessä.</strong></p>
@@ -222,7 +245,17 @@ footer .lic{max-width:520px}
       <a class="btn btn-primary" href="#osallistu">Osallistu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="https://harrikayhko.fi/karkihankkeet/">Tutustu kärkihankkeisiin</a>
     </div>
-    <div class="yearbar reveal d3" aria-hidden="true"><span>1850</span><div class="track"><div class="fill" id="fill"></div><div class="dot" id="dot"></div></div><span id="year">1850</span></div>
+    </div>
+    <figure class="arc reveal d2" aria-label="Suomen kehityksen vaiheet 1850–2050">
+      <div class="arc-head">
+        <div class="arc-era" aria-live="off"><b id="arcY">1850</b><span id="arcT">Tervan ja metsän Suomi</span></div>
+        <button class="arc-replay" id="arcReplay" type="button">Toista ↻</button>
+      </div>
+      <svg id="arcSvg" viewBox="0 0 600 330" role="img" aria-label="Kaari kulkee 1850-luvun maatalousmaasta jälleenrakennuksen, kaupungistumisen, laman ja EU-jäsenyyden kautta nykyhetkeen, josta se haarautuu kolmeksi mahdolliseksi tulevaisuudeksi vuoteen 2050."></svg>
+      <div class="arc-legend" id="arcLegend"><span style="color:var(--sun)"><i></i>Uusi vaurastumisen vaihe</span><span style="color:#5aa9e6"><i></i>Hidas kasvu</span><span style="color:#8a7f86"><i></i>Pysähdys jatkuu</span></div>
+      <figcaption class="arc-note">Tyylitelty kuva kehityksen vaiheista. Ei mittausaineistoa; vuodet 2025–2050 ovat vaihtoehtoja, eivät ennuste.</figcaption>
+    </figure>
+    </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
 </header>
@@ -370,11 +403,54 @@ const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.class
 // Reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal,#pipe').forEach(el=>io.observe(el));
-// Year counter 1850 -> 2050
+// Aikakaari 1850 -> 2050
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const yr=document.getElementById('year'),fill=document.getElementById('fill'),dot=document.getElementById('dot');
-function setY(p){const y=Math.round(1850+200*p);yr.textContent=y;fill.style.width=dot.style.left=(p*100)+'%'}
-if(reduce)setY(1);else{const t0=performance.now()+700,D=3600;(function tick(t){let p=Math.min(1,Math.max(0,(t-t0)/D));p=1-Math.pow(1-p,3);setY(p);if(p<1)requestAnimationFrame(tick)})(performance.now())}
+(function(){
+const svg=document.getElementById('arcSvg');if(!svg)return;
+const NS='http://www.w3.org/2000/svg',X0=34,X1=566,Y0=300,YH=250;
+const X=y=>X0+(y-1850)/200*(X1-X0),Y=h=>Y0-h*YH;
+const P=[[1850,.04],[1870,.07],[1900,.13],[1913,.18],[1918,.13],[1938,.25],[1944,.22],[1950,.29],[1975,.55],[1990,.67],[1993,.59],[2008,.79],[2015,.76],[2025,.8]];
+const F=[{h:[.86,.96,1.04],c:'#f2c36b',w:2.6},{h:[.82,.85,.89],c:'#5aa9e6',w:1.8},{h:[.79,.78,.77],c:'#8a7f86',w:1.8}];
+const E=[[1850,'Tervan ja metsän Suomi'],[1862,'Rautatie ja höyrysahat'],[1917,'Itsenäisyys'],[1945,'Jälleenrakennus ja sotakorvaukset'],[1965,'Suuri muutto kaupunkeihin'],[1991,'Syvä lama'],[1995,'EU ja tietoyhteiskunta'],[2008,'Finanssikriisi ja pitkä pysähdys'],[2025,'Nyt: valintojen aika'],[2050,'Seuraava vaurastumisen vaihe?']];
+const pts=P.map(([y,h])=>[X(y),Y(h)]);
+function smooth(p){let d='M'+p[0][0]+','+p[0][1];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=' C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+','+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+','+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0].toFixed(1)+','+c[1].toFixed(1)}return d}
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const defs=el('defs',{});
+const lg=el('linearGradient',{id:'arcLine',x1:0,x2:1,y1:0,y2:0},defs);[['0','#5aa9e6'],['.75','#7fe0c4'],['1','#f2c36b']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg));
+const ag=el('linearGradient',{id:'arcArea',x1:0,x2:0,y1:0,y2:1},defs);[['0','rgba(127,224,196,.22)'],['1','rgba(127,224,196,0)']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},ag));
+const cp=el('clipPath',{id:'arcClip'},defs);const clipR=el('rect',{x:0,y:-40,width:X0,height:400},cp);
+[1900,1950,2000,2025].forEach(y=>{el('line',{x1:X(y),x2:X(y),y1:20,y2:Y0,stroke:y===2025?'rgba(242,195,107,.35)':'rgba(234,242,245,.07)','stroke-dasharray':y===2025?'3 4':''});});
+el('line',{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:'rgba(234,242,245,.14)'});
+[1850,1900,1950,2000,2050].forEach(y=>{const t=el('text',{x:X(y),y:Y0+20,'text-anchor':'middle',class:'ax'});t.textContent=y});
+const nowT=el('text',{x:X(2025),y:14,'text-anchor':'middle',class:'ax',fill:'#f2c36b'});nowT.textContent='nyt';nowT.style.fill='#c9a45c';
+const g=el('g',{'clip-path':'url(#arcClip)'});
+const dMain=smooth(pts);
+el('path',{d:dMain+' L'+X(2025)+','+Y0+' L'+X0+','+Y0+' Z',fill:'url(#arcArea)'},g);
+const main=el('path',{d:dMain,fill:'none',stroke:'url(#arcLine)','stroke-width':3,'stroke-linecap':'round'},g);
+const futs=F.map(f=>{const fp=[pts[pts.length-2],pts[pts.length-1]].concat(f.h.map((h,i)=>[X(2025+(i+1)*25/3),Y(h)]));const d='M'+pts[pts.length-1].map(v=>v.toFixed(1)).join(',')+' C'+smooth(fp).split(' C').slice(2).join(' C');return el('path',{d:d,fill:'none',stroke:f.c,'stroke-width':f.w,'stroke-dasharray':'5 6','stroke-linecap':'round',opacity:f.c==='#f2c36b'?1:.75},g)});
+const nodes=E.slice(0,-1).map(([y])=>{const c=el('circle',{r:4,class:'node'});return [y,c]});
+const endDot=el('circle',{cx:X(2050),cy:Y(F[0].h[2]),r:6,fill:'#f2c36b',opacity:0});endDot.style.transition='opacity .6s';
+const head=el('circle',{r:6,fill:'#f2c36b'});const halo=el('circle',{r:14,fill:'rgba(242,195,107,.18)'});svg.insertBefore(halo,head);
+// sample x->y
+function sampler(path){const L=path.getTotalLength(),s=[];for(let i=0;i<=300;i++){const p=path.getPointAtLength(L*i/300);s.push([p.x,p.y])}return x=>{for(let i=1;i<s.length;i++)if(s[i][0]>=x){const a=s[i-1],b=s[i],t=(x-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*t}return s[s.length-1][1]}}
+let yMain,yFut;function prep(){yMain=sampler(main);yFut=sampler(futs[0]);nodes.forEach(([y,c])=>{c.setAttribute('cx',X(y));c.setAttribute('cy',yMain(X(y)))})}
+const Yl=document.getElementById('arcY'),Tl=document.getElementById('arcT'),rep=document.getElementById('arcReplay'),leg=document.getElementById('arcLegend');
+let era=-1;
+function setEra(i){if(i===era)return;era=i;Tl.classList.add('out');setTimeout(()=>{Tl.textContent=E[i][1];Tl.classList.remove('out')},reduce?0:180)}
+function frame(year){const x=X(year);clipR.setAttribute('width',Math.max(0,x));
+  const y=year<=2025?yMain(x):yFut(x);head.setAttribute('cx',x);head.setAttribute('cy',y);halo.setAttribute('cx',x);halo.setAttribute('cy',y);
+  Yl.textContent=Math.round(year);Yl.classList.toggle('future',year>2025);
+  nodes.forEach(([ny,c])=>c.classList.toggle('on',year>=ny));
+  let i=0;E.forEach(([ey],k)=>{if(year>=ey)i=k});setEra(i);
+  const done=year>=2050;endDot.setAttribute('opacity',done?1:0);leg.classList.toggle('on',year>2030)}
+let raf=0,started=false;
+function play(){cancelAnimationFrame(raf);rep.classList.remove('on');const t0=performance.now(),D1=11000,D2=3200;
+  (function tick(t){const e=t-t0;let year;if(e<D1){year=1850+175*(e/D1)}else{const p=Math.min(1,(e-D1)/D2);year=2025+25*(1-Math.pow(1-p,2))}
+    frame(year);if(year<2050)raf=requestAnimationFrame(tick);else rep.classList.add('on')})(t0)}
+function start(){if(started)return;started=true;prep();if(reduce){frame(2050)}else{frame(1850);setTimeout(play,600)}}
+rep.addEventListener('click',play);
+const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();start()}},{threshold:.3});o.observe(svg);
+})();
 // Region hover link
 document.querySelectorAll('[data-r]').forEach(el=>{const r=el.dataset.r;el.addEventListener('mouseenter',()=>document.querySelectorAll('.region[data-r="'+r+'"]').forEach(x=>x.classList.add('on')));el.addEventListener('mouseleave',()=>document.querySelectorAll('.region.on').forEach(x=>x.classList.remove('on')))});
 // Atlas: Suomi kartalla
