@@ -1,0 +1,132 @@
+name: Neon Functions - tuotanto
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/neon-functions-production.yml'
+
+permissions:
+  contents: read
+concurrency:
+  group: suomi2050-neon-functions-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEON_PROJECT_ID: long-thunder-69174194
+      MAIL_DELIVERY_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm run build
+          npm test
+          npm install -g neon@9.26.0
+      - name: Deploy production backend without changing the Auth webhook
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          SUOMI2050_ADMIN_EMAIL: ${{ secrets.SUOMI2050_ADMIN_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_USER: info@suomi2050.fi
+          SMTP_FROM: info@suomi2050.fi
+          SMTP_PORT: '465'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "$NEON_API_KEY" ] || [ -z "$SUOMI2050_ADMIN_EMAIL" ]; then
+            echo "::error::Required repository secret missing"; exit 1
+          fi
+          log="$(mktemp)"
+          trap 'rm -f "$log" .env.local' EXIT
+          safe() {
+            local label="$1"; shift
+            if ! "$@" >"$log" 2>&1; then
+              echo "::error::$label failed"
+              if grep -qiE '401|unauthorized|unauthenticated|not signed in' "$log"; then echo 'Category: authentication';
+              elif grep -qiE '403|forbidden|permission' "$log"; then echo 'Category: permissions';
+              elif grep -qiE '404|not found' "$log"; then echo 'Category: resource not found';
+              elif grep -qiE 'quota|limit|upgrade|plan' "$log"; then echo 'Category: quota or plan';
+              elif grep -qiE 'bundle|build|module' "$log"; then echo 'Category: bundle or build';
+              else echo 'Category: other CLI or connection error'; fi
+              exit 1
+            fi
+            echo "$label: OK"
+          }
+          safe "Pull production Postgres credentials" neon env pull --project-id "$NEON_PROJECT_ID" --branch production --file .env.local --services postgres
+          node --env-file=.env.local --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          import {readFileSync} from 'node:fs';
+          const {Client}=createRequire(new URL('./backend/package.json',import.meta.url))('pg');
+          const url=process.env.DATABASE_URL_UNPOOLED;
+          if(!url) process.exit(1);
+          const client=new Client({connectionString:url.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
+          try {
+            await client.connect();
+            const r=await client.query('SELECT count(*)::int AS count FROM neon_auth."user" WHERE lower(email)=lower($1) AND "emailVerified" IS TRUE AND banned IS NOT TRUE',[process.env.SUOMI2050_ADMIN_EMAIL.trim()]);
+            if(r.rows[0].count!==1){console.error('Administrator must first have a verified production Auth account.');process.exitCode=1;}
+            else {
+              console.log('Verified production administrator: OK (identity withheld)');
+              for(const f of ['001-workspace.sql','002-collaboration.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+              console.log('Private workspace schema migrations: OK');
+            }
+          } catch { console.error('Production administrator check or private schema migration failed'); process.exitCode=1; }
+          finally { await client.end().catch(()=>{}); }
+          JS
+          safe "Plan production deployment" neon config plan --project-id "$NEON_PROJECT_ID" --branch production --env .env.local
+          safe "Deploy production Functions" neon deploy --project-id "$NEON_PROJECT_ID" --branch production --env .env.local --no-env-pull -y
+          safe "Pull production service configuration" neon env pull --project-id "$NEON_PROJECT_ID" --branch production --file .env.local --services functions,realtime,object-storage,auth
+          safe "Deploy with Realtime configuration" neon deploy --project-id "$NEON_PROJECT_ID" --branch production --env .env.local --no-env-pull -y
+          node --env-file=.env.local --input-type=module <<'JS'
+          const id=process.env.NEON_BRANCH_ID,suffix=process.env.NEON_FUNCTION_HOST_SUFFIX;
+          if(!/^br-[a-z0-9-]+$/.test(id??'')||!/^\.?compute\.[a-z0-9.-]+\.neon\.tech$/.test(suffix??'')) {console.error('Function host configuration unavailable');process.exit(1);}
+          const host=(slug)=>'https://'+id+'-'+slug+(suffix.startsWith('.')?'':'.')+suffix;
+          async function check(slug,path,expected,method='GET',body,origin){
+            const r=await fetch(host(slug)+path,{method,body,headers:{...(body?{'Content-Type':'application/json'}:{}),...(origin?{Origin:origin}:{})},signal:AbortSignal.timeout(90000)});
+            if(r.status!==expected)throw Error(slug+' '+path+' expected '+expected+' got '+r.status);
+            if(path==='/api/health'&&expected===200){const d=await r.json();if(d.service!==slug||d.status!=='ok')throw Error('Incorrect health response');}
+            if(origin==='https://suomi2050.fi'&&r.headers.get('access-control-allow-origin')!==origin)throw Error('CORS mismatch');
+            console.log(slug+' '+path+' HTTP '+r.status);
+          }
+          try{
+            await check('tyotila','/api/health',200,'GET',undefined,'https://suomi2050.fi');
+            await check('tyotila','/api/drafts',401);
+            await check('tyotila','/api/drafts',403,'GET',undefined,'https://example.invalid');
+            await check('kirjautumisposti','/api/health',200);
+            await check('kirjautumisposti','/api/admin/mail-test',401,'POST','{}');
+            await check('kirjautumisposti','/api/webhooks/neon-auth',401,'POST','{}');
+            const auth=new URL(process.env.NEON_AUTH_BASE_URL);
+            if(auth.protocol!=='https:'||!auth.hostname.endsWith('.neon.tech'))throw Error('Invalid public Auth URL');
+            console.log('Public workspace configuration: '+JSON.stringify({auth:auth.href,workspace:host('tyotila'),mail:host('kirjautumisposti')}));
+          }catch(e){console.error('Function smoke test failed: '+e.message);process.exit(1);}
+          JS
+          node --env-file=.env.local --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          import {randomUUID} from 'node:crypto';
+          const require=createRequire(new URL('./backend/package.json',import.meta.url));
+          const {S3Client,PutObjectCommand,GetObjectCommand,DeleteObjectCommand}=require('@aws-sdk/client-s3');
+          const client=new S3Client({forcePathStyle:true});
+          const Bucket='aineistot',Key='private/ci-smoke-'+randomUUID()+'.txt',Body='suomi2050 synthetic smoke test';
+          let uploaded=false;
+          try {
+            await client.send(new PutObjectCommand({Bucket,Key,Body,ContentType:'text/plain'}));uploaded=true;
+            const r=await client.send(new GetObjectCommand({Bucket,Key}));
+            if(await r.Body.transformToString()!==Body) throw Error('Mismatch');
+            console.log('Object Storage: synthetic write and read OK');
+          }catch{console.error('Object Storage smoke test failed');process.exitCode=1;}
+          finally{if(uploaded)try{await client.send(new DeleteObjectCommand({Bucket,Key}));console.log('Object Storage: synthetic test object removed');}catch{console.error('Test object cleanup failed');process.exitCode=1;}client.destroy();}
+          JS
+          echo "OTP delivery disabled. Existing Auth webhook remains unchanged."
