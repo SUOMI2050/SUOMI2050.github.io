@@ -1,5 +1,3 @@
-import {createAuthClient} from '@neon/auth';
-import {createRealtimeClient} from '@neon/realtime/client';
 const el=id=>document.getElementById(id);
 const show=(id,visible)=>el(id).hidden=!visible;
 const status=t=>el('status').textContent=t;
@@ -20,7 +18,7 @@ async function liveDrafts(){
  try{
   const open=()=>call('/api/drafts/live',{body:{}});
   const first=await open();if(epoch!==liveEpoch)return;
-  liveClient=createRealtimeClient({url:first.url});live=liveClient.subscribe(first.query);
+  const {createRealtimeClient}=await import('@neon/realtime/client');if(epoch!==liveEpoch)return;liveClient=createRealtimeClient({url:first.url});live=liveClient.subscribe(first.query);
   let initial=true;
   live.onChange(()=>{if(epoch!==liveEpoch)return;if(initial){initial=false;return;}renderDrafts().catch(()=>{});});
   const renew=async()=>{if(epoch!==liveEpoch)return;try{const next=await open();if(epoch!==liveEpoch)return;await live.renew(next.query);liveTimer=setTimeout(renew,Math.max(1000,next.query.expiresAt-Date.now()-10000));}catch{stopLive();}};
@@ -45,7 +43,7 @@ async function refresh(){
  el('draft-list').replaceChildren();el('file-list').replaceChildren();el('member-list').replaceChildren();
  const {data,error}=await auth.getSession();if(error)throw error;
  if(!data?.user||!data?.session){show('login',true);show('email-form',true);show('otp-form',false);status('Tunnistaudu sähköpostiin lähetettävällä koodilla.');return;}
- activeUserId=data.user.id;const member=await call('/api/workspace');activeRole=member.role;
+ activeUserId=data.user.id;show('account',true);el('identity').textContent=data.user.email??'';el('role').textContent='Tarkistetaan käyttöoikeutta…';let member;try{member=await call('/api/workspace');}catch{el('role').textContent='Käyttöoikeuden tarkistus ei onnistunut.';status('Päivitä sivu tai kirjaudu uudelleen.');return;}activeRole=member.role;
  show('account',true);el('identity').textContent=member.email;el('role').textContent=roles[member.role]??'Ei käyttöoikeutta';status('Olet kirjautunut.');
  if(!['participant','expert','admin'].includes(member.role))return;
  await renderDrafts();await renderFiles();show('drafts',true);show('write',['expert','admin'].includes(member.role));show('file-form',['expert','admin'].includes(member.role));void liveDrafts();
@@ -54,7 +52,7 @@ async function refresh(){
 }
 function task(id,fn){el(id).addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await fn();}catch{status('Toiminto ei onnistunut. Yritä uudelleen.');}finally{button.disabled=false;}});}
 async function start(){
- conf=await fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('missing config');return r.json();});for(const key of ['auth','workspace','mail']){const u=new URL(conf[key]);if(u.protocol!=='https:')throw Error('HTTPS required');}auth=createAuthClient(conf.auth);
+ conf=await fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('missing config');return r.json();});for(const key of ['auth','workspace','mail']){const u=new URL(conf[key]);if(u.protocol!=='https:')throw Error('HTTPS required');}const {createAuthClient}=await import('@neon/auth');auth=createAuthClient(conf.auth);
  task('email-form',async()=>{email=el('email').value.trim();const {error}=await auth.emailOtp.sendVerificationOtp({email,type:'sign-in'});if(error)throw error;show('email-form',false);show('otp-form',true);status('Tarkista sähköpostisi ja syötä kertakäyttöinen koodi.');});
  task('otp-form',async()=>{const {error}=await auth.signIn.emailOtp({email,otp:el('otp').value.trim()});if(error)throw error;el('otp').value='';await refresh();});
  el('change-email').addEventListener('click',()=>{show('email-form',true);show('otp-form',false);});
