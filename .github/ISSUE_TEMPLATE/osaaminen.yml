@@ -1,0 +1,31 @@
+name: "Tarjoa osaamistasi"
+description: "Julkinen, vapaaehtoinen osaamisilmoitus"
+body:
+  - type: markdown
+    attributes:
+      value: "Ehdotus on julkinen. Älä lisää yksityisiä yhteystietoja, henkilötietoja tai luottamuksellista aineistoa. Osallistuminen ei ole sitoumus eikä toteutuspäätös."
+  - type: textarea
+    id: kentta1
+    attributes:
+      label: "Mikä on osaamisalueesi?"
+    validations:
+      required: true
+  - type: textarea
+    id: kentta2
+    attributes:
+      label: "Mihin työpakettiin tai tehtävään haluaisit osallistua?"
+    validations:
+      required: true
+  - type: textarea
+    id: kentta3
+    attributes:
+      label: "Mitä voisit tuoda valmisteluun?"
+    validations:
+      required: false
+  - type: checkboxes
+    id: ehdot
+    attributes:
+      label: "Julkaisun periaatteet"
+      options:
+        - label: "Ymmärrän, että ehdotus on julkinen, ja minulla on oikeus jakaa julkaisemani aineisto."
+          required: true

@@ -1,0 +1,190 @@
+{
+  "version": "0.1",
+  "status": "valmisteluluonnos",
+  "packs": [
+    {
+      "id": "kaakkois-suomi",
+      "name": "Kaakkois-Suomi",
+      "title": "Energia- ja teollisuusteknologian verkosto",
+      "color": "#e5b57a",
+      "problem": "Miten olemassa olevasta energia-, teollisuus- ja satamaosaamisesta voi syntyä uutta vientiä ja monipuolisia työmahdollisuuksia?",
+      "source": "https://harrikayhko.fi/karkihankkeet/etela-kymenlaakso.html",
+      "items": [
+        [
+          "KS-01",
+          "Energia ja datakeskukset",
+          "Voivatko paikallinen energiajärjestelmä, hukkalämpö ja datakeskukset tuottaa alueelle lisää jalostusarvoa?",
+          "Sähkön ja lämmön kysyntä, verkon kapasiteetti, hukkalämmön hyödyntäjät, paikalliset hankintaketjut.",
+          "Energia- ja datakeskusyritykset, LUT-yliopisto ja kunnat mahdollisina osaamistahoina.",
+          "Energiajärjestelmän vaihtoehdot ja liiketoimintamallien vertailu.",
+          "Varmennetut asiakkaat, käyttökelpoinen lämpöratkaisu ja kannattavuus."
+        ],
+        [
+          "KS-02",
+          "Pienreaktoriteknologia ja teollinen valmistus",
+          "Mitä laitteita, järjestelmiä ja palveluja suomalainen osaaminen voisi toimittaa markkinoille?",
+          "Teknologian kypsyys, lupavaatimukset, markkinakysyntä, turvallisuus, toimitusketjut.",
+          "Energia- ja konepajayritykset, tutkimuslaitokset, viranomaisasiantuntemus.",
+          "Osaamis- ja alihankintakartoitus, ei voimalaitos- tai sijoituspäätöstä.",
+          "Todennettu asiakastarve, tekninen ja luvallinen toteutettavuus."
+        ],
+        [
+          "KS-03",
+          "Työ, asuminen ja alueen monipuolistuminen",
+          "Voivatko suuret investoinnit synnyttää työmahdollisuuksia myös niiden ulkopuolelle, esimerkiksi palveluissa ja luovilla aloilla?",
+          "Avoimet työpaikat, koulutuksen ja työelämän siirtymät, asuntojen hinta ja käyttöaste, kahden uran tarpeet.",
+          "Kunnat, työnantajat, oppilaitokset, yrittäjät ja asukkaat.",
+          "Kotitalouslähtöinen elinvoimasuunnitelma ja vaihtoehtoiset kokeilut.",
+          "Mitoitetut palvelut ja työnantajien kiinnostus; vaikutukset vertailualueeseen."
+        ]
+      ]
+    },
+    {
+      "id": "jarvi-suomi",
+      "name": "Järvi-Suomi",
+      "title": "Teollisen asumisen, matkailun ja logistiikan ekosysteemi",
+      "color": "#7fe0c4",
+      "problem": "Voidaanko vajaakäyttöisiä teollisia voimavaroja, osaamista ja vesistöjä yhdistää kannattavaksi uudeksi tuotannoksi ilman, että yksittäinen investointi lukitsee koko kehityspolun?",
+      "source": "https://harrikayhko.fi/karkihankkeet/etela-savo.html",
+      "items": [
+        [
+          "JS-01",
+          "Teollinen puurakentaminen ja pientuotanto",
+          "Voidaanko laivanrakennuksen toimintamallia soveltaa hajautettuun rakennusmoduulien tuotantoon?",
+          "Tehdaskiinteistöt, olemassa oleva kapasiteetti, raaka-aine, moduulien rajapinnat, sertifiointi, kustannukset ja kysyntä.",
+          "Puurakentajat, pienyritykset, arkkitehdit, suunnittelijat, VTT ja oppilaitokset ehdotettavina osaamistahoina.",
+          "Integraattori- ja valmistajaverkostomalli; vaihtoehdot olemassa olevien tilojen hyödyntämiseen.",
+          "Maksava asiakas, yhteensopivat komponentit ja kilpailukykyinen toimitusketju."
+        ],
+        [
+          "JS-02",
+          "Älykäs luksusasuminen ja vienti",
+          "Millainen suomalainen asumiskonsepti kiinnostaisi kansainvälisiä rakennuttajia, hotellitoimijoita tai kiinteistösijoittajia?",
+          "Kohdemarkkinat, paikalliset rakennusmääräykset, asiakkaiden maksuhalukkuus, tekoälyn hyöty, yksityisyys ja elinkaarikulut.",
+          "Arkkitehdit, teknologia- ja automaatioyritykset, paikalliset rakennuttajat, mahdollinen Business Finland / Team Finland -neuvonta.",
+          "Markkinaselvitys, digitaalinen suunnittelukonsepti ja pilottikohteen tarjousmalli; vertaillaan paikallista rakentamista ja Suomesta toimitettavia osia.",
+          "Maksava asiakas ja kumppani, luvat, vastuut, tietosuoja ja Suomen jalostusarvon laskenta."
+        ],
+        [
+          "JS-03",
+          "Yhteisöasuminen ja arjen palvelut",
+          "Voisiko Etelä-Savossa syntyä kohtuuhintaisia, eri-ikäisten yhteisöllisiä asumismalleja?",
+          "Asuntojen kysyntä, käyttöaste, hoivan ja arjen palvelutarve, esteettömyys, asumismenot.",
+          "Kunnat, asukkaat, rakentajat, hyvinvointialueet ja järjestöt.",
+          "Asumisen koekentän vaihtoehdot ja arviointisuunnitelma erillään luksusviennin liiketoiminnasta.",
+          "Vapaaehtoiset asukkaat, turvallinen ja saavutettava ratkaisu, toteuttaja ja rahoitus."
+        ],
+        [
+          "JS-04",
+          "Ympärivuotinen järvi- ja laivamatkailu",
+          "Millainen matkailutarjonta voisi kannattaa myös kesäsesongin ulkopuolella?",
+          "Kävijät, yöpymiset ja sesongit, maksuhalukkuus, laivaliikenteen ja talviolosuhteiden rajoitteet, ympäristövaikutukset.",
+          "Matkailuyritykset, varustamot, laivanrakentajat, kunnat ja tutkimusverkostot.",
+          "Itsenäinen matkailun liiketoiminta- ja saavutettavuusselvitys; hotellit, risteilyt ja talvituotteet vertailuun.",
+          "Kysyntänäyttö, turvallisuus, ympäristön kantokyky ja realistinen käyttöaste."
+        ],
+        [
+          "JS-05",
+          "Kolmen vesistöalueen multimodaalinen logistiikka",
+          "Voisivatko Vuoksen, Kymijoen ja Kokemäenjoen vesistöalueiden kuljetusketjut vähentää kokonaiskustannuksia?",
+          "Tavaravirrat, reitit, siirtokuormaus, kausivaihtelu, alusten ja väylien vaatimukset; tie-, raide- ja vesivaihtoehdot.",
+          "Suomen Sisävesiliiton asiantuntemus, kuljetusyritykset, teollisuus, satamat ja tutkimusorganisaatiot ehdotettuina.",
+          "Tavaravirtamalli ja vertailukelpoinen esiselvitys, mukaan lukien Kymi–Mäntyharju-kanavapari. JÄRVI-hankkeen mahdollinen työnjako sovitaan erikseen.",
+          "Riittävä todennettu kysyntä, ympäristö- ja lupaselvitykset, huoltovarmuus ja yhteiskuntataloudellinen arvio."
+        ],
+        [
+          "JS-06",
+          "Meriteknologia, alukset ja palveluverkosto",
+          "Voisivatko tavara- ja matkustajaliikenteen tarpeet synnyttää osaamista ja laitevalmistusta?",
+          "Kaluston nykytila, monikäyttöisyys, energiaratkaisut, turvallisuus ja ympärivuotisuuden realistisuus.",
+          "Varustamot, laivanrakennus- ja meriteknologiayritykset sekä tutkimus- ja koulutusorganisaatiot.",
+          "Aluskonseptien ja yhteisen testaus- ja kehittämisympäristön tarveselvitys.",
+          "Varmennetut käyttötapaukset ja teknis-taloudellinen toteutettavuus."
+        ]
+      ]
+    },
+    {
+      "id": "pohjois-suomi",
+      "name": "Pohjois-Suomi",
+      "title": "Ympäristö- ja infrastruktuuriteknologian keskus",
+      "color": "#c2aedf",
+      "problem": "Miten Oulun tutkimus- ja teknologiaosaaminen ja Kemin teolliset valmiudet voisivat täydentää toisiaan?",
+      "source": "https://harrikayhko.fi/karkihankkeet/oulu-kemi.html",
+      "items": [
+        [
+          "PS-01",
+          "Vesi-, energia- ja kiertotalouslaitteistot",
+          "Mitä rajattuja tuotteita ja palveluita kansainväliset asiakkaat tarvitsevat ja voivat ylläpitää?",
+          "Asiakastarpeet, materiaalit, energia, huolto, hankintakriteerit ja paikalliset olosuhteet.",
+          "Oulun yliopisto, Lapin yliopisto, teollisuuden ja ympäristöteknologian yritykset ehdotettuina.",
+          "Tarve- ja tuotekartoitus, valittavat demonstraattorit.",
+          "Todennettu asiakkuus ja elinkaarikannattavuus."
+        ],
+        [
+          "PS-02",
+          "Teollinen verkosto Oulu–Kemi",
+          "Voidaanko tutkimus, sarjatuotanto ja pk-yritysten erikoisosaaminen yhdistää ilman tarpeetonta uutta infrastruktuuria?",
+          "Kapasiteetti, tilat, osaaminen, kuljetukset, materiaalivirrat ja energia.",
+          "Kunnat, tuotantoyritykset, oppilaitokset ja tutkimusryhmät.",
+          "Arvoketju- ja tuotantoverkoston vaihtoehdot.",
+          "Kannattavat tilauskannat ja vastuulliset toimitusketjut."
+        ],
+        [
+          "PS-03",
+          "Kansainvälinen käyttöönotto ja kehitysyhteistyö",
+          "Millaiset kaupalliset tai kehitysyhteistyöhön kytkeytyvät mallit palvelevat paikallisia tarpeita kestävästi?",
+          "Ostajien tarpeet, paikallinen omistajuus, huolto ja koulutus, kilpailutus ja rahoitusehdot.",
+          "Kohdemaiden toimijat, yritykset, tutkimusorganisaatiot, mahdolliset EU- ja pohjoismaiset rahoittajat.",
+          "Vertailu liiketoiminta- ja kumppanuusmalleista; rahoituksen kelpoisuus tarkistettava.",
+          "Paikalliset kumppanit, todennettu tarve ja läpinäkyvä, kestävä rahoitus."
+        ]
+      ]
+    },
+    {
+      "id": "toimintaymparisto",
+      "name": "Kansallinen toimintaympäristö",
+      "title": "Uudistumista mahdollistavat rakenteet",
+      "color": "#f2c36b",
+      "problem": "Miten eri vaihtoehdot pääsevät tasapuolisesti tutkittaviksi ja päätöksentekoon? Tämä on kaikkia kolmea kärkihanketta palveleva tutkimusteema, ei neljäs aluehanke.",
+      "source": "https://harrikayhko.fi/karkihankkeet/toimintaymparisto.html",
+      "items": [
+        [
+          "TY-01",
+          "Tutkimusrahoitus ja päätösten valmistelu",
+          "Karsiutuvatko jotkin vaihtoehdot ennen yhteismitallista hankearviointia?",
+          "Rahoitushakujen kriteerit, julkiset päätösperusteet, reittien ja hankkeiden valmisteluvaiheet; myös vaihtoehtoiset selitykset.",
+          "Tutkijat, maakuntaliitot, viranomaisasiantuntijat ja kansalaisyhteiskunta.",
+          "Vertailukehys meri- ja sisävesialueiden suunnittelukyvylle sekä muille toimialoille.",
+          "Lähteistetty näyttö ja perusteltu, toteuttamiskelpoinen uudistusehdotus."
+        ],
+        [
+          "TY-02",
+          "Rahoitus, omistus ja kansalaisrahasto",
+          "Millaiset rahoitus- ja omistusmallit vahvistaisivat kotimaista jalostusarvoa ja kestävää omistajuutta?",
+          "Hankevaiheiden riskit, omistusmallit, rahoitusehdot, sääntely ja valtiontukikysymykset.",
+          "Rahoitus- ja oikeudelliset asiantuntijat, yritykset ja mahdolliset julkiset rahoittajat.",
+          "Vaihtoehtovertailu; kansalaisrahasto on tutkimuskysymys eikä varainkeruu.",
+          "Riippumaton arvio ja erilliset juridiset, taloudelliset ja rahoituspäätökset."
+        ],
+        [
+          "TY-03",
+          "Perheellistymisen ja työuran alun edellytykset",
+          "Millaiset alueelliset ratkaisut helpottaisivat nuorten siirtymistä työelämään ja kotitalouksien molempien uria?",
+          "Työllisyys, tulot, asumismenot, muuttoliike, perheellistyminen, kausaalisen vaikutuksen arviointi.",
+          "Kunnat, työmarkkinatoimijat, nuoret, tutkijat ja järjestöt.",
+          "Kokeilukehys, jossa myös mahdollisen kotiseutuvähennyksen vaihtoehtoja tutkitaan.",
+          "Vaikutusmekanismi, kohderyhmä, kustannukset, yhdenvertaisuus ja vertailuasetelma."
+        ],
+        [
+          "TY-04",
+          "Vaikuttavuus ja kokonaiskustannukset",
+          "Vähenevätkö kustannukset aidosti, siirtyvätkö ne muualle vai ehkäistäänkö niiden syntymistä?",
+          "Kuntien, valtion, yritysten ja kotitalouksien kustannukset, elinkaarivaikutukset ja ympäristö.",
+          "Taloustutkijat, tilastojen ja arvioinnin asiantuntijat sekä hankeryhmät.",
+          "Yhteinen mittaristo, vertailu-urat, epävarmuudet ja riippumaton arviointi.",
+          "Ennalta määritetyt mittarit ja ulkopuolisesti arvioitavissa oleva näyttö."
+        ]
+      ]
+    }
+  ]
+}

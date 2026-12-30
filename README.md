@@ -6,6 +6,18 @@ Tämä repositorio sisältää projektin julkisen etusivun: [suomi2050.github.io
 
 SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). Ensimmäisten kärkihankkeiden suunnitelmat ja lukijaäänestys löytyvät osoitteesta [harrikayhko.fi/karkihankkeet](https://harrikayhko.fi/karkihankkeet/).
 
+## Valmistelualusta 0.1
+
+- [Valmistelupöytä](https://suomi2050.github.io/valmistelu/)
+- [Perustamiskirjan luonnos 0.3](perustamiskirja.md)
+- [Kehityspolku](ROADMAP.md)
+- [Tutkimusohjelma](tutkimus/README.md)
+- [Osaamisverkosto](osallistujat/README.md)
+- [Osallistumisohje](CONTRIBUTING.md) ja [keskustelun periaatteet](CODE_OF_CONDUCT.md)
+- [Valmisteluloki](paatosloki/README.md)
+
+Työpaketit ovat avoimia valmistelukohteita. Mahdollinen toteutus, rahoitus ja kumppanuudet edellyttävät erillisiä päätöksiä. Sivuston työpakettinäkymät generoidaan komennolla `node scripts/generate-workspace.mjs`. Tarkistus: `python3 scripts/check-workspace.py`.
+
 ## Lisenssit
 
 | Sisältö | Lisenssi | Tiedosto |

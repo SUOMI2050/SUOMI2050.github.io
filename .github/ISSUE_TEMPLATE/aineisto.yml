@@ -1,0 +1,31 @@
+name: "Täydennä tutkimusaineistoa"
+description: "Lähde, havainto tai korjaus"
+body:
+  - type: markdown
+    attributes:
+      value: "Ehdotus on julkinen. Älä lisää yksityisiä yhteystietoja, henkilötietoja tai luottamuksellista aineistoa. Osallistuminen ei ole sitoumus eikä toteutuspäätös."
+  - type: textarea
+    id: kentta1
+    attributes:
+      label: "Lähteen nimi, julkaisija, vuosi ja linkki"
+    validations:
+      required: true
+  - type: textarea
+    id: kentta2
+    attributes:
+      label: "Mitä havainto kertoo tai mitä pitäisi korjata?"
+    validations:
+      required: true
+  - type: textarea
+    id: kentta3
+    attributes:
+      label: "Rajaukset, epävarmuus ja käyttöoikeus"
+    validations:
+      required: false
+  - type: checkboxes
+    id: ehdot
+    attributes:
+      label: "Julkaisun periaatteet"
+      options:
+        - label: "Ymmärrän, että ehdotus on julkinen, ja minulla on oikeus jakaa julkaisemani aineisto."
+          required: true

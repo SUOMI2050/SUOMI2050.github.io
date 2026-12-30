@@ -1,0 +1,31 @@
+name: "Esitä kehittämisehdotus"
+description: "Uusi idea tai työpaketin täydennys"
+body:
+  - type: markdown
+    attributes:
+      value: "Ehdotus on julkinen. Älä lisää yksityisiä yhteystietoja, henkilötietoja tai luottamuksellista aineistoa. Osallistuminen ei ole sitoumus eikä toteutuspäätös."
+  - type: textarea
+    id: kentta1
+    attributes:
+      label: "Mihin ongelmaan tai työpakettiin ehdotus liittyy?"
+    validations:
+      required: true
+  - type: textarea
+    id: kentta2
+    attributes:
+      label: "Mitä ehdotat?"
+    validations:
+      required: true
+  - type: textarea
+    id: kentta3
+    attributes:
+      label: "Mitä hyötyjä, kustannuksia tai riskejä tulisi arvioida?"
+    validations:
+      required: false
+  - type: checkboxes
+    id: ehdot
+    attributes:
+      label: "Julkaisun periaatteet"
+      options:
+        - label: "Ymmärrän, että ehdotus on julkinen, ja minulla on oikeus jakaa julkaisemani aineisto."
+          required: true
