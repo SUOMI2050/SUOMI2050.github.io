@@ -1,7 +1,7 @@
 import { createAuthClient } from '@neon/auth';
 import { bindAuthNav } from './nav.mjs';
 // Public Auth URL, not a database URL or a secret.
-const auth = createAuthClient('https://ep-orange-haze-bj2ycw7j.neonauth.c-3.eu-west-2.aws.neon.tech/neondb/auth');
+const auth = createAuthClient('https://ep-patient-dew-bhr5oj3y.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth');
 const nav = document.getElementById('auth-nav');
 if(nav) bindAuthNav(nav,auth);
 if(document.getElementById('email-form')){
