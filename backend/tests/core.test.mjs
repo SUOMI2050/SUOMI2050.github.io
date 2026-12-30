@@ -22,7 +22,7 @@ test('signed webhook accepts only correct event and rejects tampering, expiry an
  const message=renderMail(verified,'info@suomi2050.fi');assert.match(message.subject,/Kirjautumiskoodisi/);assert.match(message.text,/Älä jaa koodia/);assert.match(message.html,/123456/);
 });
 test('Postgres schema, approval, role gates, mail deduplication and API authorization',async()=>{
- const pg=new PGlite();await pg.exec(await readFile(new URL('../migrations/001-workspace.sql',import.meta.url),'utf8'));
+ const pg=new PGlite();await pg.exec(await readFile(new URL('../migrations/001-workspace.sql',import.meta.url),'utf8'));await pg.exec(await readFile(new URL("../migrations/002-collaboration.sql",import.meta.url),"utf8"));
  const sql=async(strings,...values)=>(await pg.query(strings.reduce((s,t,i)=>s+t+(i<values.length?'$'+(i+1):''),''),values)).rows;
  const verified={id:'a',email:'admin@example.com',emailVerified:true}, user={id:'b',email:'test@example.com',emailVerified:true};
  const admin=await membership(sql,verified,verified.email), pending=await membership(sql,user,verified.email);

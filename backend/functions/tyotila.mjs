@@ -1,0 +1,71 @@
+import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,isUUID} from './shared.mjs';
+import {membership,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole} from '../lib/workspace.mjs';
+import {uploadFile,getFile} from './storage.mjs';
+import {createRealtime,rawSql} from '@neon/realtime/server';
+export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authenticate=identity,upload=uploadFile,download=getFile,seal=async (member)=>{
+ const secret=env.APP_REALTIME_SECRET||env.NEON_REALTIME_SECRET;
+ const realtimeUrl=env.APP_REALTIME_URL||env.NEON_REALTIME_URL;
+ if(!secret||!realtimeUrl)throw Error('Realtime not configured');
+ const r=createRealtime({secret,db:'neondb'});
+ const query=rawSql('SELECT d.id,d.title,d.updated_at FROM suomi2050_private.drafts d JOIN suomi2050_private.members m ON m.user_id=$1 WHERE m.role IN (\'participant\',\'expert\',\'admin\') ORDER BY d.updated_at DESC LIMIT 100',[member.user_id]);
+ return {query:await r.seal({query}),url:realtimeUrl};
+}}={}){
+ return async request=>{
+  const reply=(value,status=200)=>json(request,value,status);const url=new URL(request.url),path=url.pathname.replace(/\/$/,'');
+  if(!originAllowed(request))return reply({error:'Invalid origin'},403);
+  if(request.method==='OPTIONS')return preflight(request);
+  if(path==='/api/health'&&request.method==='GET')return reply({service:'tyotila',status:'ok'});
+  if(!request.headers.has('authorization'))return reply({error:'Sign in required'},401);
+  try{
+   const sql=makeSQL(),user=await authenticate(request,sql,env);if(!user)return reply({error:'Sign in required'},401);
+   const member=await membership(sql,user,env.SUOMI2050_ADMIN_EMAIL);if(!member)return reply({error:'Verified email required'},403);
+   if(path==='/api/workspace'&&request.method==='GET')return reply({role:member.role,email:member.email});
+   if(!mayRead(member))return reply({error:'Membership approval required'},403);
+   if(path==='/api/drafts'&&request.method==='GET')return reply({drafts:await listDrafts(sql)});
+   if(path==='/api/drafts'&&request.method==='POST'){
+    if(!mayWrite(member))return reply({error:'Writing permission required'},403);
+    const draft=await createDraft(sql,member,await readJSON(request));return draft?reply({draft},201):reply({error:'Invalid draft'},400);
+   }
+   if(path==='/api/members'&&request.method==='GET')return member.role==='admin'?reply({members:await listMembers(sql)}):reply({error:'Administrator required'},403);
+   if(path==='/api/members/role'&&request.method==='POST'){
+    if(member.role!=='admin')return reply({error:'Administrator required'},403);
+    const changed=await changeRole(sql,member,await readJSON(request,8192));return changed?reply({member:changed}):reply({error:'Invalid role change'},400);
+   }
+   if(path==='/api/comments'&&request.method==='GET'){
+    const draft=url.searchParams.get('draft');if(!isUUID(draft))return reply({error:'Invalid draft'},400);
+    return reply({comments:await sql`SELECT id,body,created_at FROM suomi2050_private.comments WHERE draft_id=${draft}::uuid ORDER BY created_at DESC LIMIT 100`});
+   }
+   if(path==='/api/comments'&&request.method==='POST'){
+    const b=await readJSON(request,8192);if(!isUUID(b.draft)||typeof b.body!=='string'||!b.body.trim()||b.body.length>4000)return reply({error:'Invalid comment'},400);
+    const [comment]=await sql`INSERT INTO suomi2050_private.comments(draft_id,author_id,body) SELECT id,${member.user_id},${b.body.trim()} FROM suomi2050_private.drafts WHERE id=${b.draft}::uuid RETURNING id,body,created_at`;return comment?reply({comment},201):reply({error:'Draft not found'},404);
+   }
+   if(path==='/api/votes'&&request.method==='GET'){
+    const draft=url.searchParams.get('draft');if(!isUUID(draft))return reply({error:'Invalid draft'},400);
+    return reply({votes:await sql`SELECT choice,count(*)::int AS count FROM suomi2050_private.votes WHERE draft_id=${draft}::uuid GROUP BY choice`});
+   }
+   if(path==='/api/votes'&&request.method==='POST'){
+    const b=await readJSON(request,8192);if(!isUUID(b.draft)||!['support','oppose','abstain'].includes(b.choice))return reply({error:'Invalid vote'},400);
+    const [vote]=await sql`INSERT INTO suomi2050_private.votes(draft_id,user_id,choice) SELECT id,${member.user_id},${b.choice} FROM suomi2050_private.drafts WHERE id=${b.draft}::uuid ON CONFLICT(draft_id,user_id) DO UPDATE SET choice=EXCLUDED.choice RETURNING choice`;return vote?reply({vote}):reply({error:'Draft not found'},404);
+   }
+   if(path==='/api/drafts/approve'&&request.method==='POST'){
+    if(member.role!=='admin')return reply({error:'Administrator required'},403);
+    const b=await readJSON(request,8192);if(!isUUID(b.draft)||typeof b.approved!=='boolean')return reply({error:'Invalid decision'},400);
+    const [decision]=await sql`UPDATE suomi2050_private.drafts SET approved=${b.approved},updated_at=now() WHERE id=${b.draft}::uuid RETURNING id,approved`;return decision?reply({decision}):reply({error:'Draft not found'},404);
+   }
+   if(path==='/api/files'&&request.method==='GET')return reply({files:await sql`SELECT id,title,size_bytes,created_at FROM suomi2050_private.files ORDER BY created_at DESC LIMIT 100`});
+   if(path==='/api/files'&&request.method==='POST'){
+    if(!mayWrite(member))return reply({error:'Writing permission required'},403);
+    if(request.headers.get('content-type')!=='application/pdf')return reply({error:'Only PDF files'},415);
+    const file=await upload(sql,member,await readBody(request,10*1024*1024),url.searchParams.get('title'));return file?reply({file},201):reply({error:'Invalid file'},400);
+   }
+   if(path==='/api/files/download'&&request.method==='GET'){
+    const id=url.searchParams.get('id');if(!isUUID(id))return reply({error:'Invalid file'},400);
+    const stream=await download(sql,id);if(!stream)return reply({error:'File not found'},404);
+    const h=headers(request);h.set('Content-Type','application/pdf');h.set('Content-Disposition','attachment; filename="aineisto.pdf"');h.set('Content-Security-Policy',"sandbox");return new Response(stream,{headers:h});
+   }
+   if(path==='/api/drafts/live'&&request.method==='POST')return reply(await seal(member));
+   return reply({error:'Not found'},404);
+  }catch{return reply({error:'Service unavailable'},503);}
+ };
+}
+export default {fetch:createWorkspaceHandler()};

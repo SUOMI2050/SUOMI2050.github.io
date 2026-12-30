@@ -4,7 +4,7 @@ Erillinen Vercel-sovellus. Nykyinen GitHub Pages -julkaisu ja sen Neon Auth -kir
 
 ## Käyttöönotto
 
-1. Tee Neonin testihaara ja aja `migrations/001-workspace.sql` ensin siinä. Kun testit on tehty, aja sama tiedosto production-haarassa. Taulut ovat erillisessä `suomi2050_private`-skeemassa; `neon_auth`-tauluja ei muokata.
+1. Tee Neonin testihaara ja aja migraatiot `migrations/001-workspace.sql` ja `migrations/002-collaboration.sql` ensin siinä. Kun testit on tehty, aja samat tiedostot production-haarassa. Taulut ovat erillisessä `suomi2050_private`-skeemassa; `neon_auth`-tauluja ei muokata.
 2. Luo rajattu sovellusrooli SQL:llä (ei superuser, roolien luontioikeutta tai tietokannan omistajuutta). Aseta vahva erillinen salasana suoraan Neonissa. Älä käytä omistajan yhteysmerkkijonoa sovelluksen ajonaikaisissa asetuksissa.
    ```sql
    CREATE ROLE suomi2050_runtime LOGIN;
@@ -38,3 +38,18 @@ Erillinen Vercel-sovellus. Nykyinen GitHub Pages -julkaisu ja sen Neon Auth -kir
 ## Paikallinen tarkistus
 
 `npm ci`, `npm run build`, `npm test`. Testit käyttävät paikallista PGlite-Postgresia ja testiallekirjoitusta; ne eivät lähetä oikeaa sähköpostia eivätkä koske Neonin tuotantoon. Vercelissä ja Neonissa tapahtuva varsinainen päästä päähän -testi tehdään erikseen.
+
+## Frankfurtin Neon Functions (uusi ensisijainen käyttöönotto)
+
+Vercel-ohje edellä koskee aiempaa vaihtoehtoa. Frankfurtissa käytetään kahta Neon Functionia, määriteltynä repon juuressa olevassa `neon.ts`:ssa:
+
+- `tyotila`: JWT:n ja vahvistetun käyttäjän tarkistus, roolit, luonnokset, kommentit, luonnoskohtaiset äänet, hyväksyntä, PDF-aineistot, jäsenyyteen sidottu Realtime-kysely. Hyväksyminen merkitsee luonnoksen hyväksytyksi, mutta ei automaattisesti julkaise yksityistä aineistoa GitHubiin.
+- `kirjautumisposti`: Neonin Ed25519-allekirjoitetun `send.otp`-tapahtuman vastaanotto, idempotentti toimitus ja ylläpitäjälle omaan osoitteeseen lähetettävä testiviesti. Koodia ei tallenneta eikä lokiteta. Oletusarvoisesti varsinaista OTP-lähetystä ei aktivoida.
+
+Käyttöönotto: Neon CLI:n täytyy olla kirjautunut oikeaan projektiin. Asenna riippuvuudet `npm ci` ja `npm ci --prefix backend`. Varmista `neon.ts`:n palvelut ja `neon config plan`; luo testihaara, aja siellä migraatiot järjestyksessä `001-workspace.sql`, `002-collaboration.sql` unpooled-yhteydellä. Tarkista SQL-skeema ja käyttöoikeudet. Käytä erillistä ajonaikaista roolia jos hostingin tunnusmalli sallii sen. Älä kytke suojattua työtilaa julkiseen käyttöön, ennen kuin kahdella oikealla käyttäjällä on todennettu pääsy ja estot.
+
+Aseta paikalliseen gitignored `.env.local`-tiedostoon ylläpitäjän vahvistettu osoite (`SUOMI2050_ADMIN_EMAIL`), sekä SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM. Pidä `MAIL_DELIVERY_ENABLED=false`. Salasanat vain salaisuusasetuksiin. Zonerin oikea SMTP-host tarkistetaan postitilin asetuksista. Suorita `neon deploy --env .env.local`; kirjaa kutsuosoitteet ilman salaisuuksia. Jos Realtime-muuttujat eivät vielä olleet käytettävissä ensimmäisessä deployssa, tee `neon env pull` ja uusi deploy. Työtilan Realtime-rajapinta palauttaa lyhytikäisen jäsenyyteen sidotun kyselyn, ei salaisuutta.
+
+UI:n lähdetiedosto on `backend/neon-ui/`. Rakenna `npm run build`, kopioi HTML, CSS, JS ja `config.example.json` nimellä `config.json` erilliseen GitHub Pages -työtilan kansioon vasta kun kutsuosoitteet on todennettu. Config sisältää vain julkisen Auth-osoitteen ja kummankin Functionin HTTPS-pohjaosoitteen. Julkista sisältöä ei siirretä työtilan hakemistoon eikä salaisia materiaaleja GitHubiin.
+
+Testaa ensin työtilan API, PDF:t ja live-tilaus kahdella käyttäjätilillä. Tämän jälkeen lähetä työtilasta ylläpitäjän testiviesti ja varmista saapuminen. Vasta onnistuneen testin jälkeen aseta MAIL_DELIVERY_ENABLED=true, deploy ja aktivoi Better Authin webhook vain `send.otp`-tapahtumaan osoitteessa kirjautumispostin kutsuosoite + `/api/webhooks/neon-auth`. Testaa testiharaan ensin. Tuotannon virhetilanteessa poista webhook käytöstä välittömästi; Neon palauttaa oletusviestin. Nykyistä julkista kirjautumista ei tarvitse muuttaa.

@@ -4,3 +4,6 @@ node_modules/
 !.env.example
 public/workspace.js
 .vercel/
+
+neon-ui/workspace.js
+neon-ui/config.json

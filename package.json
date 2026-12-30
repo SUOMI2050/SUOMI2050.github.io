@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@neon/auth": "0.10.0",
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "scripts": {
+    "build": "npm --prefix backend run build && python3 scripts/check-workspace.py && node scripts/check-calculators.cjs && node scripts/check-votes.cjs",
+    "start": "node --env-file-if-exists=.env.local backend/functions/local.mjs",
+    "test": "npm --prefix backend test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "name": "suomi2050",
+  "private": true
+}

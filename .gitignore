@@ -1,0 +1,9 @@
+.neon
+node_modules/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+server/ui/auth.bundle.js
