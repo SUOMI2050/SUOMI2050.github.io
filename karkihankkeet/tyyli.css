@@ -555,3 +555,28 @@ footer a{color:var(--ink-2)}
 
 /* SUOMI 2050: yhteisen valmistelun tila */
 .integration-notice{max-width:1100px;margin:1rem auto;padding:1rem 1.25rem;border:1px solid #85a89a;border-radius:12px;background:#e8f2ed;color:#173b31}.integration-notice p{margin:.45rem 0}.integration-notice a{color:#235e43;text-decoration:underline;font-weight:650}@media(max-width:700px){.integration-notice{margin:.75rem 1rem}}
+/* SUOMI 2050 · tiivistelmä ja syventävä osa */
+.hero h1.long{font-size:clamp(1.75rem,5.4vw,3.3rem);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;max-width:22ch}
+.hero .summary{max-width:62ch;margin:14px 0 0}.hero .summary p{margin:0 0 .6em;color:#e7efeb;font-size:1.02rem;line-height:1.55}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.hero-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#f2c36b;color:#11211f!important;font-weight:700;text-decoration:none;font-size:.95rem}
+.hero-btn:hover{background:#ffd88c}.hero-btn.ghost{background:transparent;color:#fff!important;border:1px solid rgba(255,255,255,.45)}.hero-btn.ghost:hover{background:rgba(255,255,255,.1)}
+.draft-line{font-size:.82rem!important;color:#c9d8d1!important;margin:10px 0 0!important;max-width:70ch}.draft-line strong{color:#fff}
+.deep-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:48px 0 40px;padding:clamp(22px,4vw,44px);background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 4px);box-shadow:var(--shadow);border-top:5px solid var(--accent)}
+.deep-card h2{margin:.1em 0 .3em}.deep-card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.deep-card li a{display:inline-block;padding:6px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:600;color:var(--ink-2);background:var(--paper)}.deep-card li a:hover{background:var(--paper-2)}
+.btn-deep{display:inline-block;padding:11px 18px;border-radius:999px;background:var(--accent-ink);color:#fff!important;text-decoration:none;font-weight:700}
+.deep-hero{padding:clamp(26px,4.5vw,56px)}
+.glossary{margin:26px 0;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}.glossary h2{font-size:1.15rem;margin:0 0 10px}.glossary dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 22px}.glossary dt{font-weight:700;font-size:.9rem}.glossary dd{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.stat-note{margin:22px 0 0;padding:14px 18px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card));border-radius:0 var(--r-s) var(--r-s) 0;font-size:.95rem}
+.ctx-intro{max-width:70ch;color:var(--ink-2)}
+.ctx-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);box-shadow:var(--shadow)}
+.ctx-table{border-collapse:collapse;width:100%;min-width:480px;font-variant-numeric:tabular-nums}
+.ctx-table th,.ctx-table td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}.ctx-table tr:last-child>*{border-bottom:0}
+.ctx-table thead th{font-size:.8rem;vertical-align:bottom;color:var(--ink)}.ctx-table thead small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+.ctx-table tbody th{text-align:left;font-weight:600;font-size:.9rem;color:var(--ink-2)}.ctx-table td{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+.ctx-table th:first-child{text-align:left}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:700px){.deep-card{grid-template-columns:1fr}.hero .summary p{font-size:.97rem}}
+.ctx-table th,.ctx-table td{border-bottom:1px solid var(--line)!important;border-top:0!important;background:none}
+.ctx-table thead th{border-bottom:2px solid var(--ink)!important}
+@media(max-width:600px){.ctx-table{min-width:0}.ctx-table th,.ctx-table td{padding:9px 7px}.ctx-table thead th{font-size:.68rem;letter-spacing:.02em}.ctx-table thead small{font-size:.66rem}.ctx-table tbody th{font-size:.8rem}.ctx-table td{font-size:1rem}}
+.ctx-table td{white-space:nowrap}@media(max-width:600px){.ctx-table td{font-size:.95rem}.ctx-table tbody th{min-width:0;hyphens:auto}}
