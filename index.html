@@ -280,7 +280,7 @@ footer{background:#0d201e}
 <nav id="nav"><div class="wrap">
   <a class="brand" href="./"><i></i>SUOMI 2050</a>
   <div class="navlinks"><a href="karkihankkeet/">Kärkihankkeet</a><a href="karkihankkeet/alueet/">Alueet</a><a href="aanestys/">Äänestys</a><a href="valmistelu/">Valmistelupöytä</a></div>
-  <a class="btn btn-ghost" style="padding:9px 18px;font-size:.85rem" href="kirjaudu/">Kirjaudu</a>
+  <a id="auth-nav" class="btn btn-ghost" style="padding:9px 18px;font-size:.85rem" href="kirjaudu/" aria-live="polite">Kirjaudu</a>
 </div></nav>
 
 <header class="hero">
@@ -557,5 +557,6 @@ function draw(){cx.clearRect(0,0,W,H);const rows=34,step=Math.max(10,W/120);
   t+=.0035;if(!reduce)requestAnimationFrame(draw)}
 draw();
 </script>
+<script type="module" src="kirjaudu/auth.js?v=3"></script>
 </body>
 </html>

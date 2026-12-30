@@ -1,6 +1,10 @@
 import { createAuthClient } from '@neon/auth';
+import { bindAuthNav } from './nav.mjs';
 // Public Auth URL, not a database URL or a secret.
 const auth = createAuthClient('https://ep-orange-haze-bj2ycw7j.neonauth.c-3.eu-west-2.aws.neon.tech/neondb/auth');
+const nav = document.getElementById('auth-nav');
+if(nav) bindAuthNav(nav,auth);
+if(document.getElementById('email-form')){
 const el = id => document.getElementById(id);
 const emailForm=el('email-form'),otpForm=el('otp-form'),session=el('session'),status=el('status');
 let email='';
@@ -30,3 +34,4 @@ task(otpForm,async()=>{const {error}=await auth.signIn.emailOtp({email,otp:el('o
 el('change-email').addEventListener('click',()=>{el('otp').value='';show(emailForm);message('Anna sähköpostiosoitteesi.');});
 el('signout').addEventListener('click',async()=>{try{const {error}=await auth.signOut();if(error)throw error;await refresh();}catch{message('Uloskirjautuminen ei onnistunut. Yritä uudelleen.');}});
 refresh().catch(()=>{show(emailForm);message('Kirjautumispalveluun ei saatu yhteyttä. Voit yrittää kirjautumista uudelleen.');});
+}
