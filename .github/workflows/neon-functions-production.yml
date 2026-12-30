@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 20
     env:
       NEON_PROJECT_ID: long-thunder-69174194
-      MAIL_DELIVERY_ENABLED: 'false'
+      MAIL_DELIVERY_ENABLED: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +34,7 @@ jobs:
           npm run build
           npm test
           npm install -g neon@9.26.0
-      - name: Deploy production backend without changing the Auth webhook
+      - name: Deploy production backend and verify Finnish OTP cutover
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           SUOMI2050_ADMIN_EMAIL: ${{ secrets.SUOMI2050_ADMIN_EMAIL }}
@@ -145,4 +145,53 @@ jobs:
             console.log('Zoner: CI SMTP verification unavailable ('+code+'); verify from Neon using administrator button');
           } finally { transport.close(); }
           JS
-          echo "OTP delivery disabled. Existing Auth webhook remains unchanged."
+          node --env-file=.env.local --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          const {Client}=createRequire(new URL('./backend/package.json',import.meta.url))('pg');
+          const auth=process.env.NEON_AUTH_BASE_URL.replace(/\/$/,'');
+          const branch=process.env.NEON_BRANCH_ID;
+          const target='https://br-twilight-recipe-bh1xv7el-kirjautumisposti.compute.c-10.eu-central-1.aws.neon.tech/api/webhooks/neon-auth';
+          const api='https://console.neon.tech/api/v2/projects/long-thunder-69174194/branches/'+branch+'/auth/webhooks';
+          const headers={Authorization:'Bearer '+process.env.NEON_API_KEY,'Content-Type':'application/json'};
+          const request=async (url,options={})=>fetch(url,{...options,signal:AbortSignal.timeout(60000)});
+          const client=new Client({connectionString:process.env.DATABASE_URL_UNPOOLED.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
+          let changed=false, old;
+          try {
+            if(branch!=='br-twilight-recipe-bh1xv7el'||auth!=='https://ep-patient-dew-bhr5oj3y.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth') throw Error('Production branch guard failed');
+            await client.connect();
+            const count=async()=>Number((await client.query("SELECT count(*)::int AS n FROM suomi2050_private.mail_deliveries WHERE status='sent'")).rows[0].n);
+            const before=await count();
+            const keys=await request(auth+'/.well-known/jwks.json');
+            if(!keys.ok||!(await keys.json()).keys?.length) throw Error('Production signing keys unavailable');
+            const config=await request(api,{headers});
+            if(!config.ok)throw Error('Read production webhook HTTP '+config.status);
+            old=await config.json();
+            if(old.enabled){
+              if(old.webhook_url!==target||old.enabled_events?.length!==1||old.enabled_events[0]!=='send.otp')throw Error('Existing unrelated production webhook; refusing overwrite');
+              console.log('Production Finnish OTP webhook already active; no extra email sent');
+            }else{
+              const put=await request(api,{method:'PUT',headers,body:JSON.stringify({enabled:true,webhook_url:target,enabled_events:['send.otp'],timeout_seconds:10})});
+              if(!put.ok)throw Error('Configure production webhook HTTP '+put.status);
+              changed=true;
+              const otp=await request(auth+'/email-otp/send-verification-otp',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://suomi2050.fi'},body:JSON.stringify({email:process.env.SUOMI2050_ADMIN_EMAIL.trim(),type:'sign-in'})});
+              console.log('Production Auth OTP request HTTP '+otp.status);
+              if(!otp.ok)throw Error('Production OTP request failed');
+              let delivered=false;
+              for(let i=0;i<20;i++){if(await count()>before){delivered=true;break;}await new Promise(r=>setTimeout(r,1500));}
+              if(!delivered)throw Error('No signed production event recorded as sent');
+              console.log('Production signed webhook and SMTP delivery: OK');
+              console.log('Finnish OTP sender activated');
+            }
+          }catch(e){
+            const allowed=/^(Production branch guard failed|Production signing keys unavailable|Read production webhook HTTP \d+|Existing unrelated production webhook; refusing overwrite|Configure production webhook HTTP \d+|Production OTP request failed|No signed production event recorded as sent)$/;
+            console.error(allowed.test(e.message)?e.message:'Production cutover failed (details withheld)');
+            if(changed){
+              try{
+                const rollback=await request(api,{method:'PUT',headers,body:JSON.stringify({enabled:false})});
+                if(!rollback.ok)throw Error('Rollback failed');
+                console.log('Production webhook disabled; default Auth email restored');
+              }catch{console.error('URGENT: automatic rollback failed; disable webhook in Neon Console');}
+            }
+            process.exitCode=1;
+          }finally{await client.end().catch(()=>{});}
+          JS
