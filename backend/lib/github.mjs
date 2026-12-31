@@ -26,17 +26,24 @@ export function createGitHub({token,fetchImpl=fetch,branch='main'}={}){
    if(data?.type!=='file'||typeof data.content!=='string')throw Error('Not a file');
    return {html:unb64(data.content),sha:data.sha};
   },
-  async openPullRequest({id,page,blockId,beforeHtml,afterHtml,title,body}){
+  // One pull request for one or many approved block changes. Changes on the same page are applied
+  // to that page together; any block whose source differs from the approved text aborts the whole request.
+  async openPullRequest(input){
    if(!token){const e=Error('Not configured');e.code='not_configured';throw e;}
+   const changes=input.changes??[{id:input.id,page:input.page,blockId:input.blockId,beforeHtml:input.beforeHtml,afterHtml:input.afterHtml}];
    const ref=await call('/git/ref/heads/'+branch);
-   const {html,sha}=await this.readPage(page);
-   const block=getBlock(html,blockId);
-   if(!block||block.inner!==beforeHtml){const e=Error('Source changed');e.code='conflict';throw e;}
-   const next=replaceBlock(html,blockId,afterHtml);
-   const head='muutosehdotus/'+id.slice(0,8);
-   try{await call('/git/refs',{method:'POST',body:{ref:'refs/heads/'+head,sha:ref.object.sha}});}catch(e){if(e.status!==422)throw e;const e2=Error('Branch exists');e2.code='conflict';throw e2;}
-   await call('/contents/'+page.split('/').map(encodeURIComponent).join('/'),{method:'PUT',body:{message:title+' ('+page+'#'+blockId+')',content:b64(next),sha,branch:head}});
-   const pr=await call('/pulls',{method:'POST',body:{title,head,base:branch,body,maintainer_can_modify:true}});
+   const pages=new Map();for(const c of changes){if(!pages.has(c.page))pages.set(c.page,[]);pages.get(c.page).push(c);}
+   const files=[],conflicts=[];
+   for(const [page,list] of pages){
+    let {html,sha}=await this.readPage(page);
+    for(const c of list){const block=getBlock(html,c.blockId);if(!block||block.inner!==c.beforeHtml){conflicts.push(c.id);continue;}html=replaceBlock(html,c.blockId,c.afterHtml);}
+    files.push({page,html,sha,count:list.length});
+   }
+   if(conflicts.length){const e=Error('Source changed');e.code='conflict';e.ids=conflicts;throw e;}
+   const head=(changes.length>1?'muutoserä/':'muutosehdotus/')+String(input.branchId??changes[0].id).slice(0,8);
+   try{await call('/git/refs',{method:'POST',body:{ref:'refs/heads/'+head,sha:ref.object.sha}});}catch(e){if(e.status!==422)throw e;const e2=Error('Branch exists');e2.code='conflict';e2.ids=[];throw e2;}
+   for(const f of files)await call('/contents/'+f.page.split('/').map(encodeURIComponent).join('/'),{method:'PUT',body:{message:input.title+' ('+f.page+', '+f.count+' lohko'+(f.count>1?'a':'')+')',content:b64(f.html),sha:f.sha,branch:head}});
+   const pr=await call('/pulls',{method:'POST',body:{title:input.title,head,base:branch,body:input.body,maintainer_can_modify:true}});
    return {number:pr.number,url:pr.html_url};
   },
   async merged(number){const pr=await call('/pulls/'+Number(number));return pr?.merged===true;}

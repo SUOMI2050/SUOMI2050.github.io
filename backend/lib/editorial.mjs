@@ -50,23 +50,30 @@ export async function editorialRoute(sql,member,request,url,readJSON,{github}={}
   FROM suomi2050_private.members m WHERE m.user_id=${member.user_id} AND m.role IN ('influencer','expert') RETURNING id`;
   return p?result({id:p.id},201):failure('Permission unavailable',409);
  }
- if(!isUUID(b.id)||!valid(b.note,4000))return failure('Invalid event');
  if(path==='/api/editorial/pull-request'){
+  // Ylläpito voi koota yhden tai useamman hyväksytyn tekstimuutoksen samaan muutospyyntöön.
+  const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[b.id];
+  if(!ids.length||ids.length>30||!ids.every(isUUID)||!valid(b.note,4000))return failure('Invalid event');
   if(member.role!=='admin')return failure('Administrator required',403);
   if(!github?.configured)return failure('GitHub integration not configured',503);
-  const [p]=await sql`SELECT p.id,p.page,p.block_id,p.before_html,p.after_html,p.title,p.rationale,p.sources,
+  const rows=await sql`SELECT p.id,p.page,p.block_id,p.before_html,p.after_html,p.title,p.rationale,p.sources,
   (SELECT note FROM suomi2050_private.editorial_events WHERE proposal_id=p.id AND action='approved') AS expert_note
-  FROM suomi2050_private.editorial_proposals p WHERE p.id=${b.id}::uuid AND p.kind='block' AND p.state='approved'`;
-  if(!p)return failure('State or permission conflict',409);
-  const body=['Työtilan muutosehdotus '+p.id,'','Sivu: `'+p.page+'` · lohko `'+p.block_id+'`','','### Perustelut',p.rationale,'','### Lähteet',p.sources||'Ei lisätty','','### Asiantuntijan arvio',p.expert_note??'','','### Ylläpidon huomio',b.note.trim(),'','Muutos koskee vain yhtä tekstilohkoa. Luvut on tarkistettu muuttumattomiksi. Yhdistä vasta tarkistuksen jälkeen ja merkitse ehdotus valmiiksi työtilassa.'].join('\n');
-  let pr;try{pr=await github.openPullRequest({id:p.id,page:p.page,blockId:p.block_id,beforeHtml:p.before_html,afterHtml:p.after_html,title:p.title,body});}
-  catch(e){return e.code==='conflict'?failure('Source changed',409):failure('GitHub unavailable',502);}
-  const [event]=await sql`WITH changed AS (
-  UPDATE suomi2050_private.editorial_proposals SET state='handoff',pr_number=${pr.number},pr_url=${pr.url},updated_at=now() WHERE id=${p.id}::uuid AND state='approved' RETURNING id
+  FROM suomi2050_private.editorial_proposals p WHERE p.id=ANY(${ids}::uuid[]) AND p.kind='block' AND p.state='approved' ORDER BY p.page,p.created_at`;
+  if(rows.length!==ids.length)return failure('State or permission conflict',409);
+  const single=rows.length===1;
+  const title=single?rows[0].title:'Tekstimuutokset ('+rows.length+' hyväksyttyä ehdotusta)';
+  const body=[single?'Työtilan muutosehdotus '+rows[0].id:'Työtilan muutosehdotukset ('+rows.length+')','','### Ylläpidon huomio',b.note.trim(),'',
+   ...rows.flatMap(p=>[(single?'':'## '+p.title+'\n\nEhdotus '+p.id+'\n\n')+'Sivu: `'+p.page+'` · lohko `'+p.block_id+'`','','### Perustelut',p.rationale,'','### Lähteet',p.sources||'Ei lisätty','','### Asiantuntijan arvio',p.expert_note??'','']),
+   'Jokainen muutos koskee yhtä tekstilohkoa. Luvut on tarkistettu muuttumattomiksi. Yhdistä vasta tarkistuksen jälkeen ja merkitse ehdotukset valmiiksi työtilassa.'].join('\n');
+  let pr;try{pr=await github.openPullRequest({branchId:rows[0].id,title,body,changes:rows.map(p=>({id:p.id,page:p.page,blockId:p.block_id,beforeHtml:p.before_html,afterHtml:p.after_html}))});}
+  catch(e){return e.code==='conflict'?result({error:'Source changed',conflicts:e.ids??[]},409):failure('GitHub unavailable',502);}
+  const events=await sql`WITH changed AS (
+  UPDATE suomi2050_private.editorial_proposals SET state='handoff',pr_number=${pr.number},pr_url=${pr.url},updated_at=now() WHERE id=ANY(${ids}::uuid[]) AND state='approved' RETURNING id
   ) INSERT INTO suomi2050_private.editorial_events(proposal_id,actor_id,actor_role,action,note)
   SELECT id,${member.user_id},'admin','pull_request',${b.note.trim()} FROM changed RETURNING id`;
-  return event?result({saved:true,pr_url:pr.url}):failure('State or permission conflict',409);
+  return events.length?result({saved:true,pr_url:pr.url,count:events.length}):failure('State or permission conflict',409);
  }
+ if(!isUUID(b.id)||!valid(b.note,4000))return failure('Invalid event');
  let from,to;
  if(path==='/api/editorial/review'){
   if(member.role!=='expert'||!['approved','rejected'].includes(b.verdict))return failure('Expert required',403);

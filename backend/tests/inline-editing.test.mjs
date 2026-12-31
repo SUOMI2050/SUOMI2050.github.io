@@ -28,7 +28,7 @@ test('Blocks are found and replaced without touching other markup',()=>{
 function fakeGitHub(state){
  return {configured:true,
   async readPage(page){if(page!=='karkihankkeet/testi.html')throw Error('404');return {html:state.html,sha:'s'};},
-  async openPullRequest(p){const b=findBlocks(state.html).find(x=>x.id===p.blockId);if(b.inner!==p.beforeHtml){const e=Error();e.code='conflict';throw e;}state.pr={...p};return {number:7,url:'https://github.com/SUOMI2050/SUOMI2050.github.io/pull/7'};},
+  async openPullRequest(p){const bad=p.changes.filter(c=>findBlocks(state.html).find(x=>x.id===c.blockId).inner!==c.beforeHtml).map(c=>c.id);if(bad.length){const e=Error();e.code='conflict';e.ids=bad;throw e;}state.pr={...p,afterHtml:p.changes[0].afterHtml};return {number:7,url:'https://github.com/SUOMI2050/SUOMI2050.github.io/pull/7'};},
   async merged(){return state.merged;}};
 }
 test('Inline proposal: source-based before text, expert diff review, pull request and merge-gated completion',async()=>{
@@ -83,4 +83,52 @@ test('GitHub client refuses to write without a token and detects changed source'
  await assert.rejects(gh.openPullRequest({id:'12345678-aaaa',page:'index.html',blockId:'eaaaaaa1',beforeHtml:'Vanha',afterHtml:'Uusi',title:'T',body:'B'}),e=>e.code==='conflict');
  const r=await gh.openPullRequest({id:'12345678-aaaa',page:'index.html',blockId:'eaaaaaa1',beforeHtml:'Otsikko',afterHtml:'Uusi',title:'T',body:'B'});
  assert.equal(r.number,3);assert.ok(calls.some(([m,u])=>m==='PUT'&&u.endsWith('/contents/index.html')));
+});
+test('Administrator bundles selected approved block changes into one pull request',async()=>{
+ const pg=new PGlite();
+ for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','008-editorial-workflow.sql','009-inline-editing.sql'])await pg.exec(await readFile(new URL('../migrations/'+f,import.meta.url),'utf8'));
+ const sql=async(strings,...values)=>(await pg.query(strings.reduce((s,t,i)=>s+t+(i<values.length?'$'+(i+1):''),''),values)).rows;
+ const users=Object.fromEntries(['admin','author','expert'].map(id=>[id,{id,email:id+'@example.invalid',emailVerified:true}]));
+ const state={html:PAGE,merged:false};
+ const ws=createWorkspaceHandler({env:{SUOMI2050_ADMIN_EMAIL:users.admin.email},github:fakeGitHub(state),makeSQL:()=>sql,authenticate:async r=>users[r.headers.get('authorization')?.replace('Bearer ','')]??null});
+ const req=(path,who,body)=>ws(new Request('https://function.example'+path,{method:body===undefined?'GET':'POST',headers:{origin:'https://suomi2050.fi',authorization:'Bearer '+who,...(body===undefined?{}:{'content-type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)}));
+ for(const u of Object.keys(users))await req('/api/workspace',u);
+ for(const [u,role] of [['author','influencer'],['expert','expert']])await req('/api/members/role','admin',{userId:u,role});
+ const ids=[];
+ for(const [block,after] of [['eaaaaaa1','Uusi otsikko'],['ebbbbbb2','Seudulla asuu 1 200 asukasta ja <a href="x.html">lisätietoa</a>.'],['eaaaaaa1','Kolmas otsikko']]){
+  const r=await req('/api/editorial/block','author',{page:'karkihankkeet/testi.html',block,after,rationale:'R',sources:''});ids.push((await r.json()).id);
+ }
+ for(const id of ids.slice(0,2))assert.equal((await req('/api/editorial/review','expert',{id,verdict:'approved',note:'OK'})).status,200);
+ assert.equal((await req('/api/editorial/pull-request','admin',{ids,note:'Erä'})).status,409,'unapproved proposal in the selection');
+ assert.equal((await req('/api/editorial/pull-request','expert',{ids:ids.slice(0,2),note:'Erä'})).status,403);
+ state.html=PAGE.replace('>Otsikko<','>Muutettu<');
+ const conflict=await req('/api/editorial/pull-request','admin',{ids:ids.slice(0,2),note:'Erä'});
+ assert.equal(conflict.status,409);assert.deepEqual((await conflict.json()).conflicts,[ids[0]]);
+ state.html=PAGE;
+ const pr=await req('/api/editorial/pull-request','admin',{ids:ids.slice(0,2),note:'Erä'});
+ assert.equal(pr.status,200);assert.equal((await pr.json()).count,2);
+ assert.equal(state.pr.changes.length,2);assert.match(state.pr.title,/2 hyväksyttyä/);assert.match(state.pr.body,/Erä/);
+ const list=(await (await req('/api/editorial','admin')).json()).proposals;
+ assert.deepEqual(list.filter(p=>p.state==='handoff').map(p=>p.pr_number),[7,7]);
+ assert.equal(list.find(p=>p.id===ids[2]).state,'review');
+ for(const id of ids.slice(0,2))assert.equal((await req('/api/editorial/complete','admin',{id,note:'V',confirm:true})).status,409);
+ state.merged=true;
+ for(const id of ids.slice(0,2))assert.equal((await req('/api/editorial/complete','admin',{id,note:'V',confirm:true})).status,200);
+ await pg.close();
+});
+test('GitHub client writes several blocks of one page in a single commit',async()=>{
+ const puts=[];const fetchImpl=async(url,o={})=>{
+  if(url.endsWith('/git/ref/heads/main'))return Response.json({object:{sha:'abc'}});
+  if(url.includes('/contents/')&&(o.method??'GET')==='GET')return Response.json({type:'file',content:Buffer.from(PAGE).toString('base64'),sha:'f1'});
+  if(url.endsWith('/git/refs'))return Response.json({},{status:201});
+  if(url.includes('/contents/')){puts.push(JSON.parse(o.body));return Response.json({});}
+  if(url.endsWith('/pulls'))return Response.json({number:4,html_url:'u'});
+  return new Response('{}',{status:404});};
+ const gh=createGitHub({token:'t',fetchImpl});
+ const changes=[{id:'aaaaaaaa-1',page:'index.html',blockId:'eaaaaaa1',beforeHtml:'Otsikko',afterHtml:'Uusi'},{id:'bbbbbbbb-2',page:'index.html',blockId:'ebbbbbb2',beforeHtml:'Alueella asuu 1 200 ihmistä ja <a href="x.html" class="more">lisätietoa</a>.',afterHtml:'Muutettu 1 200'}];
+ await assert.rejects(gh.openPullRequest({branchId:'aaaaaaaa',title:'T',body:'B',changes:[changes[0],{...changes[1],beforeHtml:'x'}]}),e=>e.code==='conflict'&&e.ids[0]==='bbbbbbbb-2');
+ assert.equal(puts.length,0);
+ const r=await gh.openPullRequest({branchId:'aaaaaaaa',title:'T',body:'B',changes});
+ assert.equal(r.number,4);assert.equal(puts.length,1);assert.equal(puts[0].branch,'muutoserä/aaaaaaaa');
+ const html=Buffer.from(puts[0].content,'base64').toString();assert.match(html,/>Uusi</);assert.match(html,/>Muutettu 1 200</);
 });
