@@ -1,6 +1,7 @@
+import {getPreview,setPreview,previewControl} from "./preview.mjs";
 // The public navigation reflects the Auth session; it does not grant data access.
 export function bindAuthNav(link, auth, doc=document, win=window){
-  let signedIn=false, signingOut=false, generation=0;
+  let signedIn=false, signingOut=false, generation=0, adminId=null, mode="admin";
   function show(active){
     signedIn=active;
     for(const item of doc.querySelectorAll('[data-auth-only]'))item.hidden=!active;
@@ -13,23 +14,40 @@ export function bindAuthNav(link, auth, doc=document, win=window){
     try{
       const {data,error}=await auth.getSession({fetchOptions:{headers:{'X-Force-Fetch':'true'}}});
       if(error)throw error;
-      if(request===generation&&!signingOut)show(Boolean(data?.user&&data?.session));
-    }catch{if(request===generation&&!signingOut)show(false);}
+      if(request!==generation||signingOut)return;
+      const active=Boolean(data?.user&&data?.session);
+      adminId=null;mode='admin';doc.getElementById('admin-preview-control')?.remove();
+      if(active){
+        try{
+          const config=await fetch('/tyotila/config.json',{cache:'no-store'}).then(r=>r.json());
+          const {data:token,error:tokenError}=await auth.token();
+          const target=new URL('/api/workspace',config.workspace);
+          if(tokenError||!token?.token||target.protocol!=='https:'||!target.hostname.endsWith('.neon.tech'))throw Error();
+          const response=await fetch(target,{headers:{Authorization:'Bearer '+token.token},cache:'no-store'});
+          const member=response.ok?await response.json():null;
+          if(request!==generation||signingOut)return;
+          if(member?.role==='admin'){adminId=data.user.id;mode=getPreview(adminId,win);link.after(previewControl(adminId,mode,doc,win));}
+        }catch{}
+      }
+      if(request===generation&&!signingOut)show(active&&mode!=='anonymous');
+    }catch{if(request===generation&&!signingOut){adminId=null;mode='admin';doc.getElementById('admin-preview-control')?.remove();show(false);}}
   }
   link.addEventListener('click',async event=>{
     if(!signedIn)return;
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     if(signingOut)return;
+    if(adminId&&mode!=='admin'){setPreview(adminId,'anonymous',win);return;}
     signingOut=true;generation++;link.textContent='Kirjaudutaan ulos…';link.setAttribute('aria-busy','true');
     try{
       const {error}=await auth.signOut();if(error)throw error;
-      show(false);
+      adminId=null;mode='admin';doc.getElementById('admin-preview-control')?.remove();show(false);
     }catch{show(true);link.textContent='Yritä uudelleen';link.title='Uloskirjautuminen ei onnistunut.';}
     finally{signingOut=false;link.removeAttribute('aria-busy');}
   });
   win.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
   doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='visible')refresh();});
+  win.addEventListener('storage',event=>{if(event.key?.startsWith('suomi2050.preview.'))refresh();});
   refresh();
   return {refresh};
 }

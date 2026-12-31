@@ -18,6 +18,7 @@ export function createMailHandler({env=process.env,makeSQL=getSQL,authenticate=i
   }
   if(!originAllowed(request))return reply({error:'Invalid origin'},403);
   if(request.method==='OPTIONS')return preflight(request);
+  if(request.headers.has('x-suomi2050-preview'))return reply({error:'Preview is read-only'},403);
   if(path==='/api/health'&&request.method==='GET')return reply({service:'kirjautumisposti',status:'ok'});
   if(path==='/api/admin/mail-test'&&request.method==='POST'){
    if(!request.headers.has('authorization'))return reply({error:'Sign in required'},401);

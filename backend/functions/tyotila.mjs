@@ -31,7 +31,15 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
   if(!request.headers.has('authorization'))return reply({error:'Sign in required'},401);
   try{
    const sql=makeSQL(),user=await authenticate(request,sql,env);if(!user)return reply({error:'Sign in required'},401);
-   const member=await membership(sql,user,env.SUOMI2050_ADMIN_EMAIL);if(!member)return reply({error:'Verified email required'},403);
+   let member=await membership(sql,user,env.SUOMI2050_ADMIN_EMAIL);if(!member)return reply({error:'Verified email required'},403);
+   const preview=request.headers.get('x-suomi2050-preview');
+   if(preview!==null){
+    if(member.role!=='admin'||!['anonymous','member','influencer','expert'].includes(preview))return reply({error:'Invalid preview'},403);
+    if(request.method!=='GET')return reply({error:'Preview is read-only'},403);
+    if(preview==='anonymous')return reply({error:'Sign in required'},401);
+    // A hypothetical participant has no personal votes, assignments, or messages.
+    member={...member,role:preview,user_id:'__suomi2050_readonly_preview__',email:'Esimerkkikäyttäjä'};
+   }
    if(path==='/api/workspace'&&request.method==='GET')return reply({role:member.role,email:member.email});
    if(path==='/api/interest'&&request.method==='POST'){
     if(member.role==='revoked')return reply({error:'Access revoked'},403);

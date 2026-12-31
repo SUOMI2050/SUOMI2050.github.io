@@ -31,7 +31,7 @@ export function headers(request){
 }
 export function json(request,value,status=200){return Response.json(value,{status,headers:headers(request)});}
 export function preflight(request){
- const h=headers(request);h.set('Access-Control-Allow-Methods','GET,POST,OPTIONS');h.set('Access-Control-Allow-Headers','Authorization,Content-Type');h.set('Access-Control-Max-Age','600');return new Response(null,{status:204,headers:h});
+ const h=headers(request);h.set('Access-Control-Allow-Methods','GET,POST,OPTIONS');h.set('Access-Control-Allow-Headers','Authorization,Content-Type,X-Suomi2050-Preview');h.set('Access-Control-Max-Age','600');return new Response(null,{status:204,headers:h});
 }
 export async function readBody(request,max){
  const reader=request.body?.getReader();if(!reader)return Buffer.alloc(0);const chunks=[];let total=0;

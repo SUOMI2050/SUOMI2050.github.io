@@ -31,6 +31,17 @@ test('Neon Functions: authorization, workspace, votes, files, live query, mail s
  assert.equal((await ws(req('/api/drafts/live','reader','POST',{}))).status,403);
  assert.equal((await ws(req('/api/drafts','admin','GET',undefined,{origin:'https://bad.example'}))).status,403);
  assert.equal((await ws(req('/api/workspace','admin'))).status,200);
+ const preview=role=>({'x-suomi2050-preview':role});
+ assert.equal((await ws(req('/api/workspace','reader','GET',undefined,preview('admin')))).status,403);
+ assert.equal((await ws(req('/api/workspace','reader','GET',undefined,preview('member')))).status,403);
+ assert.equal((await ws(req('/api/workspace','admin','GET',undefined,preview('anonymous')))).status,401);
+ for(const role of ['member','influencer','expert']){
+  assert.equal((await (await ws(req('/api/workspace','admin','GET',undefined,preview(role)))).json()).role,role);
+  assert.equal((await ws(req('/api/members','admin','GET',undefined,preview(role)))).status,403);
+  assert.equal((await ws(req('/api/project-votes','admin','POST',{question:'etela-savo-1',choice:'support'},preview(role)))).status,403);
+  assert.equal((await ws(req('/api/drafts','admin','GET',undefined,preview(role)))).status,role==='member'?403:200);
+ }
+ assert.equal((await (await ws(req('/api/workspace','admin'))).json()).role,'admin');
  // Ennakkokutsu: asiantuntija tai päättäjä pääsee suoraan aineistoihin ensimmäisellä kirjautumisella.
  assert.equal((await ws(req('/api/invitations','admin','POST',{email:'kutsuttu@example.invalid',role:'expert',note:'Maakuntaliitto'}))).status,201);
  assert.equal((await ws(req('/api/invitations','admin','POST',{email:'ei-osoite',role:'expert'}))).status,400);

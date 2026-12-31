@@ -1,3 +1,4 @@
+import {getPreview,setPreview,previewControl} from '../../kirjaudu/preview.mjs';
 import {renderPreparation} from './preparation-ui.mjs';
 const el=id=>document.getElementById(id);
 const show=(id,visible)=>el(id).hidden=!visible;
@@ -7,16 +8,17 @@ const roleInfo={member:'Voit seurata valmistelun etenemistä, äänestää ja ke
 const canDiscuss=r=>['member','influencer','expert','admin'].includes(r),canDevelop=r=>['influencer','expert','admin'].includes(r);
 const tagLabel={influencer:'Vaikuttaja',expert:'Asiantuntija tai päättäjä',admin:'Ylläpito'};
 function comment(c){const p=node('p');if(tagLabel[c.role]){const t=node('span',tagLabel[c.role]);t.className='tag '+c.role;p.append(t);}p.append(document.createTextNode(c.body));return p;}
-let conf,auth,email='',activeRole='',activeUserId='',live,liveClient,liveTimer,liveEpoch=0;
+let conf,auth,email='',activeRole='',activeUserId='',previewMode='admin',actualAdmin=false,live,liveClient,liveTimer,liveEpoch=0;
 function node(tag,text){const n=document.createElement(tag);if(text)n.textContent=text;return n;}
 async function call(path,{body,method=body===undefined?'GET':'POST',mail=false,type='application/json',raw=false}={}){
+ if(previewMode!=='admin'&&method!=='GET')throw Error('Preview is read-only');
  const session=await auth.getSession();if(!activeUserId||session.data?.user?.id!==activeUserId){stopLive();location.reload();throw Error('Authentication changed');}
  const {data,error}=await auth.token();if(error||!data?.token)throw Error('Authentication required');
  const target=new URL(path,mail?conf.mail:conf.workspace);
- const response=await fetch(target,{method,headers:{Authorization:'Bearer '+data.token,...(body===undefined?{}:{'Content-Type':type})},body:body===undefined?undefined:type==='application/json'?JSON.stringify(body):body,cache:'no-store'});
+ const response=await fetch(target,{method,headers:{Authorization:'Bearer '+data.token,...(previewMode!=='admin'?{'X-Suomi2050-Preview':previewMode}:{}),...(body===undefined?{}:{'Content-Type':type})},body:body===undefined?undefined:type==='application/json'?JSON.stringify(body):body,cache:'no-store'});
  if(!response.ok)throw Error('Service unavailable');return raw?response:response.json();
 }
-function action(text,fn){const b=node('button',text);b.type='button';b.addEventListener('click',async()=>{b.disabled=true;try{await fn();}catch{status('Toiminto ei onnistunut. Yritä uudelleen.');}finally{b.disabled=false;}});return b;}
+function action(text,fn){const b=node('button',text);b.type='button';if(previewMode!=='admin'&&!/^(Näytä|.*lataa PDF$)/i.test(text)){b.disabled=true;b.title='Esikatselussa ei tallenneta muutoksia';}b.addEventListener('click',async()=>{b.disabled=true;try{await fn();}catch{status('Toiminto ei onnistunut. Yritä uudelleen.');}finally{b.disabled=false;}});return b;}
 function stopLive(){liveEpoch++;clearTimeout(liveTimer);try{live?.unsubscribe?.();liveClient?.close?.();}catch{}live=null;liveClient=null;}
 async function liveDrafts(){
  stopLive();const epoch=liveEpoch;
@@ -86,12 +88,21 @@ async function renderInvitations(){
  for(const i of invitations){const row=node('div');row.className='card invite';row.append(node('p',i.email+' – '+roles[i.role]+(i.note?' – '+i.note:'')+' · '+(i.accepted_at?'kirjautunut':'ei vielä kirjautunut')),action('Poista kutsu',async()=>{await call('/api/invitations/revoke',{body:{email:i.email}});await renderInvitations();status('Kutsu poistettu. Jo myönnetty taso säilyy, kunnes muutat sen alla.');}));list.append(row);}
 }
 async function refresh(){
- stopLive();activeRole='';activeUserId='';for(const id of ['login','account','drafts','write','admin','file-form','polls','interest','preparation','preparation-progress'])show(id,false);for(const li of document.querySelectorAll('.levels li'))li.classList.remove('current');el('role-info').textContent='';
+ stopLive();activeRole='';activeUserId='';previewMode='admin';actualAdmin=false;el('admin-preview-control')?.remove();el('email-form').querySelector('button').disabled=false;for(const id of ['login','account','drafts','write','admin','file-form','polls','interest','preparation','preparation-progress'])show(id,false);for(const li of document.querySelectorAll('.levels li'))li.classList.remove('current');el('role-info').textContent='';
  el('progress-list').replaceChildren();el('progress-summary').textContent='';el('preparation-list').replaceChildren();el('poll-list').replaceChildren();el('interest-list').replaceChildren();el('draft-list').replaceChildren();el('file-list').replaceChildren();el('member-list').replaceChildren();el('invite-list').replaceChildren();
  const {data,error}=await auth.getSession();if(error)throw error;
  if(!data?.user||!data?.session){show('login',true);show('email-form',true);show('otp-form',false);status('Tunnistaudu sähköpostiin lähetettävällä koodilla.');return;}
- activeUserId=data.user.id;show('account',true);el('identity').textContent=data.user.email??'';el('role').textContent='Tarkistetaan käyttöoikeutta…';let member;try{member=await call('/api/workspace');}catch{el('role').textContent='Käyttöoikeuden tarkistus ei onnistunut.';status('Päivitä sivu tai kirjaudu uudelleen.');return;}activeRole=member.role;
- show('account',true);el('identity').textContent=member.email;el('role').textContent=roles[member.role]??'Ei käyttöoikeutta';el('role-info').textContent=roleInfo[member.role]??'';document.querySelector('.levels li[data-level="'+member.role+'"]')?.classList.add('current');status('Olet kirjautunut.');
+ activeUserId=data.user.id;show('account',true);el('identity').textContent=data.user.email??'';el('role').textContent='Tarkistetaan käyttöoikeutta…';let member;try{member=await call('/api/workspace');}catch{el('role').textContent='Käyttöoikeuden tarkistus ei onnistunut.';status('Päivitä sivu tai kirjaudu uudelleen.');return;}actualAdmin=member.role==='admin';
+ if(actualAdmin){
+  previewMode=getPreview(activeUserId);el('preview-slot').append(previewControl(activeUserId,previewMode));
+  if(previewMode==='anonymous'){
+   show('account',false);show('login',true);show('email-form',true);show('otp-form',false);
+   el('email-form').querySelector('button').disabled=true;status('Tunnistaudu sähköpostiin lähetettävällä koodilla.');return;
+  }
+  if(previewMode!=='admin'){member=await call('/api/workspace');}
+ }
+ activeRole=member.role;
+ show('account',true);el('identity').textContent=member.email;el('role').textContent=roles[member.role]??'Ei käyttöoikeutta';el('role-info').textContent=roleInfo[member.role]??'';document.querySelector('.levels li[data-level="'+member.role+'"]')?.classList.add('current');status('Olet kirjautunut.');if(previewMode!=='admin'){el('identity').textContent='Esimerkkikäyttäjä';for(const f of ['interest-form','draft-form','file-form'])el(f).querySelector('button').disabled=true;}
  if(member.role!=='revoked'){
   const develop=canDevelop(member.role);el('interest-title').textContent=develop?'Ehdotukset ylläpidolle':'Hae vaikuttajaksi';el('interest-text').textContent=develop?'Voit kertoa ylläpidolle ehdotuksesta, puuttuvasta aineistosta tai osaajasta, joka kannattaisi kutsua mukaan. Viesti ei ole julkinen.':'Kerro lyhyesti, mitä osaat tai mitä aineistoa voisit tuoda hankkeisiin. Ylläpitäjä avaa vaikuttajan oikeudet. Viesti ei ole julkinen, ja voit päivittää sitä.';
   show('interest',true);try{const i=await call('/api/interest');el('interest-body').value=i.interest;}catch{status('Viestin lataus ei onnistunut.');}
@@ -101,11 +112,11 @@ async function refresh(){
  show('polls',true);try{await renderPolls();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}}catch{el('poll-list').textContent='Äänestyksiä ei saatu ladattua. Yritä myöhemmin.';}
  if(!canDevelop(member.role))return;
  show('preparation',true);try{await renderPreparation({call,role:activeRole,node,action,status});}catch{el('preparation-list').textContent='Valmisteluosioita ei saatu ladattua. Yritä myöhemmin.';}
- await renderDrafts();await renderFiles();show('drafts',true);show('write',true);show('file-form',true);void liveDrafts();
+ await renderDrafts();await renderFiles();show('drafts',true);show('write',true);show('file-form',true);if(previewMode==='admin')void liveDrafts();
  if(member.role!=='admin')return;
  show('admin',true);await renderInvitations();try{const {interests}=await call('/api/interests');for(const i of interests)el('interest-list').append(node('p',i.email+' – '+i.body));}catch{el('interest-list').textContent='Ilmoituksia ei saatu ladattua.';}const {members}=await call('/api/members');for(const m of members){const row=node('div');row.className='member card';row.append(node('p',m.email+' – '+roles[m.role]));if(m.role!=='admin'){const select=node('select');for(const r of ['member','influencer','expert','revoked']){const opt=node('option',roles[r]);opt.value=r;opt.selected=r===m.role;select.append(opt);}row.append(select,action('Tallenna käyttöoikeus',async()=>{await call('/api/members/role',{body:{userId:m.user_id,role:select.value}});await refresh();}));}el('member-list').append(row);}
 }
-function task(id,fn){el(id).addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await fn();}catch{status('Toiminto ei onnistunut. Yritä uudelleen.');}finally{button.disabled=false;}});}
+function task(id,fn){el(id).addEventListener('submit',async e=>{e.preventDefault();if(previewMode!=='admin'){status('Esikatselussa ei tallenneta muutoksia.');return;}const button=e.target.querySelector('button');button.disabled=true;try{await fn();}catch{status('Toiminto ei onnistunut. Yritä uudelleen.');}finally{button.disabled=previewMode!=='admin';}});}
 async function start(){
  conf=await fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('missing config');return r.json();});for(const key of ['auth','workspace','mail']){const u=new URL(conf[key]);if(u.protocol!=='https:')throw Error('HTTPS required');}const {createAuthClient}=await import('@neon/auth');auth=createAuthClient(conf.auth);
  el('refresh-progress').addEventListener('click',()=>renderProgress().catch(()=>{el('progress-summary').textContent='Valmistelutilannetta ei saatu ladattua.';}));
@@ -113,12 +124,13 @@ async function start(){
  task('email-form',async()=>{email=el('email').value.trim();const {error}=await auth.emailOtp.sendVerificationOtp({email,type:'sign-in'});if(error)throw error;show('email-form',false);show('otp-form',true);status('Tarkista sähköpostisi ja syötä kertakäyttöinen koodi.');});
  task('otp-form',async()=>{const {error}=await auth.signIn.emailOtp({email,otp:el('otp').value.trim()});if(error)throw error;el('otp').value='';await refresh();});
  el('change-email').addEventListener('click',()=>{show('email-form',true);show('otp-form',false);});
- el('signout').addEventListener('click',async()=>{stopLive();try{const {error}=await auth.signOut();if(error)throw error;location.reload();}catch{status('Uloskirjautuminen epäonnistui.');}});
+ el('signout').addEventListener('click',async()=>{if(actualAdmin&&previewMode!=='admin'){setPreview(activeUserId,'anonymous');return;}stopLive();try{const {error}=await auth.signOut();if(error)throw error;location.reload();}catch{status('Uloskirjautuminen epäonnistui.');}});
  task('interest-form',async()=>{await call('/api/interest',{body:{body:el('interest-body').value}});status('Viestisi on tallennettu ylläpitäjälle.');});
  task('invite-form',async()=>{await call('/api/invitations',{body:{email:el('invite-email').value,role:el('invite-role').value,note:el('invite-note').value}});el('invite-form').reset();await refresh();status('Kutsu tallennettu. Lähetä kutsuttavalle linkki https://suomi2050.fi/tyotila/.');});
  task('draft-form',async()=>{await call('/api/drafts',{body:{title:el('title').value,body:el('body').value}});el('draft-form').reset();await renderDrafts();});
  task('file-form',async()=>{const file=el('document').files[0];if(!file||file.size>10*1024*1024)throw Error('Invalid PDF');await call('/api/files?title='+encodeURIComponent(file.name.slice(0,160)),{body:file,type:'application/pdf'});el('file-form').reset();await renderFiles();});
  el('mail-test').addEventListener('click',async()=>{try{await call('/api/admin/mail-test',{body:{},mail:true});status('Testiviesti lähetetty omaan sähköpostiisi.');}catch{status('Testiviestin lähetys epäonnistui.');}});
+ window.addEventListener('storage',e=>{if(e.key?.startsWith('suomi2050.preview.'))location.reload();});
  await refresh();
 }
 start().catch(()=>status('Työtila ei ole vielä käytettävissä.'));
