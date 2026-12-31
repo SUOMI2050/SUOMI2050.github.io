@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PROJECTS,baseline,calculate,scenarioRole,canTuneAdvanced,projectFromPath} from '../tyotila/scenario-model.mjs';
+const source=JSON.parse(readFileSync(new URL('../karkihankkeet/data/rahoitusmallit.json',import.meta.url)));
+for(const [id,p] of Object.entries(PROJECTS)){
+ const actions=source.projects.find(x=>x.id===p.id).actions;
+ const s=baseline(id,actions),c=calculate(s);
+ assert.equal(c.balance,0);
+ assert.equal(c.pilot,actions.reduce((a,b)=>a+b.cost,0));
+ assert.ok(Math.abs(calculate({...s,price:s.price+5000}).ebitda-c.ebitda-s.units*.005)<1e-8);
+ assert.ok(Math.abs(calculate({...s,freight:s.freight+100}).logistics-c.logistics-s.units*.0001)<1e-8);
+ assert.ok(Math.abs(calculate({...s,interest:0}).service-s.debt/s.term)<1e-8);
+ assert.equal(calculate({...s,facility:s.facility+5}).balance,5);
+ assert.equal(calculate({...s,community:25,publicShare:25}).otherEquity,s.equity/2);
+ assert.equal(calculate({...s,price:0}).breakEven,null);
+ assert.throws(()=>calculate({...s,community:60,publicShare:60}));
+ assert.throws(()=>calculate({...s,units:-1}));
+}
+assert.ok(!scenarioRole('anonymous')&&!scenarioRole('revoked'));
+for(const r of ['member','influencer','expert','admin'])assert.ok(scenarioRole(r));
+assert.ok(canTuneAdvanced('expert')&&canTuneAdvanced('admin')&&!canTuneAdvanced('member')&&!canTuneAdvanced('influencer'));
+assert.equal(projectFromPath('/karkihankkeet/alueet/pohjois-suomi.html'),'pohjois-suomi');
+console.log('OK: 3 hanketta, 8 paneelia yhteisellä laskentamallilla, rahoitustasapaino, pilotit, herkkyys, roolit ja virheelliset syötteet.');

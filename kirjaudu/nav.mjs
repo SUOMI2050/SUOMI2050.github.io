@@ -1,9 +1,11 @@
+import {mountScenarioPanels,clearScenarioPanels} from '../tyotila/scenario-panels.mjs';
 import {getPreview,setPreview,previewControl} from "./preview.mjs";
 // The public navigation reflects the Auth session; it does not grant data access.
 export function bindAuthNav(link, auth, doc=document, win=window){
-  let signedIn=false, signingOut=false, generation=0, adminId=null, mode="admin";
+  let signedIn=false, signingOut=false, generation=0, adminId=null, mode="admin", effectiveRole=null;
   function show(active){
     signedIn=active;
+    if(active&&effectiveRole)mountScenarioPanels(effectiveRole);else clearScenarioPanels();
     for(const item of doc.querySelectorAll('[data-auth-only]'))item.hidden=!active;
     link.textContent=active?'Kirjaudu ulos':'Kirjaudu';
     link.title=active?'Kirjaudu ulos työtilasta':'Kirjaudu työtilaan';
@@ -16,7 +18,7 @@ export function bindAuthNav(link, auth, doc=document, win=window){
       if(error)throw error;
       if(request!==generation||signingOut)return;
       const active=Boolean(data?.user&&data?.session);
-      adminId=null;mode='admin';doc.getElementById('admin-preview-control')?.remove();
+      adminId=null;mode='admin';effectiveRole=null;doc.getElementById('admin-preview-control')?.remove();
       if(active){
         try{
           const config=await fetch('/tyotila/config.json',{cache:'no-store'}).then(r=>r.json());
@@ -26,11 +28,12 @@ export function bindAuthNav(link, auth, doc=document, win=window){
           const response=await fetch(target,{headers:{Authorization:'Bearer '+token.token},cache:'no-store'});
           const member=response.ok?await response.json():null;
           if(request!==generation||signingOut)return;
-          if(member?.role==='admin'){adminId=data.user.id;mode=getPreview(adminId,win);link.after(previewControl(adminId,mode,doc,win));}
+          effectiveRole=member?.role??null;
+          if(member?.role==='admin'){adminId=data.user.id;mode=getPreview(adminId,win);effectiveRole=mode;link.after(previewControl(adminId,mode,doc,win));}
         }catch{}
       }
       if(request===generation&&!signingOut)show(active&&mode!=='anonymous');
-    }catch{if(request===generation&&!signingOut){adminId=null;mode='admin';doc.getElementById('admin-preview-control')?.remove();show(false);}}
+    }catch{if(request===generation&&!signingOut){adminId=null;mode='admin';effectiveRole=null;doc.getElementById('admin-preview-control')?.remove();show(false);}}
   }
   link.addEventListener('click',async event=>{
     if(!signedIn)return;
@@ -41,7 +44,7 @@ export function bindAuthNav(link, auth, doc=document, win=window){
     signingOut=true;generation++;link.textContent='Kirjaudutaan ulos…';link.setAttribute('aria-busy','true');
     try{
       const {error}=await auth.signOut();if(error)throw error;
-      adminId=null;mode='admin';doc.getElementById('admin-preview-control')?.remove();show(false);
+      adminId=null;mode='admin';effectiveRole=null;doc.getElementById('admin-preview-control')?.remove();show(false);
     }catch{show(true);link.textContent='Yritä uudelleen';link.title='Uloskirjautuminen ei onnistunut.';}
     finally{signingOut=false;link.removeAttribute('aria-busy');}
   });

@@ -1,3 +1,4 @@
+import {mountScenarioPanels,clearScenarioPanels} from '../../tyotila/scenario-panels.mjs';
 import {renderFunding} from './funding-ui.mjs';
 import {getPreview,setPreview,previewControl} from '../../kirjaudu/preview.mjs';
 import {renderPreparation} from './preparation-ui.mjs';
@@ -90,7 +91,7 @@ async function renderInvitations(){
  for(const i of invitations){const row=node('div');row.className='card invite';row.append(node('p',i.email+' – '+roles[i.role]+(i.note?' – '+i.note:'')+' · '+(i.accepted_at?'kirjautunut':'ei vielä kirjautunut')),action('Poista kutsu',async()=>{await call('/api/invitations/revoke',{body:{email:i.email}});await renderInvitations();status('Kutsu poistettu. Jo myönnetty taso säilyy, kunnes muutat sen alla.');}));list.append(row);}
 }
 async function refresh(){
- stopLive();activeRole='';activeUserId='';previewMode='admin';actualAdmin=false;el('admin-preview-control')?.remove();el('email-form').querySelector('button').disabled=false;for(const id of ['login','account','drafts','write','admin','file-form','polls','interest','preparation','preparation-progress','funding'])show(id,false);for(const li of document.querySelectorAll('.levels li'))li.classList.remove('current');el('role-info').textContent='';
+ stopLive();clearScenarioPanels();activeRole='';activeUserId='';previewMode='admin';actualAdmin=false;el('admin-preview-control')?.remove();el('email-form').querySelector('button').disabled=false;for(const id of ['login','account','drafts','write','admin','file-form','polls','interest','preparation','preparation-progress','funding'])show(id,false);for(const li of document.querySelectorAll('.levels li'))li.classList.remove('current');el('role-info').textContent='';
  fundingSources=[];el('funding-list').replaceChildren();el('funding-summary').textContent='';el('progress-list').replaceChildren();el('progress-summary').textContent='';el('preparation-list').replaceChildren();el('poll-list').replaceChildren();el('interest-list').replaceChildren();el('draft-list').replaceChildren();el('file-list').replaceChildren();el('member-list').replaceChildren();el('invite-list').replaceChildren();
  const {data,error}=await auth.getSession();if(error)throw error;
  if(!data?.user||!data?.session){show('login',true);show('email-form',true);show('otp-form',false);status('Tunnistaudu sähköpostiin lähetettävällä koodilla.');return;}
@@ -104,6 +105,7 @@ async function refresh(){
   if(previewMode!=='admin'){member=await call('/api/workspace');}
  }
  activeRole=member.role;
+ mountScenarioPanels(activeRole);
  show('account',true);el('identity').textContent=member.email;el('role').textContent=roles[member.role]??'Ei käyttöoikeutta';el('role-info').textContent=roleInfo[member.role]??'';document.querySelector('.levels li[data-level="'+member.role+'"]')?.classList.add('current');status('Olet kirjautunut.');if(previewMode!=='admin'){el('identity').textContent='Esimerkkikäyttäjä';for(const f of ['interest-form','draft-form','file-form'])el(f).querySelector('button').disabled=true;}
  if(member.role!=='revoked'){
   const develop=canDevelop(member.role);el('interest-title').textContent=develop?'Ehdotukset ylläpidolle':'Hae vaikuttajaksi';el('interest-text').textContent=develop?'Voit kertoa ylläpidolle ehdotuksesta, puuttuvasta aineistosta tai osaajasta, joka kannattaisi kutsua mukaan. Viesti ei ole julkinen.':'Kerro lyhyesti, mitä osaat tai mitä aineistoa voisit tuoda hankkeisiin. Ylläpitäjä avaa vaikuttajan oikeudet. Viesti ei ole julkinen, ja voit päivittää sitä.';
@@ -128,7 +130,7 @@ async function start(){
  task('email-form',async()=>{email=el('email').value.trim();const {error}=await auth.emailOtp.sendVerificationOtp({email,type:'sign-in'});if(error)throw error;show('email-form',false);show('otp-form',true);status('Tarkista sähköpostisi ja syötä kertakäyttöinen koodi.');});
  task('otp-form',async()=>{const {error}=await auth.signIn.emailOtp({email,otp:el('otp').value.trim()});if(error)throw error;el('otp').value='';await refresh();});
  el('change-email').addEventListener('click',()=>{show('email-form',true);show('otp-form',false);});
- el('signout').addEventListener('click',async()=>{if(actualAdmin&&previewMode!=='admin'){setPreview(activeUserId,'anonymous');return;}stopLive();try{const {error}=await auth.signOut();if(error)throw error;location.reload();}catch{status('Uloskirjautuminen epäonnistui.');}});
+ el('signout').addEventListener('click',async()=>{if(actualAdmin&&previewMode!=='admin'){setPreview(activeUserId,'anonymous');return;}stopLive();try{const {error}=await auth.signOut();if(error)throw error;clearScenarioPanels();location.reload();}catch{status('Uloskirjautuminen epäonnistui.');}});
  task('interest-form',async()=>{await call('/api/interest',{body:{body:el('interest-body').value}});status('Viestisi on tallennettu ylläpitäjälle.');});
  task('invite-form',async()=>{await call('/api/invitations',{body:{email:el('invite-email').value,role:el('invite-role').value,note:el('invite-note').value}});el('invite-form').reset();await refresh();status('Kutsu tallennettu. Lähetä kutsuttavalle linkki https://suomi2050.fi/tyotila/.');});
  task('draft-form',async()=>{await call('/api/drafts',{body:{title:el('title').value,body:el('body').value}});el('draft-form').reset();await renderDrafts();});
