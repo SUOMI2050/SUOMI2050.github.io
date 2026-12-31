@@ -87,7 +87,7 @@ jobs:
             if(r.rows[0].count!==1){console.error('Administrator must first have a verified production Auth account.');process.exitCode=1;}
             else {
               console.log('Verified production administrator: OK (identity withheld)');
-              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
               console.log('Private workspace schema migrations: OK');
             }
           } catch { console.error('Production administrator check or private schema migration failed'); process.exitCode=1; }
@@ -116,6 +116,7 @@ jobs:
             await check('tyotila','/api/preparation/progress',401);
             await check('tyotila','/api/funding-sources',401);
             await check('tyotila','/api/decision-documents?project=jarvi-suomi',401);
+            await check('tyotila','/api/editorial',401);
             await check('tyotila','/api/public/published-preparation',200);
             const published=await fetch(host('tyotila')+'/api/public/published-preparation',{signal:AbortSignal.timeout(90000)}).then(r=>r.json());
             if(!Array.isArray(published.sections)||published.sections.some(s=>!s.published_summary||'state' in s||'january' in s||'fields' in s||'responsible_id' in s))throw Error('Invalid public section data');

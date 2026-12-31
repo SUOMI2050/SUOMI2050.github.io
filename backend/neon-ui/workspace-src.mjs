@@ -1,3 +1,4 @@
+import {renderEditorial} from './editorial-ui.mjs';
 import {mountScenarioPanels,clearScenarioPanels} from '../../tyotila/scenario-panels.mjs';
 import {renderFunding} from './funding-ui.mjs';
 import {getPreview,setPreview,previewControl} from '../../kirjaudu/preview.mjs';
@@ -91,8 +92,8 @@ async function renderInvitations(){
  for(const i of invitations){const row=node('div');row.className='card invite';row.append(node('p',i.email+' – '+roles[i.role]+(i.note?' – '+i.note:'')+' · '+(i.accepted_at?'kirjautunut':'ei vielä kirjautunut')),action('Poista kutsu',async()=>{await call('/api/invitations/revoke',{body:{email:i.email}});await renderInvitations();status('Kutsu poistettu. Jo myönnetty taso säilyy, kunnes muutat sen alla.');}));list.append(row);}
 }
 async function refresh(){
- stopLive();clearScenarioPanels();activeRole='';activeUserId='';previewMode='admin';actualAdmin=false;el('admin-preview-control')?.remove();el('email-form').querySelector('button').disabled=false;for(const id of ['login','account','drafts','write','admin','file-form','polls','interest','preparation','preparation-progress','funding'])show(id,false);for(const li of document.querySelectorAll('.levels li'))li.classList.remove('current');el('role-info').textContent='';
- fundingSources=[];el('funding-list').replaceChildren();el('funding-summary').textContent='';el('progress-list').replaceChildren();el('progress-summary').textContent='';el('preparation-list').replaceChildren();el('poll-list').replaceChildren();el('interest-list').replaceChildren();el('draft-list').replaceChildren();el('file-list').replaceChildren();el('member-list').replaceChildren();el('invite-list').replaceChildren();
+ stopLive();clearScenarioPanels();activeRole='';activeUserId='';previewMode='admin';actualAdmin=false;el('admin-preview-control')?.remove();el('email-form').querySelector('button').disabled=false;for(const id of ['login','account','drafts','write','admin','file-form','polls','interest','preparation','preparation-progress','funding','editorial','editorial-link'])show(id,false);for(const li of document.querySelectorAll('.levels li'))li.classList.remove('current');el('role-info').textContent='';
+ fundingSources=[];el('editorial-list').replaceChildren();el('funding-list').replaceChildren();el('funding-summary').textContent='';el('progress-list').replaceChildren();el('progress-summary').textContent='';el('preparation-list').replaceChildren();el('poll-list').replaceChildren();el('interest-list').replaceChildren();el('draft-list').replaceChildren();el('file-list').replaceChildren();el('member-list').replaceChildren();el('invite-list').replaceChildren();
  const {data,error}=await auth.getSession();if(error)throw error;
  if(!data?.user||!data?.session){show('login',true);show('email-form',true);show('otp-form',false);status('Tunnistaudu sähköpostiin lähetettävällä koodilla.');return;}
  activeUserId=data.user.id;show('account',true);el('identity').textContent=data.user.email??'';el('role').textContent='Tarkistetaan käyttöoikeutta…';let member;try{member=await call('/api/workspace');}catch{el('role').textContent='Käyttöoikeuden tarkistus ei onnistunut.';status('Päivitä sivu tai kirjaudu uudelleen.');return;}actualAdmin=member.role==='admin';
@@ -116,6 +117,7 @@ async function refresh(){
  show('polls',true);try{await renderPolls();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}}catch{el('poll-list').textContent='Äänestyksiä ei saatu ladattua. Yritä myöhemmin.';}
  show('funding',true);try{const response=await call('/api/funding-sources');fundingSources=response.sources;renderFunding(fundingSources,{node});if(location.hash==='#funding')el('funding').scrollIntoView();}catch{el('funding-summary').textContent='Rahoitusrekisteriä ei saatu ladattua. Yritä myöhemmin.';}
  if(!canDevelop(member.role))return;
+ show('editorial',true);show('editorial-link',true);try{await renderEditorial(el('editorial-list'),{call,role:activeRole,action,status});if(location.hash==='#editorial')el('editorial').scrollIntoView();}catch{el('editorial-list').textContent='Muutosehdotuksia ei saatu ladattua.';}
  show('preparation',true);try{await renderPreparation({call,role:activeRole,node,action,status});}catch{el('preparation-list').textContent='Valmisteluosioita ei saatu ladattua. Yritä myöhemmin.';}
  await renderDrafts();await renderFiles();show('drafts',true);show('write',true);show('file-form',true);if(previewMode==='admin')void liveDrafts();
  if(member.role!=='admin')return;
