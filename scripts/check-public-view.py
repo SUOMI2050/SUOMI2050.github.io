@@ -22,6 +22,8 @@ class Page(HTMLParser):
             assert "hidden" in d, f"Must hide before session check: {self.path}"
         if not hidden and tag=="a" and self.path.parent.name!="aanestys":
             href=d.get("href","")
+            if (root/"karkihankkeet") in self.path.parents:
+                assert not re.search(r"(?:^|/)valmistelu/(?:karkihankkeet/[^\s]+)?$",href), f"Public workspace package link {self.path}: {href}"
             assert not re.search(r"#aanesta|#osallistu|/aanestys/|/tyotila/#|osallistu\.html$",href,re.I), f"Public participation link {self.path}: {href}"
         if tag not in void:self.stack.append((tag,hidden))
     def handle_startendtag(self, tag, attrs): 
