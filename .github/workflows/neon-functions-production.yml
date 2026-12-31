@@ -88,7 +88,7 @@ jobs:
             if(r.rows[0].count!==1){console.error('Administrator must first have a verified production Auth account.');process.exitCode=1;}
             else {
               console.log('Verified production administrator: OK (identity withheld)');
-              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql','009-inline-editing.sql','010-jarvi-logistics.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql','009-inline-editing.sql','010-jarvi-logistics.sql','011-jarvi-strategy.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
               console.log('Private workspace schema migrations: OK');
             }
           } catch { console.error('Production administrator check or private schema migration failed'); process.exitCode=1; }
