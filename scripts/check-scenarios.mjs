@@ -21,3 +21,13 @@ for(const r of ['member','influencer','expert','admin'])assert.ok(scenarioRole(r
 assert.ok(canTuneAdvanced('expert')&&canTuneAdvanced('admin')&&!canTuneAdvanced('member')&&!canTuneAdvanced('influencer'));
 assert.equal(projectFromPath('/karkihankkeet/alueet/pohjois-suomi.html'),'pohjois-suomi');
 console.log('OK: 3 hanketta, 8 paneelia yhteisellä laskentamallilla, rahoitustasapaino, pilotit, herkkyys, roolit ja virheelliset syötteet.');
+
+const css=readFileSync(new URL('../tyotila/scenario-panels.css',import.meta.url),'utf8');
+const rail=readFileSync(new URL('../tyotila/scenario-panels.mjs',import.meta.url),'utf8');
+const editor=readFileSync(new URL('../kirjaudu/muokkaus-src.mjs',import.meta.url),'utf8');
+assert.match(css,/\.s2050-tools\{[^}]*top:0;bottom:0;left:0;display:flex;align-items:center/);
+assert.match(css,/\.s2050-rail\{position:relative;inset:auto/);
+assert.match(rail,/rail=node\('div',undefined,'s2050-rail'\);rail.setAttribute\('role','navigation'\)/);
+assert.doesNotMatch(editor,/\.s2050-(?:tools|toggle|head|body|note)(?![\w-])/);
+assert.match(editor,/\(rail\?\?document.body\).append\(toggle\)/);
+console.log('OK: yhteinen vasemman reunan työkalupalkki, erilliset editorin tyylit ja muokkauspainike palkissa.');

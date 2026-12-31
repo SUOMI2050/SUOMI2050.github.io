@@ -14,7 +14,7 @@ Erillinen Vercel-sovellus. Nykyinen GitHub Pages -julkaisu ja sen Neon Auth -kir
 
 ## Tekstimuutosten ehdotustila (WYSIWYG)
 
-Julkisten sivujen (`index.html`, `karkihankkeet/**`) kappaleilla, otsikoilla ja listan kohdilla on pysyvä `data-edit`-tunniste. Kirjautunut vaikuttaja tai asiantuntija näkee sivun vasemmassa alakulmassa painikkeen **✎ Ehdota tekstimuutosta**. Hän valitsee kohdan, kirjoittaa muutoksen paikalleen (lihavointi, kursiivi, linkki), perustelee sen ja lähettää asiantuntijalle. Julkaistu sivu ei muutu.
+Julkisten sivujen (`index.html`, `karkihankkeet/**`) kappaleilla, otsikoilla ja listan kohdilla on pysyvä `data-edit`-tunniste. Kirjautunut vaikuttaja tai asiantuntija näkee sivun vasemman reunan työkalupalkissa painikkeen **✎ Ehdota tekstimuutosta**. Hän valitsee kohdan, kirjoittaa muutoksen paikalleen (lihavointi, kursiivi, linkki), perustelee sen ja lähettää asiantuntijalle. Julkaistu sivu ei muutu.
 
 - Lukitut: taulukot, kuviot, SVG-kaaviot, kartat, lomakkeet, navigaatio, lähdeluettelot (`.sources`, `.source`, `.map-source`), elementit joilla on `id` tai joihin sivun skripti viittaa, pelkät painikerivit sekä kaikki `data-lock`-merkityt. Lukujen muuttaminen estetään palvelimella (HTTP 422); lukumuutokset tehdään vapaamuotoisella ehdotuksella lähteineen.
 - Lähtöteksti luetaan aina julkaistusta lähteestä GitHubista, ei selaimelta. Tallennettava teksti suodatetaan (vain `strong`, `em`, `br` ja tarkistetut linkit).

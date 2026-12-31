@@ -22,8 +22,8 @@ export function clearScenarioPanels(){if(instance){instance.destroy();instance=n
 export function mountScenarioPanels(role,{path=location.pathname,call=null,preview=false}={}){
  if(!scenarioRole(role)){clearScenarioPanels();return;}
  if(instance?.role===role)return;clearScenarioPanels();
- if(!document.getElementById('scenario-css')){const link=node('link');link.id='scenario-css';link.rel='stylesheet';link.href='/tyotila/scenario-panels.css?v=2';document.head.append(link);}
- const host=node('div',undefined,'s2050-tools');host.id='s2050-tools';const rail=node('nav',undefined,'s2050-rail');rail.setAttribute('aria-label','Hankkeen laskentatyökalut');
+ if(!document.getElementById('scenario-css')){const link=node('link');link.id='scenario-css';link.rel='stylesheet';link.href='/tyotila/scenario-panels.css?v=3';document.head.append(link);}
+ const host=node('div',undefined,'s2050-tools');host.id='s2050-tools';const rail=node('div',undefined,'s2050-rail');rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Hankkeen laskentatyökalut');
  const drawer=node('aside',undefined,'s2050-drawer');drawer.id='s2050-drawer';drawer.hidden=true;drawer.setAttribute('aria-labelledby','s2050-drawer-title');
  const bar=node('div',undefined,'s2050-head');const heading=node('h2','Laskelmat');heading.id='s2050-drawer-title';const close=button('×',()=>closeDrawer());close.className='s2050-close';close.setAttribute('aria-label','Sulje laskentapaneeli');bar.append(heading,close);
  const body=node('div',undefined,'s2050-body');drawer.append(bar,body);host.append(rail,drawer);document.body.append(host);

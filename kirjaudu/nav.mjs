@@ -11,7 +11,7 @@ export function bindAuthNav(link, auth, doc=document, win=window){
     // WYSIWYG-ehdotustila vaikuttajille ja asiantuntijoille sekä ylläpidon tallentamattomaan esikatseluun.
     if(active&&['influencer','expert'].includes(effectiveRole)&&workspaceURL&&doc.querySelector?.('[data-edit]')){
       const owner=activeUser,role=effectiveRole,preview=!!adminId;
-      editor??=import(new URL('muokkaus.js?v=2',import.meta.url).href);
+      editor??=import(new URL('muokkaus.js?v=3',import.meta.url).href);
       editor.then(m=>{if(signedIn&&activeUser===owner&&effectiveRole===role&&!!adminId===preview)m.mountEditor({workspace:workspaceURL,preview,token:async()=>{const s=await auth.getSession();if(s.data?.user?.id!==owner)throw Error();const {data,error}=await auth.token();if(error||!data?.token)throw Error();return data.token;}});}).catch(()=>{});
     }else editor?.then(m=>m.unmountEditor()).catch(()=>{});
     link.textContent=active?'Kirjaudu ulos':'Kirjaudu';
