@@ -14,3 +14,15 @@ Tarvittavat osaamisalueet:
 - Kuntien, yritysten, järjestöjen ja asukkaiden paikallistuntemus.
 
 Osallistumistarjous ei ole sitoumus, työsopimus, edustusoikeus eikä rahoituspäätös. Henkilökohtaiset yhteystiedot ja luottamukselliset aineistot jätetään julkisen GitHubin ulkopuolelle.
+
+## Valmistelutyötilan käyttöoikeustasot
+
+| Taso | Miten tasolle pääsee | Mitä taso avaa |
+| --- | --- | --- |
+| Lukija | Ei kirjautumista | Julkiset kärkihanke- ja aluesivut, kartat, laskelmat ja julkaistu valmisteluaineisto. |
+| Kirjautunut | Kirjautuminen vahvistetulla sähköpostilla, ei hyväksyntää | Äänestys yhdeksästä kärkihankekysymyksestä (yksi kanta kysymystä kohden, muutettavissa) ja keskustelu niistä. |
+| Vaikuttaja | Haku työtilassa, ylläpitäjä avaa; tai ylläpitäjän kutsu | Hankkeiden kehittäminen: valmisteluluonnosten lukeminen, uusien luonnosten ja PDF-aineistojen lisääminen, luonnosten kommentointi ja äänestys. |
+| Asiantuntija tai päättäjä | Ylläpitäjän ennakkokutsu sähköpostiosoitteelle | Tunnus on valmiina: ensimmäinen kirjautuminen kutsutulla osoitteella avaa suoraan kaikki luonnokset ja aineistot. Kommenteissa näkyy merkintä Asiantuntija tai päättäjä. |
+| Ylläpitäjä | Määritetty palvelun asetuksissa | Käyttöoikeudet, kutsut, vaikuttajahakemukset ja luonnosten hyväksyminen julkaistaviksi. |
+
+Kommenteissa ei näytetä sähköpostiosoitteita. Kutsujen muistiinpanot ja vaikuttajahakemukset näkyvät vain ylläpitäjälle.

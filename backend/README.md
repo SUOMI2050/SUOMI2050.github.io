@@ -1,6 +1,16 @@
 # SUOMI 2050 – valmistelutyötila
 
-Erillinen Vercel-sovellus. Nykyinen GitHub Pages -julkaisu ja sen Neon Auth -kirjautuminen eivät muutu käyttöönoton valmistelussa. Työtilan julkinen HTML ei sisällä yksityisiä aineistoja: jokainen aineistopyyntö tarkistaa palvelimella istunnon ja hyväksytyn roolin. Uusi käyttäjä on oletusarvoisesti odottava.
+## Käyttöoikeustasot
+
+- `member` – Kirjautunut. Jokainen vahvistetulla sähköpostilla kirjautunut. Äänestää ja keskustelee kärkihankekysymyksistä ilman hyväksyntää.
+- `influencer` – Vaikuttaja. Ylläpitäjä avaa hakemuksesta tai kutsusta. Lukee ja lisää valmisteluluonnoksia ja PDF-aineistoja, kommentoi ja äänestää luonnoksista.
+- `expert` – Asiantuntija tai päättäjä. Ylläpitäjä kutsuu ennakkoon sähköpostiosoitteella (`suomi2050_private.invitations`); ensimmäinen kirjautuminen kutsutulla osoitteella antaa tason suoraan. Samat oikeudet kuin vaikuttajalla, ja kommenteissa näkyy rooli.
+- `admin` – Ylläpitäjä (`SUOMI2050_ADMIN_EMAIL`). Käyttöoikeudet, kutsut ja luonnosten hyväksyntä.
+- `revoked` – Suljettu. Kutsu ei avaa suljettua tiliä.
+
+Migraatio `004-roles-and-invitations.sql` muuntaa vanhat arvot: `pending` → `member`, `participant` → `influencer`.
+
+Erillinen Vercel-sovellus. Nykyinen GitHub Pages -julkaisu ja sen Neon Auth -kirjautuminen eivät muutu käyttöönoton valmistelussa. Työtilan julkinen HTML ei sisällä yksityisiä aineistoja: jokainen aineistopyyntö tarkistaa palvelimella istunnon ja hyväksytyn roolin. Uusi käyttäjä on oletusarvoisesti kirjautunut perustason käyttäjä (`member`), joka voi äänestää ja keskustella; luonnokset ja aineistot vaativat vaikuttajan tai kutsutun asiantuntijan tason.
 
 ## Käyttöönotto
 
@@ -46,7 +56,7 @@ Vercel-ohje edellä koskee aiempaa vaihtoehtoa. Frankfurtissa käytetään kahta
 - `tyotila`: JWT:n ja vahvistetun käyttäjän tarkistus, roolit, luonnokset, kommentit, luonnoskohtaiset äänet, hyväksyntä, PDF-aineistot, jäsenyyteen sidottu Realtime-kysely. Hyväksyminen merkitsee luonnoksen hyväksytyksi, mutta ei automaattisesti julkaise yksityistä aineistoa GitHubiin.
 - `kirjautumisposti`: Neonin Ed25519-allekirjoitetun `send.otp`-tapahtuman vastaanotto, idempotentti toimitus ja ylläpitäjälle omaan osoitteeseen lähetettävä testiviesti. Koodia ei tallenneta eikä lokiteta. Oletusarvoisesti varsinaista OTP-lähetystä ei aktivoida.
 
-Käyttöönotto: Neon CLI:n täytyy olla kirjautunut oikeaan projektiin. Asenna riippuvuudet `npm ci` ja `npm ci --prefix backend`. Varmista `neon.ts`:n palvelut ja `neon config plan`; luo testihaara, aja siellä migraatiot järjestyksessä `001-workspace.sql`, `002-collaboration.sql` unpooled-yhteydellä. Tarkista SQL-skeema ja käyttöoikeudet. Käytä erillistä ajonaikaista roolia jos hostingin tunnusmalli sallii sen. Älä kytke suojattua työtilaa julkiseen käyttöön, ennen kuin kahdella oikealla käyttäjällä on todennettu pääsy ja estot.
+Käyttöönotto: Neon CLI:n täytyy olla kirjautunut oikeaan projektiin. Asenna riippuvuudet `npm ci` ja `npm ci --prefix backend`. Varmista `neon.ts`:n palvelut ja `neon config plan`; luo testihaara, aja siellä migraatiot järjestyksessä `001-workspace.sql`, `002-collaboration.sql`, `003-project-polls.sql`, `004-roles-and-invitations.sql` unpooled-yhteydellä. Tarkista SQL-skeema ja käyttöoikeudet. Käytä erillistä ajonaikaista roolia jos hostingin tunnusmalli sallii sen. Älä kytke suojattua työtilaa julkiseen käyttöön, ennen kuin kahdella oikealla käyttäjällä on todennettu pääsy ja estot.
 
 Aseta paikalliseen gitignored `.env.local`-tiedostoon ylläpitäjän vahvistettu osoite (`SUOMI2050_ADMIN_EMAIL`), sekä SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM. Pidä `MAIL_DELIVERY_ENABLED=false`. Salasanat vain salaisuusasetuksiin. Zonerin oikea SMTP-host tarkistetaan postitilin asetuksista. Suorita `neon deploy --env .env.local`; kirjaa kutsuosoitteet ilman salaisuuksia. Jos Realtime-muuttujat eivät vielä olleet käytettävissä ensimmäisessä deployssa, tee `neon env pull` ja uusi deploy. Työtilan Realtime-rajapinta palauttaa lyhytikäisen jäsenyyteen sidotun kyselyn, ei salaisuutta.
 

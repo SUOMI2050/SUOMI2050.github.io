@@ -81,11 +81,11 @@ jobs:
           const client=new Client({connectionString:url.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
           try {
             await client.connect();
-            for(const f of ['001-workspace.sql','002-collaboration.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+            for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
             await client.query('BEGIN');
             await client.query("INSERT INTO suomi2050_private.members(user_id,email) VALUES ('ci-smoke','ci@example.invalid') ON CONFLICT DO NOTHING");
             const res=await client.query("SELECT role FROM suomi2050_private.members WHERE user_id='ci-smoke'");
-            if(res.rows[0]?.role!=='pending') throw Error('unexpected default role');
+            if(res.rows[0]?.role!=='member') throw Error('unexpected default role');
             await client.query('ROLLBACK');
             console.log('Frankfurt Postgres: migrations and rolled-back read/write verified');
           } catch { console.error('Test branch SQL migration or query failed'); process.exitCode=1; }
