@@ -5,3 +5,4 @@
 @media(prefers-reduced-motion:reduce){.s2050-drawer{animation:none}}
 @media(min-width:601px) and (min-height:491px){.s2050-rail{width:78px}.s2050-rail button{width:68px;height:53px}.s2050-rail button span{font-size:10px;overflow-wrap:anywhere}.s2050-drawer{left:78px;width:min(440px,calc(100vw - 78px))}}
 @media(max-width:600px),(max-height:490px){.s2050-rail{max-height:calc(100dvh - 30px);overflow-y:auto;width:78px}.s2050-rail button{width:68px;height:48px}.s2050-rail button span{font-size:9px}}
+.s2050-body input[type=text],.s2050-body textarea{width:100%;padding:10px;border:1px solid #9db3a3;border-radius:7px;margin:6px 0;font:inherit;color:#19392e;background:white}.s2050-body textarea{min-height:84px;resize:vertical}.s2050-body p{overflow-wrap:anywhere}.s2050-rail{max-height:calc(100dvh - 24px);overflow-y:auto}

@@ -1,3 +1,4 @@
+import {decisionRoute} from '../lib/decision-documents.mjs';
 import {publishedSections,preparationProgress,preparationRoute} from '../lib/preparation.mjs';
 import {questions,validQuestion} from '../lib/project-polls.mjs';
 import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,isUUID} from './shared.mjs';
@@ -69,6 +70,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    }
    // Äänestys ja keskustelu: kaikki vahvistetulla sähköpostilla kirjautuneet, ei hyväksyntää.
    if(!mayDiscuss(member))return reply({error:'Access revoked'},403);
+   if(path==='/api/decision-documents'||path.startsWith('/api/decision-documents/')){const r=await decisionRoute(sql,member,request,url,readJSON);return reply(r.body,r.status);}
    if(path==='/api/funding-sources'&&request.method==='GET'){
     const sources=await sql`SELECT id,name,kind,projects,stage,fit,applicant,source_url,amount,opens_on::text,deadline::text,date_note,scope,status,checked_on::text,owner_note FROM suomi2050_private.funding_sources ORDER BY deadline ASC NULLS LAST,name`;
     return reply({sources});

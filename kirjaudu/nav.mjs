@@ -2,10 +2,10 @@ import {mountScenarioPanels,clearScenarioPanels} from '../tyotila/scenario-panel
 import {getPreview,setPreview,previewControl} from "./preview.mjs";
 // The public navigation reflects the Auth session; it does not grant data access.
 export function bindAuthNav(link, auth, doc=document, win=window){
-  let signedIn=false, signingOut=false, generation=0, adminId=null, mode="admin", effectiveRole=null;
+  let signedIn=false, signingOut=false, generation=0, adminId=null, mode="admin", effectiveRole=null, workspaceURL=null,activeUser=null;
   function show(active){
     signedIn=active;
-    if(active&&effectiveRole)mountScenarioPanels(effectiveRole);else clearScenarioPanels();
+    if(active&&effectiveRole)mountScenarioPanels(effectiveRole,{call:async(path,{body}={})=>{if(!workspaceURL||!effectiveRole||!activeUser)throw Error();const session=await auth.getSession();if(session.data?.user?.id!==activeUser){clearScenarioPanels();throw Error();}const {data,error}=await auth.token();if(error||!data?.token)throw Error();const res=await fetch(new URL(path,workspaceURL),{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+data.token,...(body===undefined?{}:{'Content-Type':'application/json'}),...(adminId&&mode!=='admin'?{'X-Suomi2050-Preview':mode}:{})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});if(!res.ok)throw Error();return res.json();},preview:!!adminId&&mode!=='admin'});else clearScenarioPanels();
     for(const item of doc.querySelectorAll('[data-auth-only]'))item.hidden=!active;
     link.textContent=active?'Kirjaudu ulos':'Kirjaudu';
     link.title=active?'Kirjaudu ulos työtilasta':'Kirjaudu työtilaan';
@@ -18,6 +18,7 @@ export function bindAuthNav(link, auth, doc=document, win=window){
       if(error)throw error;
       if(request!==generation||signingOut)return;
       const active=Boolean(data?.user&&data?.session);
+      const nextUser=active?data.user.id:null;if(nextUser!==activeUser)clearScenarioPanels();activeUser=nextUser;
       adminId=null;mode='admin';effectiveRole=null;doc.getElementById('admin-preview-control')?.remove();
       if(active){
         try{
@@ -28,7 +29,7 @@ export function bindAuthNav(link, auth, doc=document, win=window){
           const response=await fetch(target,{headers:{Authorization:'Bearer '+token.token},cache:'no-store'});
           const member=response.ok?await response.json():null;
           if(request!==generation||signingOut)return;
-          effectiveRole=member?.role??null;
+          workspaceURL=target.origin;effectiveRole=member?.role??null;
           if(member?.role==='admin'){adminId=data.user.id;mode=getPreview(adminId,win);effectiveRole=mode;link.after(previewControl(adminId,mode,doc,win));}
         }catch{}
       }

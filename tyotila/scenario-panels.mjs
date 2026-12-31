@@ -1,3 +1,4 @@
+import {renderDecisionTools} from './decision-ui.mjs';
 import {PROJECTS,FIELDS,baseline,calculate,scenarioRole,canTuneAdvanced,projectFromPath} from './scenario-model.mjs';
 const definitions=[
  ['cost','Kustannukset','M3 3h18v18H3z M7 7h10 M7 11h3 M14 11h3 M7 15h3 M14 15h3',['cost','fixed']],
@@ -18,10 +19,10 @@ function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefi
 function icon(path){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',path);svg.append(p);return svg;}
 function button(text,fn){const b=node('button',text);b.type='button';b.addEventListener('click',fn);return b;}
 export function clearScenarioPanels(){if(instance){instance.destroy();instance=null;}}
-export function mountScenarioPanels(role,{path=location.pathname}={}){
+export function mountScenarioPanels(role,{path=location.pathname,call=null,preview=false}={}){
  if(!scenarioRole(role)){clearScenarioPanels();return;}
  if(instance?.role===role)return;clearScenarioPanels();
- if(!document.getElementById('scenario-css')){const link=node('link');link.id='scenario-css';link.rel='stylesheet';link.href='/tyotila/scenario-panels.css?v=1';document.head.append(link);}
+ if(!document.getElementById('scenario-css')){const link=node('link');link.id='scenario-css';link.rel='stylesheet';link.href='/tyotila/scenario-panels.css?v=2';document.head.append(link);}
  const host=node('div',undefined,'s2050-tools');host.id='s2050-tools';const rail=node('nav',undefined,'s2050-rail');rail.setAttribute('aria-label','Hankkeen laskentatyökalut');
  const drawer=node('aside',undefined,'s2050-drawer');drawer.id='s2050-drawer';drawer.hidden=true;drawer.setAttribute('aria-labelledby','s2050-drawer-title');
  const bar=node('div',undefined,'s2050-head');const heading=node('h2','Laskelmat');heading.id='s2050-drawer-title';const close=button('×',()=>closeDrawer());close.className='s2050-close';close.setAttribute('aria-label','Sulje laskentapaneeli');bar.append(heading,close);
@@ -29,7 +30,8 @@ export function mountScenarioPanels(role,{path=location.pathname}={}){
  let project=projectFromPath(path),active=null,lastButton=null,source=null,disposed=false,loading=false,error=false;
  const states=new Map(),buttons=new Map();const expert=canTuneAdvanced(role);
  const toggler=button('Laskelmat',()=>{rail.classList.toggle('s2050-expanded');toggler.setAttribute('aria-expanded',String(rail.classList.contains('s2050-expanded')));});toggler.className='s2050-toggle';toggler.setAttribute('aria-expanded','false');rail.append(toggler);
- for(const d of definitions){const b=button('',()=>{lastButton=b;if(active===d[0]&&!drawer.hidden){closeDrawer();return;}active=d[0];drawer.hidden=false;drawer.classList.add('s2050-open');rail.classList.add('s2050-expanded');toggler.setAttribute('aria-expanded','true');sync();render();if(!source&&!loading)load();close.focus();});b.title=d[1];b.setAttribute('aria-label',d[1]);b.setAttribute('aria-controls',drawer.id);b.setAttribute('aria-expanded','false');b.append(icon(d[2]),node('span',d[1]));rail.append(b);buttons.set(d[0],b);}
+ const available=expert?[...definitions,['documents','Asiakirjat','M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8',[]]]:definitions;
+ for(const d of available){const b=button('',()=>{lastButton=b;if(active===d[0]&&!drawer.hidden){closeDrawer();return;}active=d[0];drawer.hidden=false;drawer.classList.add('s2050-open');rail.classList.add('s2050-expanded');toggler.setAttribute('aria-expanded','true');sync();render();if(!source&&!loading)load();close.focus();});b.title=d[1];b.setAttribute('aria-label',d[1]);b.setAttribute('aria-controls',drawer.id);b.setAttribute('aria-expanded','false');b.append(icon(d[2]),node('span',d[1]));rail.append(b);buttons.set(d[0],b);}
  function sync(){for(const [id,b] of buttons){b.setAttribute('aria-expanded',String(!drawer.hidden&&active===id));b.classList.toggle('s2050-selected',!drawer.hidden&&active===id);}}
  function closeDrawer(){drawer.hidden=true;drawer.classList.remove('s2050-open');active=null;sync();rail.classList.remove('s2050-expanded');toggler.setAttribute('aria-expanded','false');lastButton?.focus();}
  const key=e=>{if(e.key==='Escape'&&!drawer.hidden)closeDrawer();};document.addEventListener('keydown',key);
@@ -38,9 +40,10 @@ export function mountScenarioPanels(role,{path=location.pathname}={}){
  function actions(){return source.projects.find(p=>p.id===PROJECTS[project].id).actions;}
  function state(){if(!states.has(project))states.set(project,baseline(project,actions()));return states.get(project);}
  function render(){
-  if(disposed||drawer.hidden)return;const d=definitions.find(x=>x[0]===active);if(!d)return;heading.textContent=d[1];body.replaceChildren();
+  if(disposed||drawer.hidden)return;const d=available.find(x=>x[0]===active);if(!d)return;heading.textContent=d[1];body.replaceChildren();
   const select=node('select');select.id='s2050-project';const label=node('label','Kärkihanke');label.htmlFor=select.id;for(const [id,p] of Object.entries(PROJECTS)){const opt=node('option',p.name);opt.value=id;opt.selected=id===project;select.append(opt);}select.addEventListener('change',()=>{project=select.value;render();});body.append(label,select,node('p','Oma laskentakokeilu – ei tallennu eikä muuta yhteisiä aineistoja. Kaupalliset lähtöarvot ovat havainnollistavia oletuksia.','s2050-note'));
   if(!source){body.append(node('p',error?'Lähtötietoja ei saatu ladattua.':'Ladataan lähtötietoja…'));if(error)body.append(button('Yritä uudelleen',load));return;}
+  if(active==='documents'){renderDecisionTools(body,{project,scenario:structuredClone(state()),call,preview});return;}
   const s=state(),outputs=node('div',undefined,'s2050-metrics');outputs.setAttribute('aria-live','polite');const sliders=node('div',undefined,'s2050-sliders'),refreshers=[];
   const set=(k,v)=>{s[k]=v;if(k==='community'||k==='publicShare'){const other=k==='community'?'publicShare':'community';s[other]=Math.min(s[other],100-v);}update();};
   function slider(id,text,min,max,step,unit,get,put,editable=true){const field=node('div',undefined,'s2050-field');const row=node('div',undefined,'s2050-label');const l=node('label',text);l.htmlFor=id;const out=node('output');out.htmlFor=id;row.append(l,out);field.append(row);const input=node('input');input.type='range';input.id=id;input.min=min;input.max=max;input.step=step;input.disabled=!editable;input.addEventListener('input',()=>put(input.valueAsNumber));field.append(input);sliders.append(field);refreshers.push(()=>{const v=get();input.value=v;out.textContent=fmt(v)+' '+unit;});}

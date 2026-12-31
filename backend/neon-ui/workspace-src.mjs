@@ -105,7 +105,7 @@ async function refresh(){
   if(previewMode!=='admin'){member=await call('/api/workspace');}
  }
  activeRole=member.role;
- mountScenarioPanels(activeRole);
+ mountScenarioPanels(activeRole,{call,preview:previewMode!=='admin'});
  show('account',true);el('identity').textContent=member.email;el('role').textContent=roles[member.role]??'Ei käyttöoikeutta';el('role-info').textContent=roleInfo[member.role]??'';document.querySelector('.levels li[data-level="'+member.role+'"]')?.classList.add('current');status('Olet kirjautunut.');if(previewMode!=='admin'){el('identity').textContent='Esimerkkikäyttäjä';for(const f of ['interest-form','draft-form','file-form'])el(f).querySelector('button').disabled=true;}
  if(member.role!=='revoked'){
   const develop=canDevelop(member.role);el('interest-title').textContent=develop?'Ehdotukset ylläpidolle':'Hae vaikuttajaksi';el('interest-text').textContent=develop?'Voit kertoa ylläpidolle ehdotuksesta, puuttuvasta aineistosta tai osaajasta, joka kannattaisi kutsua mukaan. Viesti ei ole julkinen.':'Kerro lyhyesti, mitä osaat tai mitä aineistoa voisit tuoda hankkeisiin. Ylläpitäjä avaa vaikuttajan oikeudet. Viesti ei ole julkinen, ja voit päivittää sitä.';
