@@ -1,11 +1,14 @@
-// Preparation workflow. Only the explicit published summary and non-personal progress metadata are public.
+// Preparation workflow. Progress is authenticated; only explicitly published summaries are public.
 const keys=['goal','basis','questions','evaluation','sources','summary'];
 const validId=id=>typeof id==='string'&&/^(KS|JS|PS)-V(0[1-9]|1[0-2])$/.test(id);
 const validVersion=v=>Number.isSafeInteger(v)&&v>0;
 const validText=(v,max=4000)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const response=(body,status=200)=>({body,status});
-export async function publishedSections(sql){
+export async function preparationProgress(sql){
  return sql`SELECT id,project,number,title,january,state,published_summary,published_at FROM suomi2050_private.preparation_sections ORDER BY project,number`;
+}
+export async function publishedSections(sql){
+ return sql`SELECT id,project,title,published_summary,published_at FROM suomi2050_private.preparation_sections WHERE published_at IS NOT NULL AND length(btrim(published_summary))>0 ORDER BY project,number`;
 }
 export async function preparationRoute(sql,member,request,url,readJSON){
  const path=url.pathname.replace(/\/$/,'');

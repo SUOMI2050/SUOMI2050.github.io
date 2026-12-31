@@ -5,7 +5,7 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 void = set("area base br col embed hr img input link meta param source track wbr".split())
-vote = re.compile(r"äänest|ota kantaa|lukijoiden kanta", re.I)
+vote = re.compile(r"äänest|ota kantaa|lukijoiden kanta|valmistelun eteneminen|valmistelun etenemistä|valmistelutilanne|tammikuun osiota", re.I)
 prompt = re.compile(r"^(osallistu(?:\s|$)|kommentoi|ehdota lähdettä|tarjoa osaamistasi|täydennä (?:tai korjaa|työpakettia)|muut osallistumistavat)", re.I)
 approval = re.compile(r"hyväksyt\w*\s+osallistuj\w*|osallistujien hyväksyminen|odottaa ylläpitäjän hyväksyntää", re.I)
 
@@ -43,4 +43,5 @@ for p in paths:
         assert not prompt.search(t), f"Public participation prompt {p}: {t[:150]}"
 for p in [*paths, *root.glob("tyotila/*.html"), *root.glob("backend/**/index.html"), *root.glob("backend/**/workspace-src.mjs"), root/"kirjaudu/auth-src.mjs"]:
     assert not approval.search(p.read_text()), f"Obsolete participant wording: {p}"
+assert "data-section=" not in (root/"karkihankkeet/valmistelutilanne/index.html").read_text()
 print(f"OK: {len(paths)} public pages without visible voting or participation prompts; participant wording checked.")

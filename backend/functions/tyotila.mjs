@@ -1,4 +1,4 @@
-import {publishedSections,preparationRoute} from '../lib/preparation.mjs';
+import {publishedSections,preparationProgress,preparationRoute} from '../lib/preparation.mjs';
 import {questions,validQuestion} from '../lib/project-polls.mjs';
 import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,isUUID} from './shared.mjs';
 import {membership,mayDiscuss,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole,listInvitations,invite,revokeInvitation} from '../lib/workspace.mjs';
@@ -18,7 +18,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
   if(!originAllowed(request))return reply({error:'Invalid origin'},403);
   if(request.method==='OPTIONS')return preflight(request);
   if(path==='/api/health'&&request.method==='GET')return reply({service:'tyotila',status:'ok'});
-  if(path==='/api/public/preparation'&&request.method==='GET'){
+  if(path==='/api/public/published-preparation'&&request.method==='GET'){
    try{
     if(!publicCache||publicCache.until<Date.now()){
      publicPending??=publishedSections(makeSQL()).then(sections=>{publicCache={sections,until:Date.now()+30000};}).finally(()=>{publicPending=null;});
@@ -61,6 +61,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    }
    // Äänestys ja keskustelu: kaikki vahvistetulla sähköpostilla kirjautuneet, ei hyväksyntää.
    if(!mayDiscuss(member))return reply({error:'Access revoked'},403);
+   if(path==='/api/preparation/progress'&&request.method==='GET')return reply({sections:await preparationProgress(sql)});
    if(path==='/api/project-polls'&&request.method==='GET'){
     const counts=await sql`SELECT question_id,choice,count(*)::int AS count FROM suomi2050_private.project_votes GROUP BY question_id,choice`;
     const own=await sql`SELECT question_id,choice FROM suomi2050_private.project_votes WHERE user_id=${member.user_id}`;

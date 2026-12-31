@@ -112,10 +112,12 @@ jobs:
             await check('tyotila','/api/health',200,'GET',undefined,'https://suomi2050.fi');
             await check('tyotila','/api/drafts',401);
             await check('tyotila','/api/preparation',401);
-            await check('tyotila','/api/public/preparation',200);
-            const progress=await fetch(host('tyotila')+'/api/public/preparation',{signal:AbortSignal.timeout(90000)}).then(r=>r.json());
-            if(progress.sections?.length!==36||progress.sections.filter(s=>s.january).length!==15||progress.sections.some(s=>'fields' in s||'responsible_id' in s))throw Error('Invalid public section data');
-            console.log('Preparation: 36 sections, 15 January priorities, public projection verified');
+            await check('tyotila','/api/public/preparation',401);
+            await check('tyotila','/api/preparation/progress',401);
+            await check('tyotila','/api/public/published-preparation',200);
+            const published=await fetch(host('tyotila')+'/api/public/published-preparation',{signal:AbortSignal.timeout(90000)}).then(r=>r.json());
+            if(!Array.isArray(published.sections)||published.sections.some(s=>!s.published_summary||'state' in s||'january' in s||'fields' in s||'responsible_id' in s))throw Error('Invalid public section data');
+            console.log('Preparation: progress requires sign-in; only published summaries public');
             await check('tyotila','/api/project-polls',401);
             await check('tyotila','/api/drafts',403,'GET',undefined,'https://example.invalid');
             await check('kirjautumisposti','/api/health',200);
