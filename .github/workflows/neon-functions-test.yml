@@ -5,6 +5,13 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/neon-functions-test.yml'
+      - '.github/workflows/neon-functions-production.yml'
+      - 'backend/functions/**'
+      - 'backend/lib/**'
+      - 'backend/migrations/**'
+      - 'backend/tests/**'
+      - 'backend/package*.json'
+      - 'neon.ts'
 
 permissions:
   contents: read
@@ -81,7 +88,7 @@ jobs:
           const client=new Client({connectionString:url.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
           try {
             await client.connect();
-            for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+            for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
             await client.query('BEGIN');
             await client.query("INSERT INTO suomi2050_private.members(user_id,email) VALUES ('ci-smoke','ci@example.invalid') ON CONFLICT DO NOTHING");
             const res=await client.query("SELECT role FROM suomi2050_private.members WHERE user_id='ci-smoke'");
@@ -108,6 +115,11 @@ jobs:
           try{
             await check('tyotila','/api/health',200);
             await check('tyotila','/api/drafts',401);
+            await check('tyotila','/api/preparation',401);
+            await check('tyotila','/api/public/preparation',200);
+            const progress=await fetch(host('tyotila')+'/api/public/preparation',{signal:AbortSignal.timeout(90000)}).then(r=>r.json());
+            if(progress.sections?.length!==36||progress.sections.filter(s=>s.january).length!==15||progress.sections.some(s=>'fields' in s||'responsible_id' in s))throw Error('Invalid public section data');
+            console.log('Preparation: 36 sections, 15 January priorities, public projection verified');
             await check('kirjautumisposti','/api/health',200);
             await check('kirjautumisposti','/api/admin/mail-test',401,'POST','{}');
             await check('kirjautumisposti','/api/webhooks/neon-auth',401,'POST','{}');

@@ -21,8 +21,8 @@
         ],
         [
           "KS-02",
-          "Pienreaktoriteknologia ja teollinen valmistus",
-          "Mitä laitteita, järjestelmiä ja palveluja suomalainen osaaminen voisi toimittaa markkinoille?",
+          "Pienreaktoriteknologia – erillinen selvityskysymys",
+          "Voisiko suomalainen osaaminen myöhemmin toimittaa laitteita, järjestelmiä tai palveluja? Ei alkuvaiheen tuotannollinen ydin.",
           "Teknologian kypsyys, lupavaatimukset, markkinakysyntä, turvallisuus, toimitusketjut.",
           "Energia- ja konepajayritykset, tutkimuslaitokset, viranomaisasiantuntemus.",
           "Osaamis- ja alihankintakartoitus, ei voimalaitos- tai sijoituspäätöstä.",
@@ -44,9 +44,9 @@
     {
       "id": "jarvi-suomi",
       "name": "Järvi-Suomi",
-      "title": "Teollisen asumisen, matkailun ja logistiikan ekosysteemi",
+      "title": "Puurakenteinen yhteisöasuminen ja teollinen tuotantoverkosto",
       "color": "#37765b",
-      "problem": "Voidaanko vajaakäyttöisiä teollisia voimavaroja, osaamista ja vesistöjä yhdistää kannattavaksi uudeksi tuotannoksi ilman, että yksittäinen investointi lukitsee koko kehityspolun?",
+      "problem": "Voidaanko ensin toteuttaa kotimainen puurakenteinen yhteisöasumisen pilotti, kehittää siitä vientituote ja selvittää vesilogistiikan mahdollisuudet Euroopan markkinoille?",
       "source": "https://github.com/tilastomuuttujat/TTT/blob/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/etela-savo.html",
       "items": [
         [
@@ -73,16 +73,16 @@
           "Voisiko Etelä-Savossa syntyä kohtuuhintaisia, eri-ikäisten yhteisöllisiä asumismalleja?",
           "Asuntojen kysyntä, käyttöaste, hoivan ja arjen palvelutarve, esteettömyys, asumismenot.",
           "Kunnat, asukkaat, rakentajat, hyvinvointialueet ja järjestöt.",
-          "Asumisen koekentän vaihtoehdot ja arviointisuunnitelma erillään asumiskonseptien vientiliiketoiminnasta.",
+          "Kotimaisen yhteisökorttelin vaihtoehdot ja arviointisuunnitelma ensimmäisen vientikonseptin perustaksi.",
           "Vapaaehtoiset asukkaat, turvallinen ja saavutettava ratkaisu, toteuttaja ja rahoitus."
         ],
         [
           "JS-04",
-          "Ympärivuotinen järvi- ja laivamatkailu",
-          "Millainen matkailutarjonta voisi kannattaa myös kesäsesongin ulkopuolella?",
+          "Järvi- ja laivamatkailu täydentävänä mahdollisuutena",
+          "Millaisia matkailupalveluja mahdollinen uusi vesiyhteys voisi tukea, myös kesäsesongin ulkopuolella?",
           "Kävijät, yöpymiset ja sesongit, maksuhalukkuus, laivaliikenteen ja talviolosuhteiden rajoitteet, ympäristövaikutukset.",
           "Matkailuyritykset, varustamot, laivanrakentajat, kunnat ja tutkimusverkostot.",
-          "Itsenäinen matkailun liiketoiminta- ja saavutettavuusselvitys; hotellit, risteilyt ja talvituotteet vertailuun.",
+          "Erillinen kysyntä- ja saavutettavuusselvitys; matkailua ei lasketa tavaraliikenteen kannattavuuden edellytykseksi ilman näyttöä.",
           "Kysyntänäyttö, turvallisuus, ympäristön kantokyky ja realistinen käyttöaste."
         ],
         [
@@ -135,8 +135,8 @@
         ],
         [
           "PS-03",
-          "Kansainvälinen käyttöönotto ja kehitysyhteistyö",
-          "Millaiset kaupalliset tai kehitysyhteistyöhön kytkeytyvät mallit palvelevat paikallisia tarpeita kestävästi?",
+          "Kansainvälinen käyttöönotto ja vientipalvelut",
+          "Millaiset kaupalliset toimitus-, huolto- ja koulutusmallit palvelevat vedenkäsittelyjärjestelmien asiakkaita kestävästi?",
           "Ostajien tarpeet, paikallinen omistajuus, huolto ja koulutus, kilpailutus ja rahoitusehdot.",
           "Kohdemaiden toimijat, yritykset, tutkimusorganisaatiot, mahdolliset EU- ja pohjoismaiset rahoittajat.",
           "Vertailu liiketoiminta- ja kumppanuusmalleista; rahoituksen kelpoisuus tarkistettava.",

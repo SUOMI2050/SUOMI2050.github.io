@@ -7,3 +7,5 @@ h2{font-family:Georgia,serif;font-weight:normal;font-size:1.6rem;margin:2.2rem 0
 .tag{display:inline-block;margin-right:.45rem;padding:.05rem .5rem;border-radius:999px;background:#e6efe8;color:var(--green);font-size:.75rem;font-weight:650;vertical-align:.1em}.tag.expert{background:#f3ead3;color:#6b5418}
 .invite{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between}.invite p{margin:0}.invite button{width:auto;margin:0;padding:.45rem .8rem}
 select{background:#fff;color:var(--ink)}
+
+.preparation-card summary{cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}.preparation-card summary span{font-size:.875rem;color:var(--muted)}.preparation-card summary::marker{color:var(--green)}.preparation-card input[type=checkbox]{width:auto;margin-right:.5rem}.preparation-card label textarea{display:block;margin-top:.35rem}.preparation-card h4{margin:.8rem 0 .2rem}

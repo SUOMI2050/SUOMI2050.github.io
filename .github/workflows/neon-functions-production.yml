@@ -1,10 +1,10 @@
 name: Neon Functions - tuotanto
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ['Neon Functions - testihaara']
+    types: [completed]
     branches: [main]
-    paths:
-      - '.github/workflows/neon-functions-production.yml'
 
 permissions:
   contents: read
@@ -14,7 +14,9 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == github.sha)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -24,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -84,7 +87,7 @@ jobs:
             if(r.rows[0].count!==1){console.error('Administrator must first have a verified production Auth account.');process.exitCode=1;}
             else {
               console.log('Verified production administrator: OK (identity withheld)');
-              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
               console.log('Private workspace schema migrations: OK');
             }
           } catch { console.error('Production administrator check or private schema migration failed'); process.exitCode=1; }
@@ -108,6 +111,11 @@ jobs:
           try{
             await check('tyotila','/api/health',200,'GET',undefined,'https://suomi2050.fi');
             await check('tyotila','/api/drafts',401);
+            await check('tyotila','/api/preparation',401);
+            await check('tyotila','/api/public/preparation',200);
+            const progress=await fetch(host('tyotila')+'/api/public/preparation',{signal:AbortSignal.timeout(90000)}).then(r=>r.json());
+            if(progress.sections?.length!==36||progress.sections.filter(s=>s.january).length!==15||progress.sections.some(s=>'fields' in s||'responsible_id' in s))throw Error('Invalid public section data');
+            console.log('Preparation: 36 sections, 15 January priorities, public projection verified');
             await check('tyotila','/api/project-polls',401);
             await check('tyotila','/api/drafts',403,'GET',undefined,'https://example.invalid');
             await check('kirjautumisposti','/api/health',200);

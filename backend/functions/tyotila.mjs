@@ -1,3 +1,4 @@
+import {publishedSections,preparationRoute} from '../lib/preparation.mjs';
 import {questions,validQuestion} from '../lib/project-polls.mjs';
 import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,isUUID} from './shared.mjs';
 import {membership,mayDiscuss,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole,listInvitations,invite,revokeInvitation} from '../lib/workspace.mjs';
@@ -11,11 +12,22 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
  const query=rawSql('SELECT d.id,d.title,d.updated_at FROM suomi2050_private.drafts d JOIN suomi2050_private.members m ON m.user_id=$1 WHERE m.role IN (\'influencer\',\'expert\',\'admin\') ORDER BY d.updated_at DESC LIMIT 100',[member.user_id]);
  return {query:await r.seal({query}),url:realtimeUrl};
 }}={}){
+ let publicCache,publicPending;
  return async request=>{
   const reply=(value,status=200)=>json(request,value,status);const url=new URL(request.url),path=url.pathname.replace(/\/$/,'');
   if(!originAllowed(request))return reply({error:'Invalid origin'},403);
   if(request.method==='OPTIONS')return preflight(request);
   if(path==='/api/health'&&request.method==='GET')return reply({service:'tyotila',status:'ok'});
+  if(path==='/api/public/preparation'&&request.method==='GET'){
+   try{
+    if(!publicCache||publicCache.until<Date.now()){
+     publicPending??=publishedSections(makeSQL()).then(sections=>{publicCache={sections,until:Date.now()+30000};}).finally(()=>{publicPending=null;});
+     await publicPending;
+    }
+    const h=headers(request);h.set('Cache-Control','public, max-age=30');
+    return Response.json({sections:publicCache.sections},{headers:h});
+   }catch{return reply({error:'Service unavailable'},503);}
+  }
   if(!request.headers.has('authorization'))return reply({error:'Sign in required'},401);
   try{
    const sql=makeSQL(),user=await authenticate(request,sql,env);if(!user)return reply({error:'Sign in required'},401);
@@ -71,6 +83,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    // Luonnokset ja PDF-aineistot: vaikuttajat, kutsutut asiantuntijat ja päättäjät sekä ylläpitäjä.
    if(!mayRead(member))return reply({error:'Influencer or invited expert role required'},403);
 
+   if(path==='/api/preparation'||path.startsWith('/api/preparation/')){const r=await preparationRoute(sql,member,request,url,readJSON);if(r){if(request.method==='POST'&&r.status<300)publicCache=null;return reply(r.body,r.status);}}
    if(path==='/api/drafts'&&request.method==='GET')return reply({drafts:await listDrafts(sql)});
    if(path==='/api/drafts'&&request.method==='POST'){
     if(!mayWrite(member))return reply({error:'Writing permission required'},403);
