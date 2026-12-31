@@ -1,6 +1,6 @@
 import {questions,validQuestion} from '../lib/project-polls.mjs';
 import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,isUUID} from './shared.mjs';
-import {membership,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole} from '../lib/workspace.mjs';
+import {membership,mayDiscuss,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole,listInvitations,invite,revokeInvitation} from '../lib/workspace.mjs';
 import {uploadFile,getFile} from './storage.mjs';
 import {createRealtime,rawSql} from '@neon/realtime/server';
 export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authenticate=identity,upload=uploadFile,download=getFile,seal=async (member)=>{
@@ -8,7 +8,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
  const realtimeUrl=env.APP_REALTIME_URL||env.NEON_REALTIME_URL;
  if(!secret||!realtimeUrl)throw Error('Realtime not configured');
  const r=createRealtime({secret,db:'neondb'});
- const query=rawSql('SELECT d.id,d.title,d.updated_at FROM suomi2050_private.drafts d JOIN suomi2050_private.members m ON m.user_id=$1 WHERE m.role IN (\'participant\',\'expert\',\'admin\') ORDER BY d.updated_at DESC LIMIT 100',[member.user_id]);
+ const query=rawSql('SELECT d.id,d.title,d.updated_at FROM suomi2050_private.drafts d JOIN suomi2050_private.members m ON m.user_id=$1 WHERE m.role IN (\'influencer\',\'expert\',\'admin\') ORDER BY d.updated_at DESC LIMIT 100',[member.user_id]);
  return {query:await r.seal({query}),url:realtimeUrl};
 }}={}){
  return async request=>{
@@ -35,7 +35,20 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
     if(member.role!=='admin')return reply({error:'Administrator required'},403);
     return reply({interests:await sql`SELECT m.email,i.body,i.updated_at FROM suomi2050_private.interests i JOIN suomi2050_private.members m ON m.user_id=i.user_id ORDER BY i.updated_at DESC LIMIT 200`});
    }
-   if(!mayRead(member))return reply({error:'Membership approval required'},403);
+   if(path==='/api/invitations'&&request.method==='GET'){
+    if(member.role!=='admin')return reply({error:'Administrator required'},403);
+    return reply({invitations:await listInvitations(sql)});
+   }
+   if(path==='/api/invitations'&&request.method==='POST'){
+    if(member.role!=='admin')return reply({error:'Administrator required'},403);
+    const row=await invite(sql,member,await readJSON(request,8192));return row?reply({invitation:row},201):reply({error:'Invalid invitation'},400);
+   }
+   if(path==='/api/invitations/revoke'&&request.method==='POST'){
+    if(member.role!=='admin')return reply({error:'Administrator required'},403);
+    const row=await revokeInvitation(sql,member,await readJSON(request,8192));return row?reply({removed:row.email}):reply({error:'Invitation not found'},404);
+   }
+   // Äänestys ja keskustelu: kaikki vahvistetulla sähköpostilla kirjautuneet, ei hyväksyntää.
+   if(!mayDiscuss(member))return reply({error:'Access revoked'},403);
    if(path==='/api/project-polls'&&request.method==='GET'){
     const counts=await sql`SELECT question_id,choice,count(*)::int AS count FROM suomi2050_private.project_votes GROUP BY question_id,choice`;
     const own=await sql`SELECT question_id,choice FROM suomi2050_private.project_votes WHERE user_id=${member.user_id}`;
@@ -49,12 +62,14 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    }
    if(path==='/api/project-comments'&&request.method==='GET'){
     const q=url.searchParams.get('question');if(!validQuestion(q))return reply({error:'Invalid question'},400);
-    return reply({comments:await sql`SELECT body,created_at FROM suomi2050_private.project_comments WHERE question_id=${q} ORDER BY created_at DESC LIMIT 100`});
+    return reply({comments:await sql`SELECT c.body,c.created_at,m.role FROM suomi2050_private.project_comments c JOIN suomi2050_private.members m ON m.user_id=c.user_id WHERE c.question_id=${q} ORDER BY c.created_at DESC LIMIT 100`});
    }
    if(path==='/api/project-comments'&&request.method==='POST'){
     const b=await readJSON(request,16384);if(!validQuestion(b.question)||typeof b.body!=='string'||!b.body.trim()||b.body.trim().length>4000)return reply({error:'Invalid comment'},400);
-    const [comment]=await sql`INSERT INTO suomi2050_private.project_comments(question_id,user_id,body) VALUES (${b.question},${member.user_id},${b.body.trim()}) RETURNING body,created_at`;return reply({comment},201);
+    const [comment]=await sql`INSERT INTO suomi2050_private.project_comments(question_id,user_id,body) VALUES (${b.question},${member.user_id},${b.body.trim()}) RETURNING body,created_at`;return reply({comment:{...comment,role:member.role}},201);
    }
+   // Luonnokset ja PDF-aineistot: vaikuttajat, kutsutut asiantuntijat ja päättäjät sekä ylläpitäjä.
+   if(!mayRead(member))return reply({error:'Influencer or invited expert role required'},403);
 
    if(path==='/api/drafts'&&request.method==='GET')return reply({drafts:await listDrafts(sql)});
    if(path==='/api/drafts'&&request.method==='POST'){
@@ -68,7 +83,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    }
    if(path==='/api/comments'&&request.method==='GET'){
     const draft=url.searchParams.get('draft');if(!isUUID(draft))return reply({error:'Invalid draft'},400);
-    return reply({comments:await sql`SELECT id,body,created_at FROM suomi2050_private.comments WHERE draft_id=${draft}::uuid ORDER BY created_at DESC LIMIT 100`});
+    return reply({comments:await sql`SELECT c.id,c.body,c.created_at,m.role FROM suomi2050_private.comments c JOIN suomi2050_private.members m ON m.user_id=c.author_id WHERE c.draft_id=${draft}::uuid ORDER BY c.created_at DESC LIMIT 100`});
    }
    if(path==='/api/comments'&&request.method==='POST'){
     const b=await readJSON(request,8192);if(!isUUID(b.draft)||typeof b.body!=='string'||!b.body.trim()||b.body.length>4000)return reply({error:'Invalid comment'},400);

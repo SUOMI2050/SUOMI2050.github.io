@@ -7,26 +7,45 @@ import {createWorkspaceHandler} from '../functions/tyotila.mjs';
 import {createMailHandler} from '../functions/kirjautumisposti.mjs';
 test('Neon Functions: authorization, workspace, votes, files, live query, mail safeguards',async()=>{
  const pg=new PGlite();
- for(const file of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql'])await pg.exec(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8'));
+ for(const file of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql'])await pg.exec(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8'));
  const sql=async(strings,...values)=>(await pg.query(strings.reduce((s,t,i)=>s+t+(i<values.length?'$'+(i+1):''),''),values)).rows;
- const users={admin:{id:'admin',email:'admin@example.invalid',emailVerified:true},reader:{id:'reader',email:'reader@example.invalid',emailVerified:true}};
+ const users={admin:{id:'admin',email:'admin@example.invalid',emailVerified:true},reader:{id:'reader',email:'reader@example.invalid',emailVerified:true},guest:{id:'guest',email:'Kutsuttu@Example.invalid',emailVerified:true},late:{id:'late',email:'late@example.invalid',emailVerified:true}};
  const authenticate=async req=>users[req.headers.get('authorization')?.replace('Bearer ','')]??null;
  const env={SUOMI2050_ADMIN_EMAIL:users.admin.email,MAIL_DELIVERY_ENABLED:'false',NEON_AUTH_BASE_URL:'https://test.neon.tech/neondb/auth'};
  let fileUploads=0,mailSends=0,otpSends=0,sealCalls=0;
- const ws=createWorkspaceHandler({env,makeSQL:()=>sql,authenticate,upload:async(s,m,b,t)=>{fileUploads++;assert.equal(m.role,'admin');assert.equal(b.toString(),'%PDF-test');return {id:randomUUID(),title:t}},seal:async m=>{sealCalls++;return {query:'fake-capability',user:m.user_id}}});
+ const ws=createWorkspaceHandler({env,makeSQL:()=>sql,authenticate,upload:async(s,m,b,t)=>{fileUploads++;assert.ok(['admin','influencer'].includes(m.role));assert.equal(b.toString(),'%PDF-test');return {id:randomUUID(),title:t}},seal:async m=>{sealCalls++;return {query:'fake-capability',user:m.user_id}}});
  const event={eventId:randomUUID(),email:'reader@example.invalid',code:'123456',type:'sign-in',expires:new Date(Date.now()+300000).toISOString()};
  const mail=createMailHandler({env,makeSQL:()=>sql,authenticate,verifyEvent:async(raw,headers)=>{if(!headers.has('x-fixture'))throw Error('signature');return event},send:async()=>{otpSends++},testMail:async e=>{assert.equal(e,users.admin.email);mailSends++}});
  const req=(path,who,method='GET',body,extra={})=>new Request('https://function.example'+path,{method,headers:{origin:'https://suomi2050.fi',...(who?{authorization:'Bearer '+who}:{}),...(body===undefined?{}:{'content-type':'application/json'}),...extra},body:body===undefined?undefined:typeof body==='string'?body:JSON.stringify(body)});
  assert.equal((await ws(req('/api/drafts'))).status,401);
  assert.equal((await ws(req('/api/project-polls'))).status,401);
- assert.equal((await ws(req('/api/project-polls','reader'))).status,403);
+ // Kirjautunut ilman hyväksyntää: äänestää ja keskustelee, ei näe luonnoksia.
+ assert.equal((await (await ws(req('/api/workspace','reader'))).json()).role,'member');
+ assert.equal((await ws(req('/api/project-polls','reader'))).status,200);
  assert.equal((await ws(req('/api/interest','reader','POST',{body:'Olen kiinnostunut'}))).status,200);
  assert.equal((await ws(req('/api/interests','reader'))).status,403);
-
+ assert.equal((await ws(req('/api/invitations','reader'))).status,403);
+ assert.equal((await ws(req('/api/invitations','reader','POST',{email:'x@example.invalid',role:'expert'}))).status,403);
  assert.equal((await ws(req('/api/drafts','reader'))).status,403);
+ assert.equal((await ws(req('/api/files','reader'))).status,403);
+ assert.equal((await ws(req('/api/drafts/live','reader','POST',{}))).status,403);
  assert.equal((await ws(req('/api/drafts','admin','GET',undefined,{origin:'https://bad.example'}))).status,403);
  assert.equal((await ws(req('/api/workspace','admin'))).status,200);
- assert.equal((await ws(req('/api/members/role','admin','POST',{userId:'reader',role:'participant'}))).status,200);
+ // Ennakkokutsu: asiantuntija tai päättäjä pääsee suoraan aineistoihin ensimmäisellä kirjautumisella.
+ assert.equal((await ws(req('/api/invitations','admin','POST',{email:'kutsuttu@example.invalid',role:'expert',note:'Maakuntaliitto'}))).status,201);
+ assert.equal((await ws(req('/api/invitations','admin','POST',{email:'ei-osoite',role:'expert'}))).status,400);
+ assert.equal((await ws(req('/api/invitations','admin','POST',{email:'a@example.invalid',role:'admin'}))).status,400);
+ assert.equal((await (await ws(req('/api/workspace','guest'))).json()).role,'expert');
+ assert.equal((await ws(req('/api/drafts','guest'))).status,200);
+ const invs=(await (await ws(req('/api/invitations','admin'))).json()).invitations;assert.equal(invs.length,1);assert.ok(invs[0].accepted_at);
+ // Kutsu jo kirjautuneelle nostaa tason heti; uusi kutsu ei laske tasoa.
+ assert.equal((await (await ws(req('/api/workspace','late'))).json()).role,'member');
+ await ws(req('/api/invitations','admin','POST',{email:'late@example.invalid',role:'influencer'}));
+ assert.equal((await (await ws(req('/api/workspace','late'))).json()).role,'influencer');
+ await ws(req('/api/invitations','admin','POST',{email:'kutsuttu@example.invalid',role:'influencer'}));
+ assert.equal((await (await ws(req('/api/workspace','guest'))).json()).role,'expert');
+ assert.equal((await ws(req('/api/invitations/revoke','admin','POST',{email:'late@example.invalid'}))).status,200);
+ assert.equal((await ws(req('/api/members/role','admin','POST',{userId:'reader',role:'participant'}))).status,400);
  assert.equal((await (await ws(req('/api/project-polls','reader'))).json()).questions.length,9);
  assert.equal((await ws(req('/api/project-votes','reader','POST',{question:'etela-savo-1',choice:'support'}))).status,200);
  assert.equal((await ws(req('/api/project-votes','reader','POST',{question:'etela-savo-1',choice:'oppose'}))).status,200);
@@ -35,8 +54,9 @@ test('Neon Functions: authorization, workspace, votes, files, live query, mail s
  assert.deepEqual(polls.own,[{question_id:'etela-savo-1',choice:'oppose'}]);
  assert.equal((await ws(req('/api/project-votes','reader','POST',{question:'unknown',choice:'support'}))).status,400);
  assert.equal((await ws(req('/api/project-comments','reader','POST',{question:'etela-savo-1',body:'Testi'}))).status,201);
- assert.equal((await (await ws(req('/api/project-comments?question=etela-savo-1','reader'))).json()).comments.length,1);
+ const pc=(await (await ws(req('/api/project-comments?question=etela-savo-1','reader'))).json()).comments;assert.equal(pc.length,1);assert.equal(pc[0].role,'member');assert.equal(pc[0].email,undefined);
  assert.equal((await (await ws(req('/api/interests','admin'))).json()).interests.length,1);
+ assert.equal((await ws(req('/api/members/role','admin','POST',{userId:'reader',role:'influencer'}))).status,200);
  const draftRes=await ws(req('/api/drafts','admin','POST',{title:'Kärkihanke',body:'Luonnos'}));assert.equal(draftRes.status,201);const {draft}=await draftRes.json();
  assert.equal((await ws(req('/api/drafts','reader'))).status,200);
  assert.equal((await ws(req('/api/comments','reader','POST',{draft:draft.id,body:'Kommentti'}))).status,201);
@@ -45,9 +65,10 @@ test('Neon Functions: authorization, workspace, votes, files, live query, mail s
  assert.deepEqual((await (await ws(req('/api/votes?draft='+draft.id,'reader'))).json()).votes,[{choice:'oppose',count:1}]);
  assert.equal((await ws(req('/api/drafts/approve','reader','POST',{draft:draft.id,approved:true}))).status,403);
  assert.equal((await ws(req('/api/drafts/approve','admin','POST',{draft:draft.id,approved:true}))).status,200);
- assert.equal((await ws(req('/api/files?title=Raportti','reader','POST','%PDF-test',{'content-type':'application/pdf'}))).status,403);
- assert.equal((await ws(req('/api/files?title=Raportti','admin','POST','%PDF-test',{'content-type':'application/pdf'}))).status,201);assert.equal(fileUploads,1);
+ assert.equal((await ws(req('/api/files?title=Raportti','reader','POST','%PDF-test',{'content-type':'application/pdf'}))).status,201);
+ assert.equal((await ws(req('/api/files?title=Raportti','admin','POST','%PDF-test',{'content-type':'application/pdf'}))).status,201);assert.equal(fileUploads,2);
  assert.equal((await ws(req('/api/drafts/live','reader','POST',{}))).status,200);assert.equal(sealCalls,1);
+ const dc=(await (await ws(req('/api/comments?draft='+draft.id,'guest'))).json()).comments;assert.equal(dc[0].role,'influencer');
  assert.equal((await mail(req('/api/webhooks/neon-auth',null,'POST',{}))).status,401);
  assert.equal((await mail(req('/api/webhooks/neon-auth',null,'POST',{}, {'x-fixture':'ok'}))).status,503);assert.equal(otpSends,0);
  assert.equal((await mail(req('/api/admin/mail-test','reader','POST',{}))).status,403);

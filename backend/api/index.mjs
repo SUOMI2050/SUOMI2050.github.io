@@ -42,7 +42,7 @@ export function createHandler({env=process.env,makeSQL=neon,proxy=handleAuthProx
       const member=await membership(database(),session.user,env.SUOMI2050_ADMIN_EMAIL);const reply=(value,status=200)=>copySessionCookies(login,json(value,status));
       if(!member)return reply({error:'Verified email required'},403);
       if(path==='workspace'&&request.method==='GET')return reply({role:member.role,email:member.email});
-      if(!mayRead(member))return reply({error:'Membership approval required'},403);
+      if(!mayRead(member))return reply({error:'Influencer or invited expert role required'},403);
       if(path==='drafts'&&request.method==='GET')return reply({drafts:await listDrafts(database())});
       if(path==='drafts'&&request.method==='POST'){
         if(!mayWrite(member))return reply({error:'Writing permission required'},403);
