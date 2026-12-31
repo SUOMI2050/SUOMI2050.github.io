@@ -2,7 +2,7 @@ import { createAuthClient } from '@neon/auth';
 const auth=createAuthClient(location.origin+'/api/auth'),el=id=>document.getElementById(id);let email='';
 const setStatus=text=>el('status').textContent=text;
 const show=(id,visible)=>el(id).hidden=!visible;
-const labels={pending:'Odottaa ylläpitäjän hyväksyntää',participant:'Osallistuja',expert:'Asiantuntija',admin:'Ylläpitäjä',revoked:'Käyttöoikeus suljettu'};
+const labels={pending:'Perustason käyttöoikeus',participant:'Osallistuja',expert:'Asiantuntija',admin:'Ylläpitäjä',revoked:'Käyttöoikeus suljettu'};
 async function api(path,body){const response=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});if(!response.ok)throw Error('Palveluvirhe');return response.json();}
 function node(tag,text){const n=document.createElement(tag);if(text)n.textContent=text;return n;}
 function task(form,callback){el(form).addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await callback();}catch{setStatus('Toiminto ei onnistunut. Tarkista tiedot ja yritä uudelleen.');}finally{button.disabled=false;}});}

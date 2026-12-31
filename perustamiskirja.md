@@ -50,7 +50,7 @@ Kärkihankkeet ovat avoimia kehittämiskehyksiä. Jokaiselle laaditaan samanmuot
 
 Osallistuminen ei edellytä tutkijan asemaa, ohjelmointitaitoja, puoluejäsenyyttä tai taloudellista panostusta. Jokaisella on mahdollisuus esittää ideoita, täydentää aineistoa, tuoda paikallistuntemusta, arvioida ehdotuksia ja tarjota osaamistaan.
 
-Verkkosivusto toimii julkisena sisäänkäyntinä. Kärkihankkeiden aineisto ja äänestystulokset ovat luettavissa ilman tunnusta. Äänestäminen ja keskustelu vaativat nykyisessä toteutuksessa GitHub-tunnuksen; tunnukseton osallistuminen on kehittämistavoite. GitHub toimii äänestysten, keskustelujen, ehdotusten, tutkimusaineiston ja muutosten seurannan alustana. Ehdotuslomake ilman GitHub-tunnusta otetaan käyttöön ensimmäisen vuoden tavoitteen 6 mukaisesti.
+Verkkosivusto toimii julkisena sisäänkäyntinä. Julkaistut hankeaineistot ovat kaikkien luettavissa. Valmistelutyötila avautuu kirjautumalla sähköpostiosoitteella.
 
 ## 6. Ensimmäisen vuoden tavoitteet (1.1.–31.12.2027)
 

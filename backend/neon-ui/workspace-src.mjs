@@ -1,7 +1,7 @@
 const el=id=>document.getElementById(id);
 const show=(id,visible)=>el(id).hidden=!visible;
 const status=t=>el('status').textContent=t;
-const roles={pending:'Odottaa ylläpitäjän hyväksyntää',participant:'Osallistuja',expert:'Asiantuntija',admin:'Ylläpitäjä',revoked:'Käyttöoikeus suljettu'};
+const roles={pending:'Perustason käyttöoikeus',participant:'Osallistuja',expert:'Asiantuntija',admin:'Ylläpitäjä',revoked:'Käyttöoikeus suljettu'};
 let conf,auth,email='',activeRole='',activeUserId='',live,liveClient,liveTimer,liveEpoch=0;
 function node(tag,text){const n=document.createElement(tag);if(text)n.textContent=text;return n;}
 async function call(path,{body,method=body===undefined?'GET':'POST',mail=false,type='application/json',raw=false}={}){

@@ -6,7 +6,7 @@
     "@neondatabase/serverless": "^1.2.2"
   },
   "scripts": {
-    "build": "npm --prefix backend run build && python3 scripts/check-workspace.py && node scripts/check-calculators.cjs && node scripts/check-votes.cjs",
+    "build": "npm --prefix backend run build && python3 scripts/check-workspace.py && python3 scripts/check-public-view.py && node scripts/check-calculators.cjs && node scripts/check-votes.cjs",
     "start": "node --env-file-if-exists=.env.local backend/functions/local.mjs",
     "test": "npm --prefix backend test"
   },

@@ -25,7 +25,7 @@ async function refresh(){
   if(error) throw error;
   if(!data?.user || !data?.session){show(emailForm);message('Anna sähköpostiosoitteesi.');return false;}
   show(session);message('Olet kirjautunut.');el('identity').textContent=data.user.email??'';
-  el('membership').textContent='Siirry valmistelutyötilaan. Ylläpitäjä hyväksyy osallistujien käyttöoikeudet.';
+  el('membership').textContent='Siirry valmistelutyötilaan. Työtilan näkymät määräytyvät käyttöoikeuden mukaan.';
   return true;
 }
 function task(form,callback){form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;try{await callback();}catch(error){message(describeError(error,form===emailForm?'send':'verify'));}finally{button.disabled=false;}});}
