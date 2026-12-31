@@ -48,3 +48,19 @@ test('Preparation sections: 36, January focus, private drafting, review and expl
  assert.equal((await req('/api/preparation/progress','member')).status,403);
  await pg.close();
 });
+
+test('Järvi-Suomi logistics: expand only the untouched private draft and preserve participant edits',async()=>{
+ const pg=new PGlite();
+ for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql'])await pg.exec(await readFile(new URL('../migrations/'+f,import.meta.url),'utf8'));
+ const migration=await readFile(new URL('../migrations/010-jarvi-logistics.sql',import.meta.url),'utf8');
+ const read=async()=>(await pg.query("SELECT fields,version,state,published_summary FROM suomi2050_private.preparation_sections WHERE id='JS-V06'")).rows[0];
+ const before=await read();assert.equal(before.version,1);
+ await pg.exec(migration);const expanded=await read();
+ assert.equal(expanded.version,2);assert.equal(expanded.state,'preparing');assert.equal(expanded.published_summary,null);
+ assert.match(expanded.fields.questions,/8\. Vaikutukset ja toteutettavuus/);
+ assert.match(expanded.fields.sources,/logistiikka\.html/);
+ await pg.exec(migration);assert.deepEqual(await read(),expanded);
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET version=1,fields=$1 WHERE id='JS-V06'",[{...before.fields,goal:'Osallistujan oma muutos'}]);
+ const edited=await read();await pg.exec(migration);assert.deepEqual(await read(),edited);
+ await pg.close();
+});
