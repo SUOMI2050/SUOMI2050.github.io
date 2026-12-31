@@ -69,6 +69,10 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    }
    // Äänestys ja keskustelu: kaikki vahvistetulla sähköpostilla kirjautuneet, ei hyväksyntää.
    if(!mayDiscuss(member))return reply({error:'Access revoked'},403);
+   if(path==='/api/funding-sources'&&request.method==='GET'){
+    const sources=await sql`SELECT id,name,kind,projects,stage,fit,applicant,source_url,amount,opens_on::text,deadline::text,date_note,scope,status,checked_on::text,owner_note FROM suomi2050_private.funding_sources ORDER BY deadline ASC NULLS LAST,name`;
+    return reply({sources});
+   }
    if(path==='/api/preparation/progress'&&request.method==='GET')return reply({sections:await preparationProgress(sql)});
    if(path==='/api/project-polls'&&request.method==='GET'){
     const counts=await sql`SELECT question_id,choice,count(*)::int AS count FROM suomi2050_private.project_votes GROUP BY question_id,choice`;

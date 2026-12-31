@@ -63,3 +63,11 @@ Aseta paikalliseen gitignored `.env.local`-tiedostoon ylläpitäjän vahvistettu
 UI:n lähdetiedosto on `backend/neon-ui/`. Rakenna `npm run build`, kopioi HTML, CSS, JS ja `config.example.json` nimellä `config.json` erilliseen GitHub Pages -työtilan kansioon vasta kun kutsuosoitteet on todennettu. Config sisältää vain julkisen Auth-osoitteen ja kummankin Functionin HTTPS-pohjaosoitteen. Julkista sisältöä ei siirretä työtilan hakemistoon eikä salaisia materiaaleja GitHubiin.
 
 Testaa ensin työtilan API, PDF:t ja live-tilaus kahdella käyttäjätilillä. Tämän jälkeen lähetä työtilasta ylläpitäjän testiviesti ja varmista saapuminen. Vasta onnistuneen testin jälkeen aseta MAIL_DELIVERY_ENABLED=true, deploy ja aktivoi Better Authin webhook vain `send.otp`-tapahtumaan osoitteessa kirjautumispostin kutsuosoite + `/api/webhooks/neon-auth`. Testaa testiharaan ensin. Tuotannon virhetilanteessa poista webhook käytöstä välittömästi; Neon palauttaa oletusviestin. Nykyistä julkista kirjautumista ei tarvitse muuttaa.
+
+### Rahoituslähteet (V03, V04, TY-02)
+Migration 006 seeds the shared private register. Repeated deployment preserves updates.
+The authenticated GET /api/funding-sources uses existing membership / preview permissions;
+no public endpoint. The workspace filters by project and financing/ownership and displays
+the European/Helsinki calendar-day countdown. Dates without a verified specific deadline
+are null. Source amounts are indicative, not allocated funding. Additional entries and
+corrections can be proposed via the workspace's existing interest/proposal form.
