@@ -44,12 +44,15 @@ function batchPanel({root,proposals,call,action,status,refresh}){
  if(approved.length){
   card.append(make('h3','Hyväksytyt ehdotukset – valitse toteutettavat'),make('p','Valitse toteutettavat ehdotukset ja päätä, miten ne viedään eteenpäin. Valitsematta jätetyt jäävät odottamaan.'));
   const c=checklist(approved);card.append(c.box);
-  const note=field(card,'Ylläpidon ohje valituille (muutospyyntöön tai tekoälylle)',4000);
+  const note=field(card,'Ylläpidon sisäinen ohje valituille (ei julkiseen muutospyyntöön)',4000);
+  const publicCheck=make('input');publicCheck.type='checkbox';const publicLabel=make('label',' Olen tarkistanut valittujen tekstien julkisen sisällön. Muutospyyntö näkyy julkisesti; sisäiset perustelut eivät siirry.');publicLabel.prepend(publicCheck);card.append(publicLabel);
+  c.box.addEventListener('change',()=>publicCheck.checked=false);
   card.append(action('Luo yksi GitHub-muutospyyntö valituista',async()=>{
    const sel=c.selected();if(!sel.length){status('Valitse vähintään yksi ehdotus.');return;}
    if(sel.some(p=>p.kind!=='block')){status('Muutospyyntö tehdään vain sivujen tekstimuutoksista. Anna vapaamuotoiset ehdotukset tekoälylle.');return;}
    if(!note.value.trim()){status('Kirjoita ylläpidon ohje.');return;}
-   try{const r=await call('/api/editorial/pull-request',{body:{ids:sel.map(p=>p.id),note:note.value}});await refresh();status('Muutospyyntö avattu GitHubissa ('+r.count+(r.count===1?' ehdotus).':' ehdotusta).')+' Tarkista ja yhdistä se, ja merkitse ehdotukset sitten valmiiksi.');if(r.pr_url)window.open(r.pr_url,'_blank','noopener');}
+   if(!publicCheck.checked){status('Vahvista ensin julkisen sisällön tarkistus.');return;}
+   try{const r=await call('/api/editorial/pull-request',{body:{ids:sel.map(p=>p.id),note:note.value,publicConfirmed:true}});await refresh();status('Muutospyyntö avattu GitHubissa ('+r.count+(r.count===1?' ehdotus).':' ehdotusta).')+' Tarkista ja yhdistä se, ja merkitse ehdotukset sitten valmiiksi.');if(r.pr_url)window.open(r.pr_url,'_blank','noopener');}
    catch(e){status(e.status===503?'GitHub-integraatiota ei ole otettu käyttöön. Anna valitut tekoälylle.':e.status===409?'Osa valittujen kappaleista on muuttunut sivulla ehdotuksen jälkeen, eikä muutospyyntöä luotu. Poista ne valinnasta tai anna valitut tekoälylle, joka sovittaa muutokset nykyiseen tekstiin.':'Muutospyynnön luonti ei onnistunut. Yritä uudelleen.');}
   }));
   card.append(action('Anna valitut tekoälylle toteutettavaksi',async()=>{
@@ -110,9 +113,11 @@ export async function renderEditorial(root,{call,role,action,status}){
     for(const [verdict,label] of [['approved','Hyväksy muutos'],['rejected','Hylkää muutos']])card.append(action(label,async()=>{if(!note.value.trim()){status('Anna asiantuntijan perustelu.');return;}await call('/api/editorial/review',{body:{id:p.id,verdict,note:note.value}});await refresh();status('Asiantuntijan ratkaisu tallennettu.');}));
    }
    if(role==='admin'&&p.state==='approved'&&p.kind==='block'){
-    const prNote=field(card,'Ylläpidon huomio muutospyyntöön',4000);
+    const prNote=field(card,'Ylläpidon sisäinen huomio (ei julkiseen muutospyyntöön)',4000);
+    const pub=make('input');pub.type='checkbox';const pubLabel=make('label',' Olen tarkistanut, ettei julkaistava teksti sisällä henkilötietoja tai luottamuksellista aineistoa.');pubLabel.prepend(pub);card.append(pubLabel);
     card.append(action('Luo GitHub-muutospyyntö',async()=>{if(!prNote.value.trim()){status('Kirjoita huomio muutospyyntöön.');return;}
-     try{const r=await call('/api/editorial/pull-request',{body:{id:p.id,note:prNote.value}});await refresh();status('Muutospyyntö avattu GitHubissa. Tarkista ja yhdistä se, ja merkitse sitten valmiiksi.');if(r.pr_url)window.open(r.pr_url,'_blank','noopener');}
+     if(!pub.checked){status('Vahvista ensin julkisen sisällön tarkistus.');return;}
+     try{const r=await call('/api/editorial/pull-request',{body:{id:p.id,note:prNote.value,publicConfirmed:true}});await refresh();status('Muutospyyntö avattu GitHubissa. Tarkista ja yhdistä se, ja merkitse sitten valmiiksi.');if(r.pr_url)window.open(r.pr_url,'_blank','noopener');}
      catch(e){status(e.status===503?'GitHub-integraatiota ei ole otettu käyttöön. Käytä alla olevaa tekoälytehtävää tai lisää SUOMI2050_GITHUB_TOKEN.':e.status===409?'Sivun teksti on muuttunut ehdotuksen jälkeen. Hylkää ehdotus tai pyydä uusi ehdotus.':'Muutospyynnön luonti ei onnistunut. Yritä uudelleen.');}}));
     card.append(make('p','Vaihtoehtoisesti voit muodostaa tehtävän tekoälylle:'));
    }

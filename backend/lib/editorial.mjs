@@ -1,5 +1,5 @@
 import {isUUID} from '../functions/shared.mjs';
-import {checkChange,getBlock,EDITABLE_PAGE,BLOCK_ID} from './editable.mjs';
+import {checkChange,sameBaseline,getBlock,EDITABLE_PAGE,BLOCK_ID} from './editable.mjs';
 const result=(body,status=200)=>({body,status});
 const failure=(error,status=400)=>result({error},status);
 const valid=(s,max,required=true)=>typeof s==='string'&&s.length<=max&&(!required||Boolean(s.trim()));
@@ -42,6 +42,7 @@ export async function editorialRoute(sql,member,request,url,readJSON,{github}={}
   if(!github)return failure('Source unavailable',503);
   let source;try{source=await github.readPage(b.page);}catch{return failure('Source unavailable',503);}
   const block=getBlock(source.html,b.block);if(!block)return failure('Block not found',409);
+  if(!sameBaseline(b.before,block.inner))return failure('Source changed',409);
   const checked=checkChange(block.inner,b.after);
   if(checked.error)return failure(checked.error,checked.locked?422:400);
   const title=(b.title??'').trim()||'Tekstimuutos: '+checked.before.text.slice(0,60)+(checked.before.text.length>60?'…':'');
@@ -55,16 +56,18 @@ export async function editorialRoute(sql,member,request,url,readJSON,{github}={}
   const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[b.id];
   if(!ids.length||ids.length>30||!ids.every(isUUID)||!valid(b.note,4000))return failure('Invalid event');
   if(member.role!=='admin')return failure('Administrator required',403);
+  if(b.publicConfirmed!==true)return failure('Public content confirmation required',400);
   if(!github?.configured)return failure('GitHub integration not configured',503);
   const rows=await sql`SELECT p.id,p.page,p.block_id,p.before_html,p.after_html,p.title,p.rationale,p.sources,
   (SELECT note FROM suomi2050_private.editorial_events WHERE proposal_id=p.id AND action='approved') AS expert_note
   FROM suomi2050_private.editorial_proposals p WHERE p.id=ANY(${ids}::uuid[]) AND p.kind='block' AND p.state='approved' ORDER BY p.page,p.created_at`;
   if(rows.length!==ids.length)return failure('State or permission conflict',409);
   const single=rows.length===1;
-  const title=single?rows[0].title:'Tekstimuutokset ('+rows.length+' hyväksyttyä ehdotusta)';
-  const body=[single?'Työtilan muutosehdotus '+rows[0].id:'Työtilan muutosehdotukset ('+rows.length+')','','### Ylläpidon huomio',b.note.trim(),'',
-   ...rows.flatMap(p=>[(single?'':'## '+p.title+'\n\nEhdotus '+p.id+'\n\n')+'Sivu: `'+p.page+'` · lohko `'+p.block_id+'`','','### Perustelut',p.rationale,'','### Lähteet',p.sources||'Ei lisätty','','### Asiantuntijan arvio',p.expert_note??'','']),
-   'Jokainen muutos koskee yhtä tekstilohkoa. Luvut on tarkistettu muuttumattomiksi. Yhdistä vasta tarkistuksen jälkeen ja merkitse ehdotukset valmiiksi työtilassa.'].join('\n');
+  const title=single?'Tekstimuutos':'Tekstimuutokset ('+rows.length+' hyväksyttyä ehdotusta)';
+  // A public PR contains only the approved public text and its location; private notes stay in Neon.
+  const body=['SUOMI 2050 – tarkistetut tekstimuutokset','',
+   ...rows.map(p=>'Sivu: `'+p.page+'` · lohko `'+p.block_id+'`'),'',
+   'Sisäiset perustelut, lähdeviitteet ja arviointimerkinnät säilyvät työtilassa. Tarkista julkinen diff ennen yhdistämistä.'].join('\n');
   let pr;try{pr=await github.openPullRequest({branchId:rows[0].id,title,body,changes:rows.map(p=>({id:p.id,page:p.page,blockId:p.block_id,beforeHtml:p.before_html,afterHtml:p.after_html}))});}
   catch(e){return e.code==='conflict'?result({error:'Source changed',conflicts:e.ids??[]},409):failure('GitHub unavailable',502);}
   const events=await sql`WITH changed AS (

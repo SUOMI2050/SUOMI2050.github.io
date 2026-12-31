@@ -90,7 +90,9 @@ export function sanitizeInline(input,{original=''}={}){
  out=out.replace(/(<br>\s*)+$/,'').replace(/^\s+|\s+$/g,'').replace(/<(strong|em)><\/\1>/g,'');
  return {html:out,text:text.replace(/\s+/g,' ').trim()};
 }
-export const numbersOf=text=>(String(text).match(/\d+/g)??[]).sort();
+// Preserve sequence, separators, signs, ranges and common financial/physical units.
+export const numbersOf=text=>(String(text).match(/[+−-]?[ \u00a0\u202f]*\d+(?:(?:[.,]\d+)|(?:[ \u00a0\u202f]\d{3}(?!\d)))*(?:[ \u00a0\u202f]*(?:milj\.|mrd\.|tuhat(?:ta)?\b|(?:[kMGT]€|€|%|‰|EUR\b|euro(?:a|n|ja)?\b|(?:[kMGT]?Wh|[kMGT]?W|kg|km|cm|mm|ha|m²|m³|m2|m3|tonnia|tonni|litraa|litra)(?![\p{L}\d]))))?/gu)??[]).map(n=>n.replace(/\s+/g,'').replace(/−/g,'-'));
+export function sameBaseline(a,b){return typeof a==='string'&&a.length<=MAX_BLOCK_HTML*4&&sanitizeInline(a).html===sanitizeInline(b).html;}
 export function sameNumbers(a,b){const x=numbersOf(a),y=numbersOf(b);return x.length===y.length&&x.every((v,i)=>v===y[i]);}
 export function linksOf(html){const out=[];for(const t of tags(String(html)))if(t.type==='open'&&t.name==='a'){const h=safeHref(attr(t.attrs,'href'));if(h)out.push(h);}return out;}
 // Word-level diff for review. Returns [{type:'same'|'del'|'ins', text}].
