@@ -84,7 +84,7 @@ jobs:
             if(r.rows[0].count!==1){console.error('Administrator must first have a verified production Auth account.');process.exitCode=1;}
             else {
               console.log('Verified production administrator: OK (identity withheld)');
-              for(const f of ['001-workspace.sql','002-collaboration.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
               console.log('Private workspace schema migrations: OK');
             }
           } catch { console.error('Production administrator check or private schema migration failed'); process.exitCode=1; }
@@ -108,6 +108,7 @@ jobs:
           try{
             await check('tyotila','/api/health',200,'GET',undefined,'https://suomi2050.fi');
             await check('tyotila','/api/drafts',401);
+            await check('tyotila','/api/project-polls',401);
             await check('tyotila','/api/drafts',403,'GET',undefined,'https://example.invalid');
             await check('kirjautumisposti','/api/health',200);
             await check('kirjautumisposti','/api/admin/mail-test',401,'POST','{}');

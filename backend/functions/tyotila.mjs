@@ -1,3 +1,4 @@
+import {questions,validQuestion} from '../lib/project-polls.mjs';
 import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,isUUID} from './shared.mjs';
 import {membership,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole} from '../lib/workspace.mjs';
 import {uploadFile,getFile} from './storage.mjs';
@@ -20,7 +21,41 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    const sql=makeSQL(),user=await authenticate(request,sql,env);if(!user)return reply({error:'Sign in required'},401);
    const member=await membership(sql,user,env.SUOMI2050_ADMIN_EMAIL);if(!member)return reply({error:'Verified email required'},403);
    if(path==='/api/workspace'&&request.method==='GET')return reply({role:member.role,email:member.email});
+   if(path==='/api/interest'&&request.method==='POST'){
+    if(member.role==='revoked')return reply({error:'Access revoked'},403);
+    const b=await readJSON(request,16384);if(typeof b.body!=='string'||!b.body.trim()||b.body.trim().length>4000)return reply({error:'Invalid interest'},400);
+    await sql`INSERT INTO suomi2050_private.interests(user_id,body) VALUES (${member.user_id},${b.body.trim()}) ON CONFLICT(user_id) DO UPDATE SET body=EXCLUDED.body,updated_at=now()`;
+    return reply({saved:true});
+   }
+   if(path==='/api/interest'&&request.method==='GET'){
+    if(member.role==='revoked')return reply({error:'Access revoked'},403);
+    const [interest]=await sql`SELECT body FROM suomi2050_private.interests WHERE user_id=${member.user_id}`;return reply({interest:interest?.body??''});
+   }
+   if(path==='/api/interests'&&request.method==='GET'){
+    if(member.role!=='admin')return reply({error:'Administrator required'},403);
+    return reply({interests:await sql`SELECT m.email,i.body,i.updated_at FROM suomi2050_private.interests i JOIN suomi2050_private.members m ON m.user_id=i.user_id ORDER BY i.updated_at DESC LIMIT 200`});
+   }
    if(!mayRead(member))return reply({error:'Membership approval required'},403);
+   if(path==='/api/project-polls'&&request.method==='GET'){
+    const counts=await sql`SELECT question_id,choice,count(*)::int AS count FROM suomi2050_private.project_votes GROUP BY question_id,choice`;
+    const own=await sql`SELECT question_id,choice FROM suomi2050_private.project_votes WHERE user_id=${member.user_id}`;
+    return reply({questions,counts,own});
+   }
+   if(path==='/api/project-votes'&&request.method==='POST'){
+    const b=await readJSON(request,8192);
+    if(!validQuestion(b.question)||!['support','oppose','abstain'].includes(b.choice))return reply({error:'Invalid vote'},400);
+    const [vote]=await sql`INSERT INTO suomi2050_private.project_votes(question_id,user_id,choice) VALUES (${b.question},${member.user_id},${b.choice}) ON CONFLICT(question_id,user_id) DO UPDATE SET choice=EXCLUDED.choice,updated_at=now() RETURNING question_id,choice`;
+    return reply({vote});
+   }
+   if(path==='/api/project-comments'&&request.method==='GET'){
+    const q=url.searchParams.get('question');if(!validQuestion(q))return reply({error:'Invalid question'},400);
+    return reply({comments:await sql`SELECT body,created_at FROM suomi2050_private.project_comments WHERE question_id=${q} ORDER BY created_at DESC LIMIT 100`});
+   }
+   if(path==='/api/project-comments'&&request.method==='POST'){
+    const b=await readJSON(request,16384);if(!validQuestion(b.question)||typeof b.body!=='string'||!b.body.trim()||b.body.trim().length>4000)return reply({error:'Invalid comment'},400);
+    const [comment]=await sql`INSERT INTO suomi2050_private.project_comments(question_id,user_id,body) VALUES (${b.question},${member.user_id},${b.body.trim()}) RETURNING body,created_at`;return reply({comment},201);
+   }
+
    if(path==='/api/drafts'&&request.method==='GET')return reply({drafts:await listDrafts(sql)});
    if(path==='/api/drafts'&&request.method==='POST'){
     if(!mayWrite(member))return reply({error:'Writing permission required'},403);

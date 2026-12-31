@@ -3,6 +3,7 @@ export function bindAuthNav(link, auth, doc=document, win=window){
   let signedIn=false, signingOut=false, generation=0;
   function show(active){
     signedIn=active;
+    for(const item of doc.querySelectorAll('[data-auth-only]'))item.hidden=!active;
     link.textContent=active?'Kirjaudu ulos':'Kirjaudu';
     link.title=active?'Kirjaudu ulos työtilasta':'Kirjaudu työtilaan';
   }

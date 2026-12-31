@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "method": "github-issue-reactions",
+  "version": 2,
+  "method": "neon-auth-postgres",
   "repository": "SUOMI2050/SUOMI2050.github.io",
   "questions": [
     {
@@ -84,5 +84,6 @@
       "action": "Suuryritykset julkaisisivat avoimia kehityshaasteita, joihin pohjoissuomalaiset pk-yritykset voisivat tarjota ratkaisuja. Paikallisuutta ei vaadittaisi.",
       "cost": "2,0 milj. €."
     }
-  ]
+  ],
+  "legacyMethod": "github-issue-reactions"
 }

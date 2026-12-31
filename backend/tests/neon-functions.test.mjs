@@ -7,7 +7,7 @@ import {createWorkspaceHandler} from '../functions/tyotila.mjs';
 import {createMailHandler} from '../functions/kirjautumisposti.mjs';
 test('Neon Functions: authorization, workspace, votes, files, live query, mail safeguards',async()=>{
  const pg=new PGlite();
- for(const file of ['001-workspace.sql','002-collaboration.sql'])await pg.exec(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8'));
+ for(const file of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql'])await pg.exec(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8'));
  const sql=async(strings,...values)=>(await pg.query(strings.reduce((s,t,i)=>s+t+(i<values.length?'$'+(i+1):''),''),values)).rows;
  const users={admin:{id:'admin',email:'admin@example.invalid',emailVerified:true},reader:{id:'reader',email:'reader@example.invalid',emailVerified:true}};
  const authenticate=async req=>users[req.headers.get('authorization')?.replace('Bearer ','')]??null;
@@ -18,10 +18,25 @@ test('Neon Functions: authorization, workspace, votes, files, live query, mail s
  const mail=createMailHandler({env,makeSQL:()=>sql,authenticate,verifyEvent:async(raw,headers)=>{if(!headers.has('x-fixture'))throw Error('signature');return event},send:async()=>{otpSends++},testMail:async e=>{assert.equal(e,users.admin.email);mailSends++}});
  const req=(path,who,method='GET',body,extra={})=>new Request('https://function.example'+path,{method,headers:{origin:'https://suomi2050.fi',...(who?{authorization:'Bearer '+who}:{}),...(body===undefined?{}:{'content-type':'application/json'}),...extra},body:body===undefined?undefined:typeof body==='string'?body:JSON.stringify(body)});
  assert.equal((await ws(req('/api/drafts'))).status,401);
+ assert.equal((await ws(req('/api/project-polls'))).status,401);
+ assert.equal((await ws(req('/api/project-polls','reader'))).status,403);
+ assert.equal((await ws(req('/api/interest','reader','POST',{body:'Olen kiinnostunut'}))).status,200);
+ assert.equal((await ws(req('/api/interests','reader'))).status,403);
+
  assert.equal((await ws(req('/api/drafts','reader'))).status,403);
  assert.equal((await ws(req('/api/drafts','admin','GET',undefined,{origin:'https://bad.example'}))).status,403);
  assert.equal((await ws(req('/api/workspace','admin'))).status,200);
  assert.equal((await ws(req('/api/members/role','admin','POST',{userId:'reader',role:'participant'}))).status,200);
+ assert.equal((await (await ws(req('/api/project-polls','reader'))).json()).questions.length,9);
+ assert.equal((await ws(req('/api/project-votes','reader','POST',{question:'etela-savo-1',choice:'support'}))).status,200);
+ assert.equal((await ws(req('/api/project-votes','reader','POST',{question:'etela-savo-1',choice:'oppose'}))).status,200);
+ const polls=await (await ws(req('/api/project-polls','reader'))).json();
+ assert.deepEqual(polls.counts,[{question_id:'etela-savo-1',choice:'oppose',count:1}]);
+ assert.deepEqual(polls.own,[{question_id:'etela-savo-1',choice:'oppose'}]);
+ assert.equal((await ws(req('/api/project-votes','reader','POST',{question:'unknown',choice:'support'}))).status,400);
+ assert.equal((await ws(req('/api/project-comments','reader','POST',{question:'etela-savo-1',body:'Testi'}))).status,201);
+ assert.equal((await (await ws(req('/api/project-comments?question=etela-savo-1','reader'))).json()).comments.length,1);
+ assert.equal((await (await ws(req('/api/interests','admin'))).json()).interests.length,1);
  const draftRes=await ws(req('/api/drafts','admin','POST',{title:'Kärkihanke',body:'Luonnos'}));assert.equal(draftRes.status,201);const {draft}=await draftRes.json();
  assert.equal((await ws(req('/api/drafts','reader'))).status,200);
  assert.equal((await ws(req('/api/comments','reader','POST',{draft:draft.id,body:'Kommentti'}))).status,201);
@@ -44,5 +59,6 @@ test('Neon Functions: authorization, workspace, votes, files, live query, mail s
  await ws(req('/api/members/role','admin','POST',{userId:'reader',role:'revoked'}));
  assert.equal((await ws(req('/api/drafts','reader'))).status,403);
  assert.equal((await ws(req('/api/drafts/live','reader','POST',{}))).status,403);
+ assert.equal((await ws(req('/api/project-polls','reader'))).status,403);
  await pg.close();
 });
