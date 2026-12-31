@@ -15,5 +15,6 @@ Tämä loki kuvaa alustaan tehtyjä muutoksia ja niiden perusteluja.
 | 30.12.2026 | V-007 | GitHub-äänestykset SUOMI 2050:ssa | TTT rajataan tutkimukseen; vanhoja ääniä ei yhdistetä, GitHub-tili vaaditaan | Korvaa V-005:n tunnuksettoman äänestysreitin; tunnukseton osallistuminen kehittämistavoite |
 
 | 30.12.2026 | V-008 | Perustamiskirja 0.6 ja poliittinen avoimuus | Eri poliittiset näkemykset ovat tervetulleita; yhteys ohjelmatyöhön ja päätöksentekoon täsmennetty | Luonnos julkiselle kommenttikierrokselle |
+| 31.12.2026 | V-009 | Tekstimuutosten ehdotustila julkisilla sivuilla | Vaikuttajat ja asiantuntijat ehdottavat tekstimuutoksia suoraan sivulla; asiantuntija arvioi värikoodatun eron, luvut, kaaviot, kartat ja lähteet lukittu, julkaisu ylläpidon tarkistamana GitHub-muutospyyntönä. Vaihtoehto suora WYSIWYG-julkaisu hylättiin, koska se ohittaisi asiantuntija-arvioinnin | Valmisteluratkaisu |
 
 Uudelle ratkaisulle kirjataan tunniste, ehdotuslinkki, perustelut, vaihtoehdot, mahdolliset eriävät näkemykset, vastuullinen taho ja tila. Tutkimustulos ja sen soveltamispäätös pidetään erillisinä.

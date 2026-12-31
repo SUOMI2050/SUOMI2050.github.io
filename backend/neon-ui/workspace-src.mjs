@@ -20,7 +20,7 @@ async function call(path,{body,method=body===undefined?'GET':'POST',mail=false,t
  const {data,error}=await auth.token();if(error||!data?.token)throw Error('Authentication required');
  const target=new URL(path,mail?conf.mail:conf.workspace);
  const response=await fetch(target,{method,headers:{Authorization:'Bearer '+data.token,...(previewMode!=='admin'?{'X-Suomi2050-Preview':previewMode}:{}),...(body===undefined?{}:{'Content-Type':type})},body:body===undefined?undefined:type==='application/json'?JSON.stringify(body):body,cache:'no-store'});
- if(!response.ok)throw Error('Service unavailable');return raw?response:response.json();
+ if(!response.ok){const e=Error('Service unavailable');e.status=response.status;throw e;}return raw?response:response.json();
 }
 function action(text,fn){const b=node('button',text);b.type='button';if(previewMode!=='admin'&&!/^(Näytä|.*lataa PDF$)/i.test(text)){b.disabled=true;b.title='Esikatselussa ei tallenneta muutoksia';}b.addEventListener('click',async()=>{b.disabled=true;try{await fn();}catch{status('Toiminto ei onnistunut. Yritä uudelleen.');}finally{b.disabled=false;}});return b;}
 function stopLive(){liveEpoch++;clearTimeout(liveTimer);try{live?.unsubscribe?.();liveClient?.close?.();}catch{}live=null;liveClient=null;}

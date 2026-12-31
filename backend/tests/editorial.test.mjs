@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {createWorkspaceHandler} from '../functions/tyotila.mjs';
 test('Editorial workflow: immutable proposal, independent review, admin AI handoff and confirmed completion',async()=>{
  const pg=new PGlite();
- for(const file of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','008-editorial-workflow.sql','008-editorial-workflow.sql'])await pg.exec(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8'));
+ for(const file of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','008-editorial-workflow.sql','009-inline-editing.sql','009-inline-editing.sql'])await pg.exec(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8'));
  const sql=async(strings,...values)=>(await pg.query(strings.reduce((s,t,i)=>s+t+(i<values.length?'$'+(i+1):''),''),values)).rows;
  const users=Object.fromEntries(['admin','member','author','expert','expert2','other'].map(id=>[id,{id,email:id+'@example.invalid',emailVerified:true}]));
  const ws=createWorkspaceHandler({env:{SUOMI2050_ADMIN_EMAIL:users.admin.email},makeSQL:()=>sql,authenticate:async req=>users[req.headers.get('authorization')?.replace('Bearer ','')]??null});

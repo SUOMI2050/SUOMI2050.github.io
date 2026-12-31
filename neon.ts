@@ -13,6 +13,8 @@ export default defineConfig({
         SUOMI2050_ADMIN_EMAIL: { value: process.env.SUOMI2050_ADMIN_EMAIL, required: true },
         APP_REALTIME_SECRET: { value: process.env.NEON_REALTIME_SECRET, required: false, onUndefined: "skip" },
         APP_REALTIME_URL: { value: process.env.NEON_REALTIME_URL, required: false, onUndefined: "skip" },
+        // Valinnainen: hyväksytyistä tekstimuutoksista avataan GitHub-muutospyyntö. Ilman tätä käytetään käsin tehtävää viimeistelyä.
+        SUOMI2050_GITHUB_TOKEN: { value: process.env.SUOMI2050_GITHUB_TOKEN || undefined, required: false, onUndefined: "skip" },
       },
     },
     kirjautumisposti: {

@@ -53,3 +53,5 @@ Kerro myös, jos olet muokannut sisältöä.
 **Nimi ja tunnus:** Lisenssit eivät anna oikeutta esiintyä SUOMI 2050 -projektin nimissä tai antaa ymmärtää, että projekti tukee muokattua versiota.
 
 Äänestysten laskentatestit: `node scripts/check-votes.cjs`.
+
+**Tekstimuutosten ehdotustila:** vaikuttajat ja asiantuntijat voivat ehdottaa tekstimuutoksia suoraan julkisilla sivuilla. Muutos menee asiantuntijan arvioitavaksi ja julkaistaan vasta ylläpidon tarkistamana GitHub-muutospyyntönä. Luvut, kaaviot, kartat ja lähteet on lukittu. Ks. [backend/README.md](backend/README.md#tekstimuutosten-ehdotustila-wysiwyg).

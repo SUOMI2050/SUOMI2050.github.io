@@ -1,8 +1,18 @@
+import {sanitizeInline,wordDiff} from '../lib/editable.mjs';
 const names={'jarvi-suomi':'Järvi-Suomi','kaakkois-suomi':'Kaakkois-Suomi','pohjois-suomi':'Pohjois-Suomi'};
-const states={review:'Asiantuntijan arvioitavana',approved:'Hyväksytty – odottaa ylläpitoa',rejected:'Hylätty',handoff:'Viimeistelytehtävä valmis välitettäväksi',completed:'Ylläpito merkinnyt valmiiksi'};
-const labels={approved:'Asiantuntija hyväksyi',rejected:'Asiantuntija hylkäsi',handoff:'Ylläpito valmisteli tehtävän',completed:'Ylläpito vahvisti valmistumisen'};
+const states={review:'Asiantuntijan arvioitavana',approved:'Hyväksytty – odottaa ylläpitoa',rejected:'Hylätty',handoff:'Viimeistelyssä (muutospyyntö tai tekoälytehtävä)',completed:'Ylläpito merkinnyt valmiiksi'};
+const labels={pull_request:'Ylläpito avasi GitHub-muutospyynnön',approved:'Asiantuntija hyväksyi',rejected:'Asiantuntija hylkäsi',handoff:'Ylläpito valmisteli tehtävän',completed:'Ylläpito vahvisti valmistumisen'};
 const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 function field(root,label,max,area=true){const l=make('label',label),n=make(area?'textarea':'input');n.maxLength=max;n.setAttribute('aria-label',label);if(area)n.rows=3;l.append(n);root.append(l);return n;}
+const pageURL=p=>'https://suomi2050.fi/'+p.page.replace(/index\.html$/,'');
+// Sanitized again in the browser before rendering; only strong, em, br and checked links remain.
+function formatted(html){const box=make('div');box.className='block-preview';box.innerHTML=sanitizeInline(html,{original:html}).html;for(const a of box.querySelectorAll('a')){a.target='_blank';a.rel='noopener noreferrer';}return box;}
+function diffView(p){
+ const a=sanitizeInline(p.before_html,{original:p.before_html}),b=sanitizeInline(p.after_html,{original:p.before_html});
+ const d=make('p');d.className='block-diff';for(const part of wordDiff(a.text,b.text))d.append(part.type==='same'?document.createTextNode(part.text):make(part.type,part.text));
+ if(a.text===b.text)d.append(make('small',' (vain muotoilu tai linkki muuttui)'));
+ return d;
+}
 function prompt(p){
  const data=JSON.stringify(p,null,2);
  return 'SUOMI 2050 – ylläpidon viimeistelytehtävä '+p.id+'\n'
@@ -14,7 +24,8 @@ export async function renderEditorial(root,{call,role,action,status}){
  const {proposals}=await call('/api/editorial');
  const refresh=()=>renderEditorial(root,{call,role,action,status});
  if(['influencer','expert'].includes(role)){
-  const form=make('article');form.className='card';form.append(make('h3','Uusi muutosehdotus'),make('p','Ehdotus tallennetaan sellaisenaan asiantuntijan arvioitavaksi. Älä lisää henkilötietoja tai salassa pidettävää aineistoa.'));
+  const tip=make('article');tip.className='card';tip.append(make('h3','Muokkaa julkisia sivuja suoraan'),make('p','Avaa etusivu tai mikä tahansa kärkihanke- tai aluesivu kirjautuneena ja paina vasemmassa alakulmassa ✎ Ehdota tekstimuutosta. Valitse kappale, kirjoita muutos paikalleen ja lähetä se asiantuntijalle. Luvut, kaaviot, kartat ja lähteet on lukittu.'));const go=make('a','Avaa kärkihankkeet →');go.href='../karkihankkeet/';tip.append(go);root.append(tip);
+  const form=make('article');form.className='card';form.append(make('h3','Uusi vapaamuotoinen muutosehdotus'),make('p','Valmisteluosioihin, lukuihin ja laajempiin muutoksiin. Ehdotus tallennetaan sellaisenaan asiantuntijan arvioitavaksi. Älä lisää henkilötietoja tai salassa pidettävää aineistoa.'));
   const sel=make('select');sel.setAttribute('aria-label','Valmisteluosio');for(const s of sections){const o=make('option',names[s.project]+' · '+s.title);o.value=s.id;sel.append(o);}form.append(sel);
   const title=field(form,'Ehdotuksen otsikko',160,false),target=field(form,'Mihin näkymään tai sisältöön muutos kohdistuu?',500,false),change=field(form,'Uusi teksti tai täsmällinen muutosehdotus',12000),rationale=field(form,'Perustelut',4000),sources=field(form,'Lähteet ja aineistojen viitteet',4000);
   form.append(action('Lähetä asiantuntijalle',async()=>{if(!title.value.trim()||!target.value.trim()||!change.value.trim()||!rationale.value.trim()){status('Täytä otsikko, kohde, muutos ja perustelut.');return;}await call('/api/editorial',{body:{section:sel.value,title:title.value,target:target.value,change:change.value,rationale:rationale.value,sources:sources.value}});await refresh();status('Muutosehdotus lähetetty arvioitavaksi.');}));
@@ -27,20 +38,39 @@ export async function renderEditorial(root,{call,role,action,status}){
   list.replaceChildren();const visible=proposals.filter(p=>!filter.value||p.state===filter.value);
   for(const p of visible){
    const card=make('article');card.className='card';
-   card.append(make('h3',p.title),make('p',names[p.project]+' · '+p.section_title+' · '+states[p.state]),make('p','Kohde: '+p.target),make('p','Lähtöversion numero: '+p.base_version));if(p.author_email)card.append(make('p','Ehdottaja: '+p.author_email));
+   if(p.kind==='block'){
+    const link=make('a','Avaa sivu');link.href=pageURL(p);link.target='_blank';link.rel='noopener noreferrer';
+    const where=make('p','Julkinen sivu · '+p.page+' · '+states[p.state]+' · ');where.append(link);
+    card.append(make('h3',p.title),where,make('h4','Muutos (poistot punaisella, lisäykset vihreällä)'),diffView(p));
+    const fmt=make('details');fmt.append(make('summary','Näytä muotoiltuna ennen ja jälkeen'),make('h4','Ennen'),formatted(p.before_html),make('h4','Jälkeen'),formatted(p.after_html));card.append(fmt);
+    if(p.pr_url){const pr=make('a','GitHub-muutospyyntö #'+p.pr_number);pr.href=p.pr_url;pr.target='_blank';pr.rel='noopener noreferrer';const row=make('p');row.append(pr);card.append(row);}
+   }else card.append(make('h3',p.title),make('p',names[p.project]+' · '+p.section_title+' · '+states[p.state]),make('p','Kohde: '+p.target),make('p','Lähtöversion numero: '+p.base_version));
+   if(p.author_email)card.append(make('p','Ehdottaja: '+p.author_email));
    const detail=make('details');detail.append(make('summary','Näytä ehdotus ja perustelut'));
-   for(const [label,value] of [['Muutos',p.change_text],['Perustelut',p.rationale],['Lähteet',p.sources]]){const a=make('p',value||'Ei lisätty');a.style.whiteSpace='pre-wrap';detail.append(make('h4',label),a);}
+   for(const [label,value] of (p.kind==='block'?[['Perustelut',p.rationale],['Lähteet',p.sources]]:[['Muutos',p.change_text],['Perustelut',p.rationale],['Lähteet',p.sources]])){const a=make('p',value||'Ei lisätty');a.style.whiteSpace='pre-wrap';detail.append(make('h4',label),a);}
    for(const e of p.events){detail.append(make('h4',labels[e.action]+' · '+new Date(e.at).toLocaleString('fi-FI')+(e.email?' · '+e.email:'')),make('p',e.note));}
    card.append(detail);
    if(role==='expert'&&p.state==='review'&&!p.own){
     const note=field(card,'Asiantuntijan perustelu',4000);
     for(const [verdict,label] of [['approved','Hyväksy muutos'],['rejected','Hylkää muutos']])card.append(action(label,async()=>{if(!note.value.trim()){status('Anna asiantuntijan perustelu.');return;}await call('/api/editorial/review',{body:{id:p.id,verdict,note:note.value}});await refresh();status('Asiantuntijan ratkaisu tallennettu.');}));
    }
+   if(role==='admin'&&p.state==='approved'&&p.kind==='block'){
+    const prNote=field(card,'Ylläpidon huomio muutospyyntöön',4000);
+    card.append(action('Luo GitHub-muutospyyntö',async()=>{if(!prNote.value.trim()){status('Kirjoita huomio muutospyyntöön.');return;}
+     try{const r=await call('/api/editorial/pull-request',{body:{id:p.id,note:prNote.value}});await refresh();status('Muutospyyntö avattu GitHubissa. Tarkista ja yhdistä se, ja merkitse sitten valmiiksi.');if(r.pr_url)window.open(r.pr_url,'_blank','noopener');}
+     catch(e){status(e.status===503?'GitHub-integraatiota ei ole otettu käyttöön. Käytä alla olevaa tekoälytehtävää tai lisää SUOMI2050_GITHUB_TOKEN.':e.status===409?'Sivun teksti on muuttunut ehdotuksen jälkeen. Hylkää ehdotus tai pyydä uusi ehdotus.':'Muutospyynnön luonti ei onnistunut. Yritä uudelleen.');}}));
+    card.append(make('p','Vaihtoehtoisesti voit muodostaa tehtävän tekoälylle:'));
+   }
    if(role==='admin'&&p.state==='approved'){
     const note=field(card,'Ylläpidon viimeistelyohje (näkymät, asiakirjat, tarkistukset)',4000);
     card.append(action('Muodosta tehtävä tekoälylle',async()=>{if(!note.value.trim()){status('Kirjoita viimeistelyohje.');return;}await call('/api/editorial/handoff',{body:{id:p.id,note:note.value}});await refresh();status('Tehtävä on valmis kopioitavaksi tekoälylle.');}));
    }
-   if(role==='admin'&&['handoff','completed'].includes(p.state)){
+   if(role==='admin'&&p.state==='handoff'&&p.pr_url){
+    card.append(make('p','Tarkista muutospyyntö GitHubissa ja yhdistä se. Valmiiksi merkitseminen onnistuu vasta, kun muutospyyntö on yhdistetty.'));
+    const note=field(card,'Tarkistuksen kuvaus',4000);
+    card.append(action('Merkitse valmiiksi',async()=>{if(!note.value.trim()){status('Lisää tarkistuksen kuvaus.');return;}try{await call('/api/editorial/complete',{body:{id:p.id,note:note.value,confirm:true}});await refresh();status('Viimeistely merkitty valmiiksi.');}catch(e){status(e.status===409?'Muutospyyntöä ei ole vielä yhdistetty GitHubissa.':'Toiminto ei onnistunut. Yritä uudelleen.');}}));
+   }
+   if(role==='admin'&&['handoff','completed'].includes(p.state)&&!p.pr_url){
     const output=make('textarea');output.readOnly=true;output.rows=8;output.hidden=true;output.setAttribute('aria-label','Tekoälyn viimeistelytehtävä');
     card.append(action('Näytä viimeistelytehtävä',async()=>{const {proposal}=await call('/api/editorial/package?id='+p.id);output.value=prompt(proposal);output.hidden=false;output.focus();output.select();}),output,
      action('Kopioi tehtävä',async()=>{const {proposal}=await call('/api/editorial/package?id='+p.id);output.value=prompt(proposal);output.hidden=false;try{await navigator.clipboard.writeText(output.value);status('Tehtävä kopioitu. Liitä se ChatGPT-keskusteluun.');}catch{output.focus();output.select();status('Valitse ja kopioi tehtävä tekstikentästä.');}}));

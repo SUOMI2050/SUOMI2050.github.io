@@ -1,12 +1,19 @@
 import {mountScenarioPanels,clearScenarioPanels} from '../tyotila/scenario-panels.mjs';
 import {getPreview,setPreview,previewControl} from "./preview.mjs";
 // The public navigation reflects the Auth session; it does not grant data access.
+let editor=null;
 export function bindAuthNav(link, auth, doc=document, win=window){
   let signedIn=false, signingOut=false, generation=0, adminId=null, mode="admin", effectiveRole=null, workspaceURL=null,activeUser=null;
   function show(active){
     signedIn=active;
     if(active&&effectiveRole)mountScenarioPanels(effectiveRole,{call:async(path,{body}={})=>{if(!workspaceURL||!effectiveRole||!activeUser)throw Error();const session=await auth.getSession();if(session.data?.user?.id!==activeUser){clearScenarioPanels();throw Error();}const {data,error}=await auth.token();if(error||!data?.token)throw Error();const res=await fetch(new URL(path,workspaceURL),{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+data.token,...(body===undefined?{}:{'Content-Type':'application/json'}),...(adminId&&mode!=='admin'?{'X-Suomi2050-Preview':mode}:{})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});if(!res.ok)throw Error();return res.json();},preview:!!adminId&&mode!=='admin'});else clearScenarioPanels();
     for(const item of doc.querySelectorAll('[data-auth-only]'))item.hidden=!active;
+    // WYSIWYG-ehdotustila vain todellisille vaikuttajille ja asiantuntijoille, ei ylläpidon esikatselussa.
+    if(active&&!adminId&&['influencer','expert'].includes(effectiveRole)&&workspaceURL&&doc.querySelector?.('[data-edit]')){
+      const owner=activeUser;
+      editor??=import(new URL('muokkaus.js?v=1',import.meta.url).href);
+      editor.then(m=>{if(signedIn&&activeUser===owner)m.mountEditor({workspace:workspaceURL,token:async()=>{const s=await auth.getSession();if(s.data?.user?.id!==owner)throw Error();const {data,error}=await auth.token();if(error||!data?.token)throw Error();return data.token;}});}).catch(()=>{});
+    }else editor?.then(m=>m.unmountEditor()).catch(()=>{});
     link.textContent=active?'Kirjaudu ulos':'Kirjaudu';
     link.title=active?'Kirjaudu ulos työtilasta':'Kirjaudu työtilaan';
   }

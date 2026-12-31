@@ -6,7 +6,8 @@ import {getSQL,identity,originAllowed,json,headers,preflight,readJSON,readBody,i
 import {membership,mayDiscuss,mayRead,mayWrite,listDrafts,createDraft,listMembers,changeRole,listInvitations,invite,revokeInvitation} from '../lib/workspace.mjs';
 import {uploadFile,getFile} from './storage.mjs';
 import {createRealtime,rawSql} from '@neon/realtime/server';
-export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authenticate=identity,upload=uploadFile,download=getFile,seal=async (member)=>{
+import {createGitHub} from '../lib/github.mjs';
+export function createWorkspaceHandler({env=process.env,github=createGitHub({token:env.SUOMI2050_GITHUB_TOKEN}),makeSQL=getSQL,authenticate=identity,upload=uploadFile,download=getFile,seal=async (member)=>{
  const secret=env.APP_REALTIME_SECRET||env.NEON_REALTIME_SECRET;
  const realtimeUrl=env.APP_REALTIME_URL||env.NEON_REALTIME_URL;
  if(!secret||!realtimeUrl)throw Error('Realtime not configured');
@@ -71,7 +72,7 @@ export function createWorkspaceHandler({env=process.env,makeSQL=getSQL,authentic
    }
    // Äänestys ja keskustelu: kaikki vahvistetulla sähköpostilla kirjautuneet, ei hyväksyntää.
    if(!mayDiscuss(member))return reply({error:'Access revoked'},403);
-   if(path==='/api/editorial'||path.startsWith('/api/editorial/')){const r=await editorialRoute(sql,member,request,url,readJSON);return reply(r.body,r.status);}
+   if(path==='/api/editorial'||path.startsWith('/api/editorial/')){const r=await editorialRoute(sql,member,request,url,readJSON,{github});return reply(r.body,r.status);}
    if(path==='/api/decision-documents'||path.startsWith('/api/decision-documents/')){const r=await decisionRoute(sql,member,request,url,readJSON);return reply(r.body,r.status);}
    if(path==='/api/funding-sources'&&request.method==='GET'){
     const sources=await sql`SELECT id,name,kind,projects,stage,fit,applicant,source_url,amount,opens_on::text,deadline::text,date_note,scope,status,checked_on::text,owner_note FROM suomi2050_private.funding_sources ORDER BY deadline ASC NULLS LAST,name`;

@@ -12,6 +12,18 @@ Migraatio `004-roles-and-invitations.sql` muuntaa vanhat arvot: `pending` → `m
 
 Erillinen Vercel-sovellus. Nykyinen GitHub Pages -julkaisu ja sen Neon Auth -kirjautuminen eivät muutu käyttöönoton valmistelussa. Työtilan julkinen HTML ei sisällä yksityisiä aineistoja: jokainen aineistopyyntö tarkistaa palvelimella istunnon ja hyväksytyn roolin. Uusi käyttäjä on oletusarvoisesti kirjautunut perustason käyttäjä (`member`), joka voi äänestää ja keskustella; luonnokset ja aineistot vaativat vaikuttajan tai kutsutun asiantuntijan tason.
 
+## Tekstimuutosten ehdotustila (WYSIWYG)
+
+Julkisten sivujen (`index.html`, `karkihankkeet/**`) kappaleilla, otsikoilla ja listan kohdilla on pysyvä `data-edit`-tunniste. Kirjautunut vaikuttaja tai asiantuntija näkee sivun vasemmassa alakulmassa painikkeen **✎ Ehdota tekstimuutosta**. Hän valitsee kohdan, kirjoittaa muutoksen paikalleen (lihavointi, kursiivi, linkki), perustelee sen ja lähettää asiantuntijalle. Julkaistu sivu ei muutu.
+
+- Lukitut: taulukot, kuviot, SVG-kaaviot, kartat, lomakkeet, navigaatio, lähdeluettelot (`.sources`, `.source`, `.map-source`), elementit joilla on `id` tai joihin sivun skripti viittaa, pelkät painikerivit sekä kaikki `data-lock`-merkityt. Lukujen muuttaminen estetään palvelimella (HTTP 422); lukumuutokset tehdään vapaamuotoisella ehdotuksella lähteineen.
+- Lähtöteksti luetaan aina julkaistusta lähteestä GitHubista, ei selaimelta. Tallennettava teksti suodatetaan (vain `strong`, `em`, `br` ja tarkistetut linkit).
+- Asiantuntija näkee työtilassa sanatason eron (poistot punaisella, lisäykset vihreällä) ja muotoillun ennen–jälkeen-näkymän. Omaa ehdotusta ei voi hyväksyä.
+- Ylläpito avaa hyväksytystä muutoksesta GitHub-muutospyynnön (haara `muutosehdotus/<tunniste>`). Jos lohkon lähdeteksti on muuttunut ehdotuksen jälkeen, muutospyyntöä ei luoda. Valmiiksi merkitseminen edellyttää, että muutospyyntö on yhdistetty.
+- Uudet tekstit merkitään komennolla `node scripts/tag-editable.mjs`; `npm run build` tarkistaa, ettei tunnisteettomia tai virheellisiä lohkoja ole. Muokkausmoduuli paketoidaan: `npx esbuild kirjaudu/muokkaus-src.mjs --bundle --platform=browser --format=esm --minify --outfile=kirjaudu/muokkaus.js` (ja `auth.js` kuten `kirjaudu/README.md` kertoo).
+
+**GitHub-muutospyyntöjen käyttöönotto (valinnainen).** Luo GitHubissa fine-grained personal access token, jonka kohteena on vain `SUOMI2050/SUOMI2050.github.io` ja oikeudet *Contents: Read and write* ja *Pull requests: Read and write*. Tallenna se repon Actions-salaisuudeksi nimellä `SUOMI2050_GITHUB_TOKEN` (Settings → Secrets and variables → Actions). Seuraava tuotantojulkaisu välittää sen `tyotila`-funktiolle. Ilman salaisuutta kaikki muu toimii, ja ylläpito viimeistelee hyväksytyt muutokset tekoälytehtävänä kuten ennenkin.
+
 ## Käyttöönotto
 
 1. Tee Neonin testihaara ja aja migraatiot `migrations/001-workspace.sql` ja `migrations/002-collaboration.sql` ensin siinä. Kun testit on tehty, aja samat tiedostot production-haarassa. Taulut ovat erillisessä `suomi2050_private`-skeemassa; `neon_auth`-tauluja ei muokata.
