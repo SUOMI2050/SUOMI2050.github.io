@@ -60,3 +60,11 @@ for(const section of ksSections){
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[section+'.html']);
 }
 console.log('OK: Kaakkois-Suomen kaikki 12 konseptisivua, yhtenäinen navigointi ja nykyisen osion merkintä.');
+
+assert.equal(projectFromPath('/karkihankkeet/pohjois2050/lahtotilanne.html'),'pohjois-suomi');
+const north=readFileSync(new URL('../karkihankkeet/pohjois2050/lahtotilanne.html',import.meta.url),'utf8');
+assert.match(north,/siirrettävä ja skaalautuva vedenkäsittelyjärjestelmä/);
+assert.match(north,/hidden data-auth-only/);
+const northHome=readFileSync(new URL('../karkihankkeet/oulu-kemi.html',import.meta.url),'utf8');
+assert.match(northHome,/href="pohjois2050\/lahtotilanne.html"/);
+console.log('OK: Pohjois-Suomen konseptin lähtötilanne, hankelinkitys ja oikea laskentahanke.');
