@@ -274,7 +274,16 @@ footer{background:#0d201e}
 @media (max-width:980px){.brief-grid,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.brief{padding:84px 0}}
 .pr-line{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 22px}.pr-line li{border:1px solid rgba(17,33,31,.18);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;color:#2b3a37;background:#fffdf8}.more-link{font-weight:650;color:#235445;text-underline-offset:.2em}
 </style>
-<style>[hidden]{display:none!important}</style></head>
+<style>[hidden]{display:none!important}
+.region .vision{margin:12px 0 4px;padding:12px 14px;border-left:3px solid var(--rc,#9fd1b5);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0;font-size:.92rem;line-height:1.5;color:inherit;opacity:.92}
+.region .vision b{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--rc,#9fd1b5);filter:brightness(1.5)}
+.levels{list-style:none;padding:0;margin:56px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.levels li{padding:22px 24px;border:1px solid rgba(13,32,30,.14);border-radius:18px;background:rgba(255,255,255,.6)}
+.levels small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#2f6b58;font-weight:700;margin-bottom:8px}
+.levels b{display:block;font-size:1.02rem;margin-bottom:6px}
+.levels span{font-size:.9rem;color:#4d5d5a;line-height:1.5}
+@media(max-width:760px){.levels{grid-template-columns:1fr;margin-top:36px}}
+</style></head>
 <body>
 
 <nav id="nav"><div class="wrap">
@@ -317,19 +326,19 @@ footer{background:#0d201e}
     <div class="brief-grid">
       <div class="reveal"><b>Mitä</b><p data-edit="em42ubmk">Avoin valmistelualusta, jolla kansalaiset, tutkijat, yrittäjät, järjestöt ja julkiset toimijat kehittävät ehdotuksia alueiden uudeksi vaurastumiseksi. Pohjana on tutkimus Suomen rakennemuutoksista 1850–2050.</p></div>
       <div class="reveal d1"><b>Missä ollaan nyt</b><p data-edit="eio823l0">Valmisteluvaihe. Ehdotukset ovat luonnoksia: toteutus- tai rahoituspäätöksiä ei ole tehty, eikä mainittuja toimijoita ole vahvistettu kumppaneiksi.</p></div>
-      <div class="reveal d2"><b>Mitä voit tehdä</b><p data-edit="ebuyrazq">Julkisessa näyteikkunassa voit tutustua alueisiin, kärkihankkeisiin, karttoihin ja laskelmiin. Valmistelutyötila on kirjautuneille.</p></div>
+      <div class="reveal d2"><b>Mitä voit tehdä</b><p data-edit="ebuyrazq" data-public-join>Lue alueista, kärkihankkeista, kartoista ja laskelmista ilman kirjautumista. Kirjautumalla sähköpostilla voit äänestää ja keskustella heti – hyväksyntää ei tarvita.</p></div>
     </div>
     <dl class="stats reveal">
       <div><dt>Kärkihankkeita</dt><dd>3</dd></div>
-      <div><dt>Kokeilun hinta</dt><dd>10 M€</dd><small>hanketta kohden, 2028–2030</small></div>
-      <div><dt>Kehittämisen alueita</dt><dd>3</dd></div>
-      <div><dt>Perustamiskirja</dt><dd>0.5</dd><small>luonnos</small></div>
+      <div><dt>Kokeilu 2028–2030</dt><dd>30 M€</dd><small>julkinen pilottikehys, 10 M€ hanketta kohden</small></div>
+      <div><dt>Arviointi</dt><dd>2031</dd><small>jatketaan, muutetaan tai lopetetaan</small></div>
+      <div><dt>Tavoite 2035</dt><dd>1 000</dd><small>uutta suoraa työpaikkaa</small></div>
     </dl>
     <h3 class="start-h reveal">Aloita tästä</h3>
     <ol class="steps">
       <li class="reveal"><a href="karkihankkeet/alueet/"><i>1</i><b>Tutustu alueisiin</b><span>Kaakkois-, Järvi- ja Pohjois-Suomen maantiede, historia, väestö ja tuotanto.</span></a></li>
-      <li class="reveal d1"><a href="karkihankkeet/"><i>2</i><b>Lue kärkihankkeet</b><span>Tavoitteet, kartat, laskurit ja näytön tasot – mikä on havaintoa, mikä ehdotusta.</span></a></li>
-      
+      <li class="reveal d1"><a href="karkihankkeet/"><i>2</i><b>Lue kärkihankkeet</b><span>Tavoitteet, kartat ja laskurit. Jokaisessa kohdassa kerrotaan, mikä on mitattua tietoa ja mikä ehdotusta.</span></a></li>
+      <li class="reveal d2" data-public-join><a href="tyotila/"><i>3</i><b>Ota kantaa</b><span>Yhdeksän kysymystä kustannuksineen. Kirjaudu sähköpostilla, hyväksyntää ei tarvita.</span></a></li>
     </ol>
   </div>
 </section>
@@ -384,9 +393,9 @@ footer{background:#0d201e}
     <p class="intro reveal d2">Tutustu ensin alueiden maantieteeseen, historiaan, väestöön ja tuotantoon. Sen jälkeen voit arvioida, miten olemassa olevat vahvuudet voitaisiin yhdistää tulevaisuuden tarpeisiin. <a href="karkihankkeet/alueet/">Avaa alueiden taustoitus →</a></p>
     <div class="region-grid">
       <div class="region-list">
-        <div class="region reveal" data-r="ks" style="--rc:#a45d37"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><small>Kaakkois-Suomi</small><h3 data-edit="e4shups2">Energia- ja datakeskusteknologian verkosto</h3><p data-edit="egjwarrt">Energia-, pienreaktori- ja datakeskusteknologian osaaminen, teollisia työpaikkoja ja kokeiluja, jotka tuovat nuoria ja perheitä alueelle.</p><p><a href="karkihankkeet/alueet/kaakkois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/etela-kymenlaakso.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-kymenlaakso">Ota kantaa →</a></span></span></p></div></div>
-        <div class="region reveal d1" data-r="js" style="--rc:#37765b"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 9h-4l5 7H4l5-7H5z"/><path d="M12 18v4"/></svg></div><div><small>Järvi-Suomi</small><h3 data-edit="exhmpn3l">Teollinen asuminen, matkailu ja logistiikka</h3><p data-edit="edwqnwyz">Teollinen puurakentaminen ja sen vienti, vajaakäyttöisten tehdaskiinteistöjen uusi elämä ja monisukupolvinen yhteisöasuminen. Ympärivuotinen järvimatkailu, vesiliikenne ja laivanrakennus ovat omia tutkimus- ja kehittämiskokonaisuuksiaan.</p><p><a href="karkihankkeet/alueet/jarvi-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/jarvi2050/">Tutustu JÄRVI 2050 -konseptiin →</a> · <a href="karkihankkeet/etela-savo.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-savo">Ota kantaa →</a></span></span></p></div></div>
-        <div class="region reveal d2" data-r="ps" style="--rc:#755b9a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.2 3.6 6 7.2 6 10.8a6 6 0 01-12 0c0-3.6 2.8-7.2 6-10.8z"/><path d="M9 14a3 3 0 003 3"/></svg></div><div><small>Pohjois-Suomi</small><h3 data-edit="emm8qxjy">Ympäristö- ja infrastruktuuriteknologian keskus</h3><p data-edit="ey67cast">Oulun tutkimusosaaminen ja Kemin teollinen tuotanto yhdessä: vientikelpoisia vesi-, energia- ja kiertotalousratkaisuja maailmalle.</p><p><a href="karkihankkeet/alueet/pohjois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/oulu-kemi.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#oulu-kemi">Ota kantaa →</a></span></span></p></div></div>
+        <div class="region reveal" data-r="ks" style="--rc:#a45d37"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><small>Kaakkois-Suomi</small><h3 data-edit="e4shups2">Energia- ja datakeskusteknologian verkosto</h3><p data-edit="egjwarrt">Energia- ja datakeskusteknologian tuotantoa, hukkalämmön hyötykäyttöä ja teollisia työpaikkoja, joissa myös puolisolle löytyy työtä.</p><p data-edit="el2qgoge" class="vision"><b>Tavoitekuva 2035</b> Kotkalainen insinööripari löytää molemmille työn samalta alueelta, eikä kummankaan tarvitse muuttaa pääkaupunkiseudulle.</p><p><a href="karkihankkeet/alueet/kaakkois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/etela-kymenlaakso.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-kymenlaakso">Ota kantaa →</a></span></span></p></div></div>
+        <div class="region reveal d1" data-r="js" style="--rc:#37765b"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 9h-4l5 7H4l5-7H5z"/><path d="M12 18v4"/></svg></div><div><small>Järvi-Suomi</small><h3 data-edit="exhmpn3l">Puurakentamisen keidas</h3><p data-edit="edwqnwyz">Teollista puurakentamista vientiin entisillä tehdasalueilla ja monisukupolvista yhteisöasumista Etelä-Savossa. Järvimatkailu, vesiliikenne ja laivanrakennus valmistellaan omina kokonaisuuksinaan.</p><p data-edit="eb47vi9t" class="vision"><b>Tavoitekuva 2035</b> Savonlinnalainen perhe asuu kohtuuhintaisessa puukorttelissa, jonka rakennusosat on valmistettu lähiseudun entisellä tehdasalueella.</p><p><a href="karkihankkeet/alueet/jarvi-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/jarvi2050/">Tutustu JÄRVI 2050 -konseptiin →</a> · <a href="karkihankkeet/etela-savo.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-savo">Ota kantaa →</a></span></span></p></div></div>
+        <div class="region reveal d2" data-r="ps" style="--rc:#755b9a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.2 3.6 6 7.2 6 10.8a6 6 0 01-12 0c0-3.6 2.8-7.2 6-10.8z"/><path d="M9 14a3 3 0 003 3"/></svg></div><div><small>Pohjois-Suomi</small><h3 data-edit="emm8qxjy">Ympäristö- ja infrastruktuuriteknologian keskus</h3><p data-edit="ey67cast">Oulun tutkimusosaaminen ja Kemin teollinen tuotanto yhdessä: vientikelpoisia vesi-, energia- ja kiertotalousratkaisuja maailmalle.</p><p data-edit="edarolvf" class="vision"><b>Tavoitekuva 2035</b> Kemissä kootaan Oulussa suunniteltuja vedenpuhdistamoja, ja ne lähtevät Perämeren satamista maailmalle.</p><p><a href="karkihankkeet/alueet/pohjois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/oulu-kemi.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#oulu-kemi">Ota kantaa →</a></span></span></p></div></div>
         <p class="note reveal">Tavoitteet, kustannukset, kartat ja laskurit: <a href="karkihankkeet/">Avaa kärkihankekokonaisuus</a></p>
       </div>
     </div>
@@ -401,6 +410,23 @@ footer{background:#0d201e}
     <p class="intro reveal d2">SUOMI 2050 valmistelee perusteltuja, toteuttamiskelpoisia ehdotuksia ja tuo julkaistut aineistot kaikkien nähtäville. Eri poliittisista ja yhteiskunnallisista lähtökohdista tulevat ihmiset ja päättäjät ovat tervetulleita valmisteluun. Ehdotuksia voidaan hyödyntää puolueiden ohjelmatyössä, hallitusohjelmissa ja alueellisessa päätöksenteossa. Rahoituksesta ja toteutuksesta päättävät toimivaltaiset tahot.</p>
     <ul class="pr-line reveal"><li data-edit="esennrei">Avoin eri näkemyksille, ei sidottu yksittäiseen puolueeseen</li><li data-edit="ei2ugo4t">Näyttö erotetaan tulkinnasta</li><li data-edit="e4vhjnpz">Avoin kaikille</li><li data-edit="ec5gczwt">Ei varainkeruuta</li></ul>
     <p class="reveal"><a class="more-link" href="valmistelu/toimintamalli.html">Näin SUOMI 2050 toimii: strategiat, vaiheet ja periaatteet →</a></p>
+  </div>
+</section>
+
+<section class="join light" id="liity" data-public-join data-guest-only>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow reveal">Osallistu</div>
+    <h2 class="reveal d1">Suomen seuraava vaihe tehdään yhdessä.</h2>
+    <p class="intro reveal d2">Kärkihankkeista on avattu yhdeksän kysymystä, ja jokaisessa kerrotaan, mitä vaihtoehto maksaisi. Kirjaudu sähköpostiosoitteellasi, niin voit äänestää ja keskustella heti. Myös eriävä näkemys on tärkeä, eikä poliittinen tausta tai puoluejäsenyys ole este osallistumiselle.</p>
+    <div class="ctas reveal d3">
+      <a class="btn btn-primary" href="tyotila/">Kirjaudu ja ota kantaa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <ol class="levels reveal">
+      <li><small>Kirjautunut</small><b>Äänestä ja keskustele</b><span>Riittää sähköpostiosoite. Yksi ääni kysymystä kohti, ei hyväksyntää.</span></li>
+      <li><small>Vaikuttaja</small><b>Kehitä hankkeita</b><span>Tuo mukaan aineistoa, luonnoksia ja paikallistuntemusta. Haku tehdään työtilassa.</span></li>
+      <li><small>Kutsuttu</small><b>Asiantuntijat ja päättäjät</b><span>Kutsutuille tunnus on valmiina, ja aineistot avautuvat ensimmäisellä kirjautumisella.</span></li>
+    </ol>
+    <p data-edit="eyggqlmy" class="note" style="margin-top:28px">Julkaistut aineistot ovat kaikkien luettavissa ilman kirjautumista.</p>
   </div>
 </section>
 
@@ -552,6 +578,6 @@ function draw(){cx.clearRect(0,0,W,H);const rows=34,step=Math.max(10,W/120);
   t+=.0035;if(!reduce)requestAnimationFrame(draw)}
 draw();
 </script>
-<script type="module" src="kirjaudu/auth.js?v=16"></script>
+<script type="module" src="kirjaudu/auth.js?v=17"></script>
 </body>
 </html>

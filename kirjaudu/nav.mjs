@@ -8,6 +8,8 @@ export function bindAuthNav(link, auth, doc=document, win=window){
     signedIn=active;
     if(active&&effectiveRole)mountScenarioPanels(effectiveRole,{call:async(path,{body}={})=>{if(!workspaceURL||!effectiveRole||!activeUser)throw Error();const session=await auth.getSession();if(session.data?.user?.id!==activeUser){clearScenarioPanels();throw Error();}const {data,error}=await auth.token();if(error||!data?.token)throw Error();const res=await fetch(new URL(path,workspaceURL),{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+data.token,...(body===undefined?{}:{'Content-Type':'application/json'}),...(adminId&&mode!=='admin'?{'X-Suomi2050-Preview':mode}:{})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});if(!res.ok)throw Error();return res.json();},preview:!!adminId&&mode!=='admin'});else clearScenarioPanels();
     for(const item of doc.querySelectorAll('[data-auth-only]'))item.hidden=!active;
+    // Julkinen kutsu osallistua näkyy vain kirjautumattomille.
+    for(const item of doc.querySelectorAll('[data-guest-only]'))item.hidden=active;
     // WYSIWYG-ehdotustila vaikuttajille ja asiantuntijoille sekä ylläpidon tallentamattomaan esikatseluun.
     if(active&&['influencer','expert'].includes(effectiveRole)&&workspaceURL&&doc.querySelector?.('[data-edit]')){
       const owner=activeUser,role=effectiveRole,preview=!!adminId;
