@@ -587,3 +587,37 @@ test('Pohjois-Suomi ownership: seed only empty private draft; keep January focus
  const published=await read();await pg.exec(migration);assert.deepEqual(await read(),published);
  await pg.close();
 });
+
+test('Pohjois-Suomi funding: seed private draft and verified sources without overwriting',async()=>{
+ const pg=new PGlite();
+ for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql'])await pg.exec(await readFile(new URL('../migrations/'+f,import.meta.url),'utf8'));
+ const migration=await readFile(new URL('../migrations/037-pohjois-funding.sql',import.meta.url),'utf8');
+ const read=async()=>(await pg.query("SELECT fields,version,state,january,published_summary FROM suomi2050_private.preparation_sections WHERE id='PS-V04'")).rows[0];
+ const before=await read();assert.equal(before.state,'open');assert.equal(before.january,false);assert.equal(before.version,1);
+ await pg.exec(migration);const expanded=await read();
+ assert.equal(expanded.version,2);assert.equal(expanded.state,'preparing');assert.equal(expanded.january,false);assert.equal(expanded.published_summary,null);
+ assert.match(expanded.fields.basis,/ei ole budjettipäätös/);
+ assert.match(expanded.fields.questions,/4\. Kannattavuus ja herkkyys/);
+ assert.match(expanded.fields.sources,/rahoitus\.html/);
+ const readSources=async()=>(await pg.query("SELECT id,opens_on::text,deadline::text,status,checked_on::text,date_note,amount FROM suomi2050_private.funding_sources WHERE id IN ('horizon-water-resilience-2027','life-water-circularity') ORDER BY id")).rows;
+ const sources=await readSources();assert.equal(sources.length,2);
+ assert.equal(sources[1].deadline,null);assert.equal(sources[1].amount,null);assert.match(sources[1].date_note,/vahvistamatta/);
+ assert.equal(sources[0].opens_on,'2027-02-04');assert.equal(sources[0].deadline,'2027-04-08');assert.match(sources[0].date_note,/14.9.2027/);
+ assert.ok(sources.every(x=>x.checked_on==='2027-01-01'&&x.status==='candidate'));
+ await pg.exec(migration);assert.deepEqual(await read(),expanded);assert.deepEqual(await readSources(),sources);
+ await pg.query("UPDATE suomi2050_private.funding_sources SET status='contacted' WHERE id='life-water-circularity'");
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET version=1,state='open',fields=$1 WHERE id='PS-V04'",[{...before.fields,goal:'Osallistujan oma muutos'}]);
+ const edited=await read();const contact=await readSources();await pg.exec(migration);assert.deepEqual(await read(),edited);assert.deepEqual(await readSources(),contact);
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET fields=$1,state='published',published_summary='Julkaistu sisältö',published_at=now() WHERE id='PS-V04'",[before.fields]);
+ const published=await read();await pg.exec(migration);assert.deepEqual(await read(),published);
+ await pg.close();
+});
+
+test('Pohjois-Suomi funding: public pilot chart agrees with existing scenario',async()=>{
+ const data=JSON.parse(await readFile(new URL('../../karkihankkeet/data/rahoitusmallit.json',import.meta.url),'utf8'));
+ const project=data.projects.find(p=>p.id==='oulu-kemi');
+ const html=await readFile(new URL('../../karkihankkeet/pohjois2050/rahoitus.html',import.meta.url),'utf8');
+ const rows=[...html.matchAll(/data-pilot-cost="([^"]+)" data-pilot-title="([^"]+)"/g)].map(m=>({title:m[2],cost:Number(m[1])}));
+ assert.deepEqual(rows,project.actions.map(({title,cost})=>({title,cost})));
+ assert.ok(Math.abs(rows.reduce((sum,row)=>sum+row.cost,0)-project.publicCostCeiling)<1e-8);
+});

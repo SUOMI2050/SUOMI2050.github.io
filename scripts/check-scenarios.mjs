@@ -77,11 +77,14 @@ const northOwnership=readFileSync(new URL('../karkihankkeet/pohjois2050/omistus.
 assert.equal(projectFromPath('/karkihankkeet/pohjois2050/omistus.html'),'pohjois-suomi');
 assert.match(northHome,/href="pohjois2050\/omistus.html"/);
 assert.match(northOwnership,/ei perustettu rahasto eikä sijoituskutsu/);
-for(const [page,file] of [[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html']]){
+const northFunding=readFileSync(new URL('../karkihankkeet/pohjois2050/rahoitus.html',import.meta.url),'utf8');
+assert.equal(projectFromPath('/karkihankkeet/pohjois2050/rahoitus.html'),'pohjois-suomi');
+assert.match(northHome,/href="pohjois2050\/rahoitus.html"/);
+for(const [page,file] of [[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html']]){
  const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
  assert.ok(nav);
  const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
- assert.deepEqual(links.map(m=>m[1]),['lahtotilanne.html','strategia.html','omistus.html']);
+ assert.deepEqual(links.map(m=>m[1]),['lahtotilanne.html','strategia.html','omistus.html','rahoitus.html']);
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file]);
 }
-console.log('OK: Pohjois-Suomen kolme valmista osiota, navigointi ja laskentahanke.');
+console.log('OK: Pohjois-Suomen neljä valmista osiota, navigointi ja laskentahanke.');
