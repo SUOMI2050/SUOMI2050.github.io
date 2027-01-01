@@ -31,3 +31,21 @@ assert.match(rail,/rail=node\('div',undefined,'s2050-rail'\);rail.setAttribute\(
 assert.doesNotMatch(editor,/\.s2050-(?:tools|toggle|head|body|note)(?![\w-])/);
 assert.match(editor,/\(rail\?\?document.body\).append\(toggle\)/);
 console.log('OK: yhteinen vasemman reunan työkalupalkki, erilliset editorin tyylit ja muokkauspainike palkissa.');
+
+const ks=baseline('kaakkois-suomi');
+const ksBase=calculate(ks);
+assert.equal(ksBase.revenue,15);
+assert.equal(ksBase.ebitda,1.75);
+assert.equal(ksBase.breakEven,32);
+const impacts=readFileSync(new URL('../karkihankkeet/kaakkois2050/vaikutukset.html',import.meta.url),'utf8');
+const stressCases=[...([30,40,50,60].map(units=>[units+' toimitusta',calculate({...ks,units}).ebitda])),['Yhdistelmästressi',calculate({...ks,units:40,price:ks.price*.9,cost:ks.cost*1.1}).ebitda]];
+const chartRows=[...impacts.matchAll(/<div class="stress-row"><span>([^<]+)<\/span><div class="stress-track" aria-hidden="true"><div class="stress-fill(?: loss)?" style="left:([\d.]+)%;width:([\d.]+)%"><\/div><\/div><strong>([^<]+)<\/strong><\/div>/g)];
+assert.equal(chartRows.length,stressCases.length);
+for(const [i,[label,value]] of stressCases.entries()){
+ const [,actualLabel,left,width,shown]=chartRows[i];
+ assert.equal(actualLabel,label);
+ assert.ok(Math.abs(Number(left)-(40+Math.min(0,value)*20))<1e-8);
+ assert.ok(Math.abs(Number(width)-Math.abs(value)*20)<1e-8);
+ assert.equal(shown,(value<0?'−':'+')+Math.abs(value).toFixed(2).replace('.',','));
+}
+console.log('OK: Kaakkois-Suomen vaikutussivun herkkyyskaavio vastaa yhteistä laskentamallia.');
