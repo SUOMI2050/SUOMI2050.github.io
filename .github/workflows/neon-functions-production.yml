@@ -88,7 +88,7 @@ jobs:
             if(r.rows[0].count!==1){console.error('Administrator must first have a verified production Auth account.');process.exitCode=1;}
             else {
               console.log('Verified production administrator: OK (identity withheld)');
-              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql','009-inline-editing.sql','010-jarvi-logistics.sql','011-jarvi-strategy.sql','012-jarvi-ownership.sql','013-jarvi-funding.sql','014-jarvi-research.sql','015-jarvi-production.sql','016-jarvi-skills.sql','017-jarvi-export.sql','018-jarvi-vitality.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+              for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql','009-inline-editing.sql','010-jarvi-logistics.sql','011-jarvi-strategy.sql','012-jarvi-ownership.sql','013-jarvi-funding.sql','014-jarvi-research.sql','015-jarvi-production.sql','016-jarvi-skills.sql','017-jarvi-export.sql','018-jarvi-vitality.sql','019-jarvi-impacts.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
               console.log('Private workspace schema migrations: OK');
             }
           } catch { console.error('Production administrator check or private schema migration failed'); process.exitCode=1; }
