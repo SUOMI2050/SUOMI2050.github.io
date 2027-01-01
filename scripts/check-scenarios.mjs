@@ -49,3 +49,14 @@ for(const [i,[label,value]] of stressCases.entries()){
  assert.equal(shown,(value<0?'−':'+')+Math.abs(value).toFixed(2).replace('.',','));
 }
 console.log('OK: Kaakkois-Suomen vaikutussivun herkkyyskaavio vastaa yhteistä laskentamallia.');
+
+const ksSections=['lahtotilanne','strategia','omistus','rahoitus','tuotanto','logistiikka','tutkimus','osaaminen','vienti','elinvoima','vaikutukset','toteutus'];
+for(const section of ksSections){
+ const page=readFileSync(new URL('../karkihankkeet/kaakkois2050/'+section+'.html',import.meta.url),'utf8');
+ const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
+ assert.ok(nav,section+' navigation');
+ const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+ assert.deepEqual(links.map(m=>m[1]),ksSections.map(s=>s+'.html'));
+ assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[section+'.html']);
+}
+console.log('OK: Kaakkois-Suomen kaikki 12 konseptisivua, yhtenäinen navigointi ja nykyisen osion merkintä.');
