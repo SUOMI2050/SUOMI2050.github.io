@@ -262,3 +262,22 @@ test('Järvi-Suomi implementation: preserve January scope and existing work',asy
  const published=await read();await pg.exec(migration);assert.deepEqual(await read(),published);
  await pg.close();
 });
+
+test('Järvi-Suomi baseline: expand original January draft and preserve existing work',async()=>{
+ const pg=new PGlite();
+ for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql'])await pg.exec(await readFile(new URL('../migrations/'+f,import.meta.url),'utf8'));
+ const migration=await readFile(new URL('../migrations/021-jarvi-baseline.sql',import.meta.url),'utf8');
+ const read=async()=>(await pg.query("SELECT fields,version,state,january,published_summary FROM suomi2050_private.preparation_sections WHERE id='JS-V01'")).rows[0];
+ const before=await read();assert.equal(before.state,'preparing');assert.equal(before.january,true);assert.equal(before.version,1);
+ await pg.exec(migration);const expanded=await read();
+ assert.equal(expanded.version,2);assert.equal(expanded.state,'preparing');assert.equal(expanded.january,true);assert.equal(expanded.published_summary,null);
+ assert.match(expanded.fields.questions,/5\. Paikkakuntakohtainen voimavarakortisto/);
+ assert.match(expanded.fields.sources,/lahtotilanne\.html/);
+ assert.match(expanded.fields.questions,/puuttuva tieto avoimeksi/);
+ await pg.exec(migration);assert.deepEqual(await read(),expanded);
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET version=1,state='preparing',fields=$1 WHERE id='JS-V01'",[{...before.fields,goal:'Osallistujan oma muutos'}]);
+ const edited=await read();await pg.exec(migration);assert.deepEqual(await read(),edited);
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET fields=$1,state='published',published_summary='Julkaistu sisältö',published_at=now() WHERE id='JS-V01'",[before.fields]);
+ const published=await read();await pg.exec(migration);assert.deepEqual(await read(),published);
+ await pg.close();
+});
