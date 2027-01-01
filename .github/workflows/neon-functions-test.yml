@@ -88,7 +88,7 @@ jobs:
           const client=new Client({connectionString:url.replace('sslmode=require','sslmode=verify-full'),connectionTimeoutMillis:15000});
           try {
             await client.connect();
-            for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql','009-inline-editing.sql','010-jarvi-logistics.sql','011-jarvi-strategy.sql','012-jarvi-ownership.sql','013-jarvi-funding.sql','014-jarvi-research.sql','015-jarvi-production.sql','016-jarvi-skills.sql','017-jarvi-export.sql','018-jarvi-vitality.sql','019-jarvi-impacts.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
+            for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql','006-funding-sources.sql','007-decision-documents.sql','008-editorial-workflow.sql','009-inline-editing.sql','010-jarvi-logistics.sql','011-jarvi-strategy.sql','012-jarvi-ownership.sql','013-jarvi-funding.sql','014-jarvi-research.sql','015-jarvi-production.sql','016-jarvi-skills.sql','017-jarvi-export.sql','018-jarvi-vitality.sql','019-jarvi-impacts.sql','020-jarvi-implementation.sql']) await client.query(readFileSync('backend/migrations/'+f,'utf8'));
             await client.query('BEGIN');
             await client.query("INSERT INTO suomi2050_private.members(user_id,email) VALUES ('ci-smoke','ci@example.invalid') ON CONFLICT DO NOTHING");
             const res=await client.query("SELECT role FROM suomi2050_private.members WHERE user_id='ci-smoke'");
