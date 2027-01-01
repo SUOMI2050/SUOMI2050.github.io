@@ -130,11 +130,16 @@ for(const [i,[label,value]] of psCases.entries()){
  assert.equal(shown,(value<0?'−':'+')+Math.abs(value).toFixed(2).replace('.',','));
 }
 console.log('OK: Pohjois-Suomen vaikutussivun herkkyyskaavio vastaa yhteistä laskentamallia.');
-for(const [page,file] of [[northIndex,'index.html'],[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html'],[northLogistics,'logistiikka.html'],[northResearch,'tutkimus.html'],[northSkills,'osaaminen.html'],[northExport,'vienti.html'],[northVitality,'elinvoima.html'],[northImpacts,'vaikutukset.html']]){
+const northImplementation=readFileSync(new URL('../karkihankkeet/pohjois2050/toteutus.html',import.meta.url),'utf8');
+assert.equal(projectFromPath('/karkihankkeet/pohjois2050/toteutus.html'),'pohjois-suomi');
+assert.match(northIndex,/href="toteutus.html"/);
+assert.match(northImplementation,/hidden data-auth-only/);
+assert.match(northImplementation,/P5 · Laajennusten seuranta/);
+for(const [page,file] of [[northIndex,'index.html'],[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html'],[northLogistics,'logistiikka.html'],[northResearch,'tutkimus.html'],[northSkills,'osaaminen.html'],[northExport,'vienti.html'],[northVitality,'elinvoima.html'],[northImpacts,'vaikutukset.html'],[northImplementation,'toteutus.html']]){
  const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
  assert.ok(nav);
  const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
- assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html','logistiikka.html','tutkimus.html','osaaminen.html','vienti.html','elinvoima.html','vaikutukset.html']);
+ assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html','logistiikka.html','tutkimus.html','osaaminen.html','vienti.html','elinvoima.html','vaikutukset.html','toteutus.html']);
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file]);
 }
-console.log('OK: Pohjois-Suomen yksitoista valmista osiota, navigointi ja laskentahanke.');
+console.log('OK: Pohjois-Suomen kaikki 12 konseptiosiota, navigointi ja laskentahanke.');
