@@ -68,3 +68,16 @@ assert.match(north,/hidden data-auth-only/);
 const northHome=readFileSync(new URL('../karkihankkeet/oulu-kemi.html',import.meta.url),'utf8');
 assert.match(northHome,/href="pohjois2050\/lahtotilanne.html"/);
 console.log('OK: Pohjois-Suomen konseptin lähtötilanne, hankelinkitys ja oikea laskentahanke.');
+
+const northStrategy=readFileSync(new URL('../karkihankkeet/pohjois2050/strategia.html',import.meta.url),'utf8');
+assert.equal(projectFromPath('/karkihankkeet/pohjois2050/strategia.html'),'pohjois-suomi');
+assert.match(northHome,/href="pohjois2050\/strategia.html"/);
+assert.match(northStrategy,/2031/);
+for(const [page,file] of [[north,'lahtotilanne.html'],[northStrategy,'strategia.html']]){
+ const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
+ assert.ok(nav);
+ const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
+ assert.deepEqual(links.map(m=>m[1]),['lahtotilanne.html','strategia.html']);
+ assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file]);
+}
+console.log('OK: Pohjois-Suomen strategia, kahden valmiin osion navigointi ja laskentahanke.');
