@@ -96,11 +96,16 @@ assert.equal(projectFromPath('/karkihankkeet/pohjois2050/tutkimus.html'),'pohjoi
 assert.match(northIndex,/href="tutkimus.html"/);
 assert.match(northResearch,/mittausepävarmuus/);
 assert.match(northResearch,/hidden data-auth-only/);
-for(const [page,file] of [[northIndex,'index.html'],[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html'],[northLogistics,'logistiikka.html'],[northResearch,'tutkimus.html']]){
+const northSkills=readFileSync(new URL('../karkihankkeet/pohjois2050/osaaminen.html',import.meta.url),'utf8');
+assert.equal(projectFromPath('/karkihankkeet/pohjois2050/osaaminen.html'),'pohjois-suomi');
+assert.match(northIndex,/href="osaaminen.html"/);
+assert.match(northSkills,/oppisopimus/);
+assert.match(northSkills,/hidden data-auth-only/);
+for(const [page,file] of [[northIndex,'index.html'],[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html'],[northLogistics,'logistiikka.html'],[northResearch,'tutkimus.html'],[northSkills,'osaaminen.html']]){
  const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
  assert.ok(nav);
  const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
- assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html','logistiikka.html','tutkimus.html']);
+ assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html','logistiikka.html','tutkimus.html','osaaminen.html']);
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file]);
 }
-console.log('OK: Pohjois-Suomen seitsemän valmista osiota, navigointi ja laskentahanke.');
+console.log('OK: Pohjois-Suomen kahdeksan valmista osiota, navigointi ja laskentahanke.');
