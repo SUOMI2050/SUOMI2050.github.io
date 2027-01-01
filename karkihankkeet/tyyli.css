@@ -1,6 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap");
 /* ==========================================================================
    Kärkihankkeet · Ratkaisukartasto
-   Editoriaalinen visuaalinen järjestelmä. Ei ulkoisia riippuvuuksia.
+   Editoriaalinen visuaalinen järjestelmä. Fontit (Fraunces, Inter) samat kuin etusivulla.
    Alueväri tulee <body style="--accent;--accent-ink">-muuttujista.
    ========================================================================== */
 :root{
@@ -12,7 +13,7 @@
   --accent:#2f6b58;--accent-ink:#235445;
   --obs:#225a80;--obs-bg:#e1edf5;--hyp:#7a4f12;--hyp-bg:#f6e9cf;--pro:#21573a;--pro-bg:#dfeee2;--sce:#4a4b52;--sce-bg:#e9e8ea;
   --neg:#9a3d1b;--pos:#1f6340;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
+  --serif:Fraunces,"Iowan Old Style",Palatino,Georgia,serif;
   --sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
   --r:14px;--r-s:9px;
   --shadow:0 1px 0 rgba(17,33,31,.04),0 1px 2px rgba(17,33,31,.05),0 12px 32px -18px rgba(17,33,31,.28);
@@ -39,8 +40,8 @@ img,svg{max-width:100%}
 .top{position:sticky;top:0;z-index:40;max-width:none;margin:0;padding:12px max(28px,calc((100vw - var(--w))/2 + 28px));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 .top.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -20px rgba(17,33,31,.4)}
 .brand{text-decoration:none;font-weight:800;letter-spacing:.16em;color:var(--ink);display:flex;align-items:center;gap:10px}
-.brand::before{content:"";width:22px;height:22px;border-radius:6px;background:conic-gradient(from 200deg,#bc7752,#598d71,#5590a7,#b69952,#846f9b,#bc7752);box-shadow:inset 0 0 0 5px var(--paper)}
-.brand span{font-size:.74rem;letter-spacing:.02em;color:var(--muted);font-weight:500}
+.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:#f2c46b;box-shadow:0 0 18px #f2c46b}
+.brand span{display:none}
 .top nav{display:flex;gap:4px;flex-wrap:wrap;font-size:.88rem}
 .top nav a{text-decoration:none;color:var(--ink-2);font-weight:600;padding:6px 12px;border-radius:999px}
 .top nav a:hover{background:var(--paper-2);color:var(--ink)}
@@ -580,3 +581,21 @@ footer a{color:var(--ink-2)}
 .ctx-table thead th{border-bottom:2px solid var(--ink)!important}
 @media(max-width:600px){.ctx-table{min-width:0}.ctx-table th,.ctx-table td{padding:9px 7px}.ctx-table thead th{font-size:.68rem;letter-spacing:.02em}.ctx-table thead small{font-size:.66rem}.ctx-table tbody th{font-size:.8rem}.ctx-table td{font-size:1rem}}
 .ctx-table td{white-space:nowrap}@media(max-width:600px){.ctx-table td{font-size:.95rem}.ctx-table tbody th{min-width:0;hyphens:auto}}
+
+/* ---------- yhtenäinen ilme etusivun kanssa (2027-01) ---------- */
+.top{background:color-mix(in srgb,var(--night) 92%,transparent);color:#f3efe6}
+.top .brand{color:#f3efe6;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.top nav a{color:rgba(243,239,230,.78)}
+.top nav a:hover{background:rgba(243,239,230,.1);color:#fff}
+.top nav a[aria-current=page]{background:rgba(243,239,230,.14);color:#fff}
+.top nav #auth-nav{border:1px solid rgba(243,239,230,.35);color:#fff;margin-left:6px}
+.top.scrolled{border-bottom-color:rgba(243,239,230,.08)}
+h1,h2,h3{font-weight:500;letter-spacing:-.012em}
+.vision{margin:14px 0 6px;padding:12px 14px;border-left:3px solid var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 7%,transparent);border-radius:0 10px 10px 0;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.vision b{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ci,var(--accent-ink));margin-bottom:4px;font-family:var(--sans)}
+.goal-more{margin-top:8px;border-top:1px solid var(--line)}
+.goal-more>summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;color:var(--accent-ink)}
+.goal-more>summary::-webkit-details-marker{display:none}
+.goal-more>summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;margin-right:10px;font-weight:500}
+.goal-more[open]>summary::before{content:"−"}
+@media print{.goal-more>summary{display:none}}
