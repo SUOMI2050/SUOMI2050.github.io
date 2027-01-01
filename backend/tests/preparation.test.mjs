@@ -568,3 +568,22 @@ test('Pohjois-Suomi strategy: expand original January draft and preserve existin
  const published=await read();await pg.exec(migration);assert.deepEqual(await read(),published);
  await pg.close();
 });
+
+test('Pohjois-Suomi ownership: seed only empty private draft; keep January focus and protect existing work',async()=>{
+ const pg=new PGlite();
+ for(const f of ['001-workspace.sql','002-collaboration.sql','003-project-polls.sql','004-roles-and-invitations.sql','005-preparation-sections.sql'])await pg.exec(await readFile(new URL('../migrations/'+f,import.meta.url),'utf8'));
+ const migration=await readFile(new URL('../migrations/036-pohjois-ownership.sql',import.meta.url),'utf8');
+ const read=async()=>(await pg.query("SELECT fields,version,state,january,published_summary FROM suomi2050_private.preparation_sections WHERE id='PS-V03'")).rows[0];
+ const before=await read();assert.equal(before.state,'open');assert.equal(before.january,false);assert.equal(before.version,1);
+ await pg.exec(migration);const expanded=await read();
+ assert.equal(expanded.version,2);assert.equal(expanded.state,'preparing');assert.equal(expanded.january,false);assert.equal(expanded.published_summary,null);
+ assert.match(expanded.fields.questions,/8\. Elinkaari ja irtautuminen/);
+ assert.match(expanded.fields.sources,/omistus\.html/);
+ assert.match(expanded.fields.basis,/ei valittu oikeudellinen rakenne/);
+ await pg.exec(migration);assert.deepEqual(await read(),expanded);
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET version=1,state='open',fields=$1 WHERE id='PS-V03'",[{...before.fields,goal:'Osallistujan oma muutos'}]);
+ const edited=await read();await pg.exec(migration);assert.deepEqual(await read(),edited);
+ await pg.query("UPDATE suomi2050_private.preparation_sections SET fields=$1,state='published',published_summary='Julkaistu sisältö',published_at=now() WHERE id='PS-V03'",[before.fields]);
+ const published=await read();await pg.exec(migration);assert.deepEqual(await read(),published);
+ await pg.close();
+});
