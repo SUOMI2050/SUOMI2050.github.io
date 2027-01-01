@@ -1,2 +1,8 @@
 # Äänestykset
-Yhdeksän kysymystä siirrettiin Neon-työtilaan 31.12.2026. Aiemmat GitHub-issuet 1–9 ja niiden reaktiot säilyvät erillisenä julkisena arkistona. GitHub- ja sähköpostitilejä ei yhdistetä. Vanhoja reaktioita ei lasketa mukaan uusiin tuloksiin. Kysymysten tunnukset säilyvät, Neonin äänet tallennetaan käyttäjäkohtaisesti ja vain hyväksytyt osallistujat voivat lukea ja äänestää.
+
+Yhdeksän kärkihankekysymystä on Neon-työtilassa (siirretty 31.12.2026). Aiemmat GitHub-issuet 1–9 ja niiden reaktiot säilyvät erillisenä julkisena arkistona. GitHub- ja sähköpostitilejä ei yhdistetä, eikä vanhoja reaktioita lasketa uusiin tuloksiin.
+
+- **Lukeminen:** `aanestys/index.html` näyttää kysymykset, toimenpiteet ja kustannukset kaikille ilman kirjautumista. Sivu muodostetaan tiedostosta `kysymykset.json`.
+- **Vastaaminen:** jokainen vahvistetulla sähköpostilla kirjautunut (`member`) voi äänestää ja keskustella. Hyväksyntää ei tarvita. Yksi kanta kysymystä ja käyttäjää kohden; kantaa voi muuttaa.
+- **Tulokset ja keskustelu** näkyvät kirjautuneille. Kommenteissa näytetään vain rooli, ei sähköpostiosoitetta.
+- **Tietosuoja:** ks. [tietosuojaseloste](../tietosuoja.html).

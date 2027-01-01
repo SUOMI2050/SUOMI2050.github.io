@@ -2,3 +2,6 @@
 :root{--accent:#846f9b;--accent-ink:#5b4772;--night:#30243c}
 .hero{background:#30243c}.hero .eyebrow{color:#e2d5ee}.hero figcaption{background:#30243ce8}.hero .btn:hover{background:#5b4772}
 .baseline-table thead th{background:#5b4772}.baseline-table tbody th,.metrics strong,.stepnav a{color:#5b4772}.bar-track i{background:#846f9b}.stepnav a[aria-current="page"]{background:#30243c;border-color:#30243c;color:white}.stepnav a:focus-visible{outline-color:#846f9b}
+
+/* Sisällysluettelo */
+.toc{list-style:none;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.toc li{margin:0}.toc a{display:block;height:100%;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;text-decoration:none;color:inherit}.toc a:hover,.toc a:focus-visible{border-color:currentColor}.toc small{display:block;font-weight:700;letter-spacing:.06em;opacity:.65}.toc b{display:block;margin:2px 0 6px;line-height:1.3}.toc span{display:block;font-size:.92em;line-height:1.45;opacity:.82}

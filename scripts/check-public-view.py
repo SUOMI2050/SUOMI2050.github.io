@@ -2,7 +2,9 @@
 
 Exception: one clearly marked invitation to sign in (data-public-join). It may
 say that signed-in visitors can vote and discuss, and it may only link to the
-sign-in page (tyotila/ without a fragment) - never to votes or forms directly.
+sign-in page (tyotila/) or the public question list (aanestys/), both without a
+fragment. aanestys/ shows the questions and costs to everyone; answering
+requires sign-in.
 """
 from html.parser import HTMLParser
 from pathlib import Path
@@ -25,10 +27,10 @@ class Page(HTMLParser):
         hidden=any(h for _,h,_ in self.stack) or "hidden" in d or tag in {"script","style","template"}
         join=any(j for _,_,j in self.stack) or "data-public-join" in d
         if join and not hidden and tag=="a":
-            assert re.fullmatch(r"(?:\.\./)*tyotila/",d.get("href","")), f"Public join may only link to sign-in {self.path}: {d.get('href')}"
+            assert re.fullmatch(r"(?:\.\./)*(?:tyotila|aanestys)/",d.get("href","")), f"Public join may only link to sign-in or the public question list {self.path}: {d.get('href')}"
         if "data-auth-only" in d:
             assert "hidden" in d, f"Must hide before session check: {self.path}"
-        if not hidden and tag=="a" and self.path.parent.name!="aanestys":
+        if not hidden and not join and tag=="a" and self.path.parent.name!="aanestys":
             href=d.get("href","")
             if (root/"karkihankkeet") in self.path.parents:
                 assert not re.search(r"(?:^|/)valmistelu/(?:karkihankkeet/[^\s]+)?$",href), f"Public workspace package link {self.path}: {href}"
@@ -48,6 +50,7 @@ class Page(HTMLParser):
 paths=[root/"index.html", *root.glob("karkihankkeet/**/*.html"), *root.glob("valmistelu/**/*.html"), *root.glob("aanestys/*.html"), *root.glob("kirjaudu/*.html"), *root.glob("kirjaudu-eu/*.html")]
 for p in paths:
     page=Page(p); source=p.read_text();page.feed(source)
+    if p.parent.name=="aanestys": continue  # the one intentional public question list
     for t in page.visible:
         assert not vote.search(t), f"Public voting text {p}: {t[:150]}"
         assert not prompt.search(t), f"Public participation prompt {p}: {t[:150]}"

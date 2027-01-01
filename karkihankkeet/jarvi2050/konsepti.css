@@ -11,3 +11,6 @@ body{background:var(--paper)}main{padding:0 0 64px}nav .wrap{min-height:64px}.wr
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0}.hero figure{height:auto;min-height:0;aspect-ratio:16/9}.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-block{grid-template-columns:1fr}.map-block img{max-height:400px}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.hero{border-radius:12px}.hero .hero-copy{padding:24px 20px}.concept-grid,.columns,.cells{grid-template-columns:1fr}.section{margin:36px 0}.flow{flex-direction:column}.flow li{flex:1 1 auto}.levels li{width:100%!important}nav .links{gap:10px}.hero .btn{width:100%;justify-content:center;margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Sisällysluettelo */
+.toc{list-style:none;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.toc li{margin:0}.toc a{display:block;height:100%;padding:16px 18px;border:1px solid rgba(127,127,127,.35);border-radius:12px;text-decoration:none;color:inherit}.toc a:hover,.toc a:focus-visible{border-color:currentColor}.toc small{display:block;font-weight:700;letter-spacing:.06em;opacity:.65}.toc b{display:block;margin:2px 0 6px;line-height:1.3}.toc span{display:block;font-size:.92em;line-height:1.45;opacity:.82}

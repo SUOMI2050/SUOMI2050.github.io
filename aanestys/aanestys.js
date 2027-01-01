@@ -1,1 +1,1 @@
-/* Retired public voting client. Old links now open the authenticated workspace. */
+/* Retired public voting client. Questions are rendered statically in index.html; answering opens the authenticated workspace. */

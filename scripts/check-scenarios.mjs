@@ -56,7 +56,7 @@ for(const section of ksSections){
  const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
  assert.ok(nav,section+' navigation');
  const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
- assert.deepEqual(links.map(m=>m[1]),ksSections.map(s=>s+'.html'));
+ assert.deepEqual(links.map(m=>m[1]),['index.html',...ksSections.map(s=>s+'.html')]);
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[section+'.html']);
 }
 console.log('OK: Kaakkois-Suomen kaikki 12 konseptisivua, yhtenäinen navigointi ja nykyisen osion merkintä.');
@@ -66,29 +66,31 @@ const north=readFileSync(new URL('../karkihankkeet/pohjois2050/lahtotilanne.html
 assert.match(north,/siirrettävä ja skaalautuva vedenkäsittelyjärjestelmä/);
 assert.match(north,/hidden data-auth-only/);
 const northHome=readFileSync(new URL('../karkihankkeet/oulu-kemi.html',import.meta.url),'utf8');
-assert.match(northHome,/href="pohjois2050\/lahtotilanne.html"/);
+assert.match(northHome,/href="pohjois2050\/"/);
+const northIndex=readFileSync(new URL('../karkihankkeet/pohjois2050/index.html',import.meta.url),'utf8');
+assert.match(northIndex,/href="lahtotilanne.html"/);
 console.log('OK: Pohjois-Suomen konseptin lähtötilanne, hankelinkitys ja oikea laskentahanke.');
 
 const northStrategy=readFileSync(new URL('../karkihankkeet/pohjois2050/strategia.html',import.meta.url),'utf8');
 assert.equal(projectFromPath('/karkihankkeet/pohjois2050/strategia.html'),'pohjois-suomi');
-assert.match(northHome,/href="pohjois2050\/strategia.html"/);
+assert.match(northIndex,/href="strategia.html"/);
 assert.match(northStrategy,/2031/);
 const northOwnership=readFileSync(new URL('../karkihankkeet/pohjois2050/omistus.html',import.meta.url),'utf8');
 assert.equal(projectFromPath('/karkihankkeet/pohjois2050/omistus.html'),'pohjois-suomi');
-assert.match(northHome,/href="pohjois2050\/omistus.html"/);
+assert.match(northIndex,/href="omistus.html"/);
 assert.match(northOwnership,/ei perustettu rahasto eikä sijoituskutsu/);
 const northFunding=readFileSync(new URL('../karkihankkeet/pohjois2050/rahoitus.html',import.meta.url),'utf8');
 assert.equal(projectFromPath('/karkihankkeet/pohjois2050/rahoitus.html'),'pohjois-suomi');
-assert.match(northHome,/href="pohjois2050\/rahoitus.html"/);
+assert.match(northIndex,/href="rahoitus.html"/);
 const northProduction=readFileSync(new URL('../karkihankkeet/pohjois2050/tuotanto.html',import.meta.url),'utf8');
 assert.equal(projectFromPath('/karkihankkeet/pohjois2050/tuotanto.html'),'pohjois-suomi');
-assert.match(northHome,/href="pohjois2050\/tuotanto.html"/);
+assert.match(northIndex,/href="tuotanto.html"/);
 assert.match(northProduction,/jäännösvirrat/);
 for(const [page,file] of [[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html']]){
  const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
  assert.ok(nav);
  const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
- assert.deepEqual(links.map(m=>m[1]),['lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html']);
+ assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html']);
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file]);
 }
 console.log('OK: Pohjois-Suomen viisi valmista osiota, navigointi ja laskentahanke.');
