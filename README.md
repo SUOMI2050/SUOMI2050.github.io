@@ -8,26 +8,38 @@ Tämä repositorio sisältää projektin julkisen sivuston: **[suomi2050.fi](htt
 
 1. **[Tutustu alueisiin](https://suomi2050.fi/karkihankkeet/alueet/)** – Kaakkois-, Järvi- ja Pohjois-Suomen maantiede, historia, väestö ja tuotanto.
 2. **[Lue kärkihankkeet](https://suomi2050.fi/karkihankkeet/)** – tavoitteet, kartat, laskurit ja näytön tasot.
-3. **[Ota kantaa](https://suomi2050.fi/aanestys/)** – yhdeksän kysymystä, kolme hanketta. Tulokset ovat avoimia.
+3. **[Kirjaudu valmistelutyötilaan](https://suomi2050.fi/tyotila/)** – sähköpostilla, ilman GitHub-tunnusta.
 
 Kaikki aineisto on luonnosta: toteutus- tai rahoituspäätöksiä ei ole tehty, eikä mainittuja toimijoita ole vahvistettu kumppaneiksi.
 
 SUOMI 2050 kokoaa kansalaisia, tutkijoita, yrittäjiä, järjestöjä ja julkisia toimijoita kehittämään ratkaisuja, jotka vahvistavat Suomen taloudellista, sosiaalista ja ekologista kestävyyttä. Taustalla on tutkimuskokonaisuus [Suomen rakennemuutokset 1850–2050](https://harrikayhko.fi/). [Kärkihankkeiden valmisteluaineisto](https://suomi2050.fi/karkihankkeet/) sisältää TTT:n lähtöaineiston, kartat, laskurit ja tavoitteet. Alkuperäinen ehdotusaineisto on arkistoitu [TTT:n muutoshistoriaan](https://github.com/tilastomuuttujat/TTT/tree/d0d75f1e65850b092b66116716a619b8f88b9160/karkihankkeet/). TTT rajautuu rakennemuutosten tutkimukseen.
 
+## Kärkihankkeiden ensisijaiset konseptit
+
+- [KAAKKO 2050](https://suomi2050.fi/karkihankkeet/kaakkois2050/) – Kaakkois-Suomi, modulaarinen lämmöntalteenotto.
+- [JÄRVI 2050](https://suomi2050.fi/karkihankkeet/jarvi2050/) – Järvi-Suomi, puurakenteinen yhteisöasuminen; Etelä-Savo on ehdotettu koealue.
+- [POHJOINEN 2050](https://suomi2050.fi/karkihankkeet/pohjois2050/) – Pohjois-Suomi, modulaarinen vedenkäsittely Oulu–Kemi-akselilla.
+
+Kukin konsepti sisältää 12 valmisteluosiota. Vanhemmat osoitteet ovat hankkeen tiivistelmä- tai tausta- ja laskelmasivuja; aluekuvaukset ovat maantieteellistä taustaa. Ks. [sivuhierarkia](karkihankkeet/README.md).
+
 ## Valmistelualusta 0.3
 
 - [Kärkihankkeiden aineisto](https://suomi2050.fi/karkihankkeet/) – ylläpito tässä repossa
 - [Valmistelupöytä](https://suomi2050.fi/valmistelu/)
-- [Perustamiskirjan luonnos 0.5](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.fi/valmistelu/perustamiskirja.html)
+- [Perustamiskirjan luonnos 0.6](perustamiskirja.md) – myös [verkkosivuna](https://suomi2050.fi/valmistelu/perustamiskirja.html)
 - [Kehityspolku](ROADMAP.md)
 - [Tutkimusohjelma](tutkimus/README.md)
 - [Osaamisverkosto](osallistujat/README.md)
 - [Osallistumisohje](CONTRIBUTING.md) ja [keskustelun periaatteet](CODE_OF_CONDUCT.md)
 - [Valmisteluloki](paatosloki/README.md)
 
-[Äänestys ja keskustelu](https://suomi2050.fi/aanestys/) toteutetaan GitHubin issue-reaktioilla, ks. [laskentasäännöt](aanestys/README.md). Tulokset avoimia, osallistuminen vaatii GitHub-tunnuksen. TTT:n aiempia vastauksia ei yhdistetä.
+Äänestys, keskustelu ja tulokset ovat [Neon-valmistelutyötilassa](https://suomi2050.fi/tyotila/#polls) sähköpostikirjautumisen jälkeen. [Äänestysohje](aanestys/README.md) kuvaa nykyiset säännöt. Vanhoja GitHub-reaktioita tai TTT:n Google Sheets -vastauksia ei lasketa mukaan. GitHub on lähdekoodin ja julkaisuversioiden ylläpitopaikka.
 
 Sivuston työpakettinäkymät sekä perustamiskirjan, kehityspolun ja keskustelun periaatteiden HTML-sivut generoidaan Markdown- ja JSON-lähteistä komennolla `node scripts/generate-workspace.mjs`. Tarkistukset: `python3 scripts/check-workspace.py` ja `node scripts/check-calculators.cjs`.
+
+## Julkaisupaketit
+
+GitHub Pages julkaisee työtilan osoitteessa https://suomi2050.fi/tyotila/. Paketti `tyotila/workspace.js` rakennetaan lähteestä `backend/neon-ui/workspace-src.mjs`: aja `npm run build --prefix backend` ja kopioi `backend/neon-ui/workspace.js` tiedostoksi `tyotila/workspace.js`. Backendin kaksi generoituvaa pakettia jätetään versionhallinnan ulkopuolelle; vanhat käyttämättömät Pages-paketit on poistettu. `npm run build` tarkistaa julkaisupaketin vastaavuuden lähdekoodiin.
 
 ## Lisenssit
 

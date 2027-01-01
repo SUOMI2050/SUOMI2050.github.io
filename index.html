@@ -18,262 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d201e'/%3E%3Cpath d='M14 40c10-14 26-14 36 0' stroke='%239fd1b5' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='5' fill='%23f2c36b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--night:#0d201e;--deep:#15302c;--ink:#f3efe6;--muted:#b5c6bf;--line:rgba(243,239,230,.12);--aurora:#9fd1b5;--aurora2:#78acc2;--sun:#f2c36b;--paper:#f5f2ea;--paper-ink:#11211f;--paper-muted:#5a6b69}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--night);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.wrap{width:min(1180px,100% - 48px);margin:0 auto}
-.serif{font-family:Fraunces,Georgia,serif}
-.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--aurora);display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(13,32,30,.78);backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{font-weight:700;letter-spacing:.14em;font-size:.95rem;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 18px var(--sun)}
-.navlinks{display:flex;gap:28px;font-size:.9rem;color:var(--muted)}
-.navlinks a{text-decoration:none;transition:color .2s}.navlinks a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;text-decoration:none;padding:14px 26px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--aurora);color:var(--night);box-shadow:0 10px 40px -10px var(--aurora)}
-.btn-ghost{border:1px solid rgba(243,239,230,.28);color:var(--ink)}
-.btn-ghost:hover{background:rgba(243,239,230,.06)}
-.btn svg{width:18px;height:18px}
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-#field{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--night));pointer-events:none}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
-.g1{width:620px;height:620px;background:radial-gradient(#2f6b58,transparent 70%);top:-160px;right:-120px;animation:drift 18s ease-in-out infinite alternate}
-.g2{width:520px;height:520px;background:radial-gradient(#2b5a50,transparent 70%);bottom:-200px;left:-160px;animation:drift 22s ease-in-out infinite alternate-reverse}
-@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
-.hero-inner{position:relative;z-index:2;padding:120px 0 80px}
-.hero h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(3.6rem,11vw,9.5rem);line-height:.92;letter-spacing:-.03em;margin:26px 0 0}
-.hero h1 b{font-weight:700;background:linear-gradient(100deg,var(--aurora),var(--aurora2) 55%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lede{font-size:clamp(1.15rem,2vw,1.45rem);max-width:640px;color:#dbe6e1;margin:30px 0 40px}
-.hero .lede strong{color:var(--ink);font-weight:600}
-.ctas{display:flex;flex-wrap:wrap;gap:14px}
-.yearbar{margin-top:72px;display:flex;align-items:center;gap:18px;max-width:640px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem}
-.yearbar .track{flex:1;height:2px;background:var(--line);position:relative;border-radius:2px}
-.yearbar .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--aurora2),var(--aurora));border-radius:2px}
-.yearbar .dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(242,195,107,.18),0 0 24px var(--sun);left:0}
-#year{font-family:Fraunces,serif;font-size:1.6rem;color:var(--ink);min-width:3.2ch}
-.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:1.5px solid rgba(243,239,230,.35);border-radius:14px}
-.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:cue 1.8s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-/* sections */
-section{position:relative;padding:130px 0}
-h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;margin:18px 0 22px;max-width:16ch}
-.intro{font-size:1.15rem;color:var(--muted);max-width:620px}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-/* quote */
-.quote{background:var(--paper);color:var(--paper-ink);overflow:hidden}
-.quote .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:center}
-.quote .big-year{font-family:Fraunces,serif;font-weight:700;font-size:clamp(7rem,17vw,15rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #b9b1a0}
-.quote .big-year span{display:block;font-size:.2em;letter-spacing:.08em;-webkit-text-stroke:0;color:var(--paper-muted);font-family:Inter,sans-serif;font-weight:600;margin-top:22px;text-transform:uppercase}
-.quote blockquote{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
-.quote blockquote em{font-style:italic;color:#2f6b58}
-.quote cite{display:block;font-style:normal;font-size:.95rem;color:var(--paper-muted);margin:22px 0 34px}
-.quote p{font-size:1.1rem;color:#2c3d3b;max-width:560px}
-.quote .eyebrow{color:#2f6b58}
-/* strategies */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
-.card{position:relative;padding:40px 34px 38px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));overflow:hidden;transition:transform .35s,border-color .35s}
-.card:hover{transform:translateY(-6px);border-color:rgba(159,209,181,.4)}
-.card .num{font-family:Fraunces,serif;font-size:4.2rem;font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(159,209,181,.55)}
-.card h3{font-size:1.3rem;font-weight:600;margin:26px 0 12px;line-height:1.3}
-.card p{color:var(--muted);font-size:.98rem}
-.card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.card .tags span{font-size:.75rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:#cad8d1}
-.card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(rgba(159,209,181,.16),transparent 70%)}
-.joined{margin-top:34px;color:var(--muted);font-size:1.02rem;max-width:720px;padding-left:20px;border-left:2px solid var(--aurora)}
-/* atlas map */
-.atlas{background:linear-gradient(180deg,var(--night),var(--deep) 45%,var(--night));overflow:hidden}
-.atlas-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
-.atlas h2{max-width:12ch}
-.panel{margin-top:34px;min-height:390px}
-.vcount{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.vcount b{color:var(--aurora);font-weight:700}
-.panel h3{font-weight:500;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.15;letter-spacing:-.01em;margin:14px 0 14px}
-.panel>p{color:var(--muted);font-size:1.06rem;max-width:520px}
-.panel>p.src{font-size:.78rem;color:#8a9d94;margin-top:18px}
-.panel .fade{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 24px}
-.kpi{padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);min-width:140px}
-.kpi b{display:block;font-family:Fraunces,serif;font-size:1.9rem;font-weight:500;line-height:1.1}
-.kpi span{font-size:.8rem;color:var(--muted)}
-.kpi.hi b{color:var(--hi,var(--aurora))}.kpi.lo b{color:var(--lo,var(--ink))}
-.legend{max-width:360px}
-.legend .bar{height:8px;border-radius:99px}
-.legend .ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px}
-.src{font-size:.78rem;color:#8a9d94;margin-top:18px}
-.src a{color:var(--muted)}
-.atlas-map{display:flex;flex-direction:column;align-items:center}
-.fin{position:relative;width:100%;max-width:440px}
-.fin svg{width:100%;height:auto;display:block;overflow:visible}
-.fin .mk{fill:#1b3833;stroke:#0d201e;stroke-width:.9;stroke-linejoin:round;transition:fill .9s ease,opacity .5s;cursor:pointer}
-.fin .mk:hover,.fin .mk.hov{stroke:var(--ink);stroke-width:1.4}
-.fin .pins{opacity:0;transition:opacity .6s;pointer-events:none}
-.fin.show-pins .pins{opacity:1}
-.fin .pn .core{fill:var(--aurora)}.fin .pn .halo{fill:none;stroke:var(--aurora);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
-.fin .pn.sun .core{fill:var(--sun)}.fin .pn.sun .halo{stroke:var(--sun)}
-.fin .pn .link{stroke:var(--sun);stroke-width:1.4;stroke-dasharray:3 4;fill:none}
-.fin .pn text{font:600 11.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#0d201e;stroke-width:3px}
-@keyframes pulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.4);opacity:0}}
-.tip{position:absolute;pointer-events:none;background:rgba(13,32,30,.94);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.82rem;white-space:nowrap;transform:translate(-50%,-115%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.tip b{display:block;font-size:.95rem}
-.dots{display:flex;gap:10px;margin-top:30px}
-.dots button{appearance:none;border:0;background:rgba(243,239,230,.18);width:10px;height:10px;border-radius:99px;cursor:pointer;padding:0;overflow:hidden;position:relative;transition:width .4s,background .3s}
-.dots button:hover{background:rgba(243,239,230,.35)}
-.dots button[aria-selected="true"]{width:46px;background:rgba(243,239,230,.18)}
-.dots button i{position:absolute;inset:0;width:0;background:var(--aurora);border-radius:inherit}
-.dots button[aria-selected="true"] i{animation:prog var(--dur,8s) linear forwards}
-.dots.paused button i{animation-play-state:paused}
-.dots button:focus-visible{outline:2px solid var(--aurora);outline-offset:3px}
-@keyframes prog{to{width:100%}}
-/* regions */
-.regions{background:linear-gradient(180deg,var(--night),var(--deep) 30%,var(--deep) 70%,var(--night))}
-.region-grid{margin-top:56px}
-.region-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.region-list .note{grid-column:1/-1}
-.region{display:grid;grid-template-columns:1fr;align-content:start;gap:22px;padding:32px 30px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);transition:background .3s,border-color .3s,transform .3s;cursor:default}
-.region.on,.region:hover{background:rgba(159,209,181,.07);border-color:rgba(159,209,181,.45);transform:translateY(-6px)}
-.region .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(159,209,181,.1);color:var(--aurora)}
-.region .ic svg{width:28px;height:28px}
-.region small{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aurora);font-weight:600}
-.region h3{font-size:1.28rem;margin:4px 0 8px;font-weight:600}
-.region p{color:var(--muted);font-size:.97rem}
-.note{margin-top:22px;font-size:.88rem;color:var(--muted)}
-.note a{color:var(--aurora)}
-/* path: ideasta vaikutukseen */
-.path{margin-top:64px;display:grid;grid-template-columns:5fr auto 3fr;gap:0;align-items:stretch}
-.phase{border-radius:22px;padding:30px 30px 26px;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
-.path.in .phase{opacity:1;transform:none}.path.in .p2{transition-delay:.5s}
-.p1{background:linear-gradient(160deg,#1c4238,#143029);border:1px solid rgba(159,209,181,.35)}
-.p2{background:rgba(242,195,107,.06);border:1.5px dashed rgba(242,195,107,.55)}
-.ph-head{padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
-.ph-head b{display:block;font-size:1.12rem;font-weight:600}
-.ph-head span{font-size:.88rem;color:var(--muted)}
-.p2 .ph-head b{color:var(--sun)}
-.phase ol{list-style:none;display:grid;gap:16px}
-.phase li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center}
-.phase li i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.05rem;border:1.5px solid var(--aurora);color:var(--aurora)}
-.p2 li i{border:1.5px dashed var(--sun);color:var(--sun)}
-.phase li b{display:block;font-size:1rem;font-weight:600;line-height:1.3}
-.phase li span{font-size:.86rem;color:var(--muted);line-height:1.4;display:block}
-.gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:180px;padding:0 14px;text-align:center;color:var(--ink)}
-.gate svg{width:30px;height:30px;color:var(--sun)}
-.gate b{font-size:.86rem;font-weight:600;line-height:1.35;text-wrap:balance}
-/* principles */
-.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:64px}
-.pr{background:var(--night);padding:40px 38px;display:grid;grid-template-columns:44px 1fr;gap:20px;transition:background .3s}
-.pr:hover{background:#122a26}
-.pr svg{width:32px;height:32px;color:var(--sun)}
-.pr h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
-.pr p{color:var(--muted);font-size:.96rem}
-/* join */
-.join{text-align:center;padding:150px 0 140px;overflow:hidden}
-.join::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(rgba(159,209,181,.14),transparent 60%);pointer-events:none}
-.join h2{margin:18px auto 22px;max-width:18ch}
-.join .eyebrow{justify-content:center}.join .eyebrow::after{content:"";width:32px;height:1px;background:currentColor}
-.join .intro{margin:0 auto 44px}
-.join .ctas{justify-content:center}
-.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:70px auto 0;max-width:980px;text-align:left}
-.way{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-.way b{display:block;font-size:1rem;margin-bottom:6px}
-.way span{font-size:.88rem;color:var(--muted)}
-a.way{display:block;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}a.way:hover{border-color:rgba(159,209,181,.5);background:rgba(159,209,181,.06);transform:translateY(-2px)}a.way:focus-visible{outline:2px solid var(--sun);outline-offset:3px}.way small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin-bottom:8px;font-weight:600}
-/* footer */
-footer{border-top:1px solid var(--line);padding:50px 0 60px;font-size:.88rem;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
-footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-footer a:hover{border-color:var(--aurora)}
-footer .lic{max-width:520px}
-@media (max-width:980px){
-  .navlinks{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem}.navlinks a:not([data-auth-only]){display:none}
-  .quote .wrap,.atlas-grid{grid-template-columns:1fr;gap:40px}
-  .region-list{grid-template-columns:1fr}
-  .atlas-grid{gap:0}.atlas-text{display:contents}.atlas-map{order:1;margin-top:10px}.panel{order:2;min-height:0;margin-top:34px}.fin{max-width:290px}.dots{margin-top:22px}
-  .cards{grid-template-columns:1fr}
-  .path{grid-template-columns:1fr}.gate{width:auto;padding:22px 0}.gate svg{transform:rotate(90deg)}.phase{padding:24px 22px}
-  .principles{grid-template-columns:1fr}
-  .ways{grid-template-columns:1fr 1fr}
-  section{padding:96px 0}
-}
-@media (max-width:560px){.ways{grid-template-columns:1fr}.pr{padding:30px 24px}.region{padding:22px;grid-template-columns:44px 1fr;gap:16px}.region .ic{width:44px;height:44px}.hero-inner{padding-top:100px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* aikakaari 1850-2050 */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.arc{position:relative;padding:26px 26px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(21,48,44,.72),rgba(13,32,30,.45));backdrop-filter:blur(6px);box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
-.arc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:96px}
-.arc-era{min-width:0}
-.arc-era b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
-.arc-era span{display:block;margin-top:10px;font-size:1.02rem;font-weight:600;color:#dbe6e1;min-height:1.6em;transition:opacity .35s}
-.arc-era span.out{opacity:0}
-.arc-era b.future{background:linear-gradient(100deg,var(--aurora),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
-.arc-replay{flex:none;background:none;border:1px solid rgba(243,239,230,.22);color:var(--muted);font:inherit;font-size:.8rem;border-radius:999px;padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,color .2s,border-color .2s}
-.arc-replay.on{opacity:1;pointer-events:auto}.arc-replay:hover{color:var(--ink);border-color:rgba(243,239,230,.5)}
-.arc svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
-.arc .ax{font:500 11px Inter,sans-serif;fill:#7f9389;font-variant-numeric:tabular-nums}
-.arc .node{fill:#15302c;stroke:#61786e;stroke-width:1.5;transition:fill .4s,stroke .4s}
-.arc .node.on{fill:var(--aurora);stroke:var(--aurora)}
-.arc-note{margin-top:10px;font-size:.74rem;color:#7f9389}
-.arc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.78rem;color:var(--muted);opacity:0;transition:opacity .6s}
-.arc-legend.on{opacity:1}
-.arc-legend i{display:inline-block;width:18px;height:0;border-top:2px dashed currentColor;vertical-align:middle;margin-right:7px}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:0}.arc{margin-top:52px;max-width:640px}}
-@media (max-width:560px){.arc{padding:20px 18px 14px;border-radius:18px}.arc-head{min-height:84px}.arc .ax{font-size:19px}.hero-inner{padding-bottom:120px}}
-
-/* SUOMI 2050 · TTT-paletti: vaaleat paperiosiot */
-.light{background:var(--paper);color:var(--paper-ink);--ink:#11211f;--muted:#5a6b69;--line:#ddd6c6;--aurora:#2f6b58;--sun:#9a6a1f}
-.light+.light,.brief+.quote{border-top:1px solid #e6e0d2}
-.light .card,.light .way,.light .brief-grid>div,.light .steps a{background:#fffdf8;border-color:#ddd6c6;box-shadow:0 1px 2px rgba(17,33,31,.05),0 12px 32px -18px rgba(17,33,31,.28)}
-.light .card::after{display:none}
-.light .card .num{-webkit-text-stroke:1px rgba(47,107,88,.6)}
-.light .card .tags span{color:#2c3d3b;background:#f5f2ea}
-.light .card:hover,.light a.way:hover{border-color:#9fbfae}
-.light .pr{background:#fffdf8}.light .pr:hover{background:#fbf7ee}
-.light .principles{background:#ddd6c6;border-color:#ddd6c6}
-.light .btn-primary{background:#2f6b58;color:#fff;box-shadow:0 12px 30px -14px #2f6b58}
-.light .btn-ghost{border-color:#b9c7bf;color:#11211f;background:#fffdf8}
-.light .join::before,.join.light::before{background:radial-gradient(rgba(47,107,88,.08),transparent 60%)}
-.light a.way{color:#11211f}
-.light .note a{color:#235445}
-.brief{padding:110px 0 100px}
-.brief h2{max-width:none}
-.brief-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-.brief-grid>div{padding:26px 26px 22px;border:1px solid var(--line);border-radius:16px}
-.brief-grid b{display:block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#2f6b58;margin-bottom:10px}
-.brief-grid p{color:#2c3d3b;font-size:1.02rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:22px 20px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0;padding-left:0}
-.stats dt{font-size:.82rem;color:#5a6b69}
-.stats dd{margin:0;font-family:Fraunces,serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:500;line-height:1.1;color:#11211f;font-variant-numeric:tabular-nums}
-.stats small{font-size:.78rem;color:#9a6a1f;font-weight:600}
-.start-h{margin:54px 0 16px;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:#5a6b69}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.steps a{display:grid;grid-template-columns:46px 1fr;column-gap:16px;align-items:start;height:100%;padding:22px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:transform .2s,border-color .2s}
-.steps a:hover{transform:translateY(-3px);border-color:#2f6b58}
-.steps a:focus-visible{outline:3px solid #c98a2b;outline-offset:3px}
-.steps i{grid-row:span 2;font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#2f6b58;color:#fff;font-family:Fraunces,serif;font-size:1.2rem}
-.steps b{font-size:1.08rem;color:#11211f}.steps b::after{content:" →";color:#2f6b58}
-.steps span{font-size:.92rem;color:#5a6b69;line-height:1.45;margin-top:4px}
-.region{border-top:4px solid var(--rc,var(--aurora))}
-.region .ic{background:color-mix(in srgb,var(--rc,#9fd1b5) 30%,transparent);color:#f3efe6}
-.region small{color:color-mix(in srgb,var(--rc,#9fd1b5) 45%,#fff)}
-.region.on,.region:hover{border-color:color-mix(in srgb,var(--rc,#9fd1b5) 70%,#fff);border-top-color:var(--rc)}
-.region a{color:#f3efe6;text-decoration-color:rgba(243,239,230,.4)}
-footer{background:#0d201e}
-@media (max-width:980px){.brief-grid,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.brief{padding:84px 0}}
-.pr-line{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 22px}.pr-line li{border:1px solid rgba(17,33,31,.18);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;color:#2b3a37;background:#fffdf8}.more-link{font-weight:650;color:#235445;text-underline-offset:.2em}
-</style>
+<link rel="stylesheet" href="etusivu.css">
 <style>[hidden]{display:none!important}
 .region .vision{margin:12px 0 4px;padding:12px 14px;border-left:3px solid var(--rc,#9fd1b5);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0;font-size:.92rem;line-height:1.5;color:inherit;opacity:.92}
 .region .vision b{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--rc,#9fd1b5);filter:brightness(1.5)}
@@ -298,8 +43,8 @@ footer{background:#0d201e}
   <div class="wrap hero-inner">
     <div class="hero-grid"><div>
     <div class="eyebrow reveal">Avoin kansalais-, tutkimus- ja uudistumisprojekti</div>
-    <h1 class="reveal d1">Suomi<br><b>2050</b></h1>
-    <p class="lede reveal d2">Suomen seuraava vaurastumisen vaihe voi löytyä samoista voimavaroista, joiden varaan aiemmat sukupolvet rakensivat tämän maan. <strong>Rakennetaan tulevaisuutta yhdessä.</strong></p>
+    <h1 data-edit="efcqsw2h" class="reveal d1">Suomi<br><b>2050</b></h1>
+    <p data-edit="ekzyghdm" class="lede reveal d2">Suomen seuraava vaurastumisen vaihe voi löytyä samoista voimavaroista, joiden varaan aiemmat sukupolvet rakensivat tämän maan. <strong>Rakennetaan tulevaisuutta yhdessä.</strong></p>
     <div class="ctas reveal d3">
       <a class="btn btn-primary" href="karkihankkeet/">Tutustu kärkihankkeisiin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="#lyhyesti">Mistä on kyse?</a>
@@ -322,7 +67,7 @@ footer{background:#0d201e}
 <section class="light brief" id="lyhyesti">
   <div class="wrap">
     <div class="eyebrow reveal">Lyhyesti</div>
-    <h2 class="reveal d1">Mikä SUOMI 2050 on?</h2>
+    <h2 data-edit="etjwpkaj" class="reveal d1">Mikä SUOMI 2050 on?</h2>
     <div class="brief-grid">
       <div class="reveal"><b>Mitä</b><p data-edit="em42ubmk">Avoin valmistelualusta, jolla kansalaiset, tutkijat, yrittäjät, järjestöt ja julkiset toimijat kehittävät ehdotuksia alueiden uudeksi vaurastumiseksi. Pohjana on tutkimus Suomen rakennemuutoksista 1850–2050.</p></div>
       <div class="reveal d1"><b>Missä ollaan nyt</b><p data-edit="eio823l0">Valmisteluvaihe. Ehdotukset ovat luonnoksia: toteutus- tai rahoituspäätöksiä ei ole tehty, eikä mainittuja toimijoita ole vahvistettu kumppaneiksi.</p></div>
@@ -334,7 +79,7 @@ footer{background:#0d201e}
       <div><dt>Arviointi</dt><dd>2031</dd><small>jatketaan, muutetaan tai lopetetaan</small></div>
       <div><dt>Tavoite 2035</dt><dd>1 000</dd><small>uutta suoraa työpaikkaa</small></div>
     </dl>
-    <h3 class="start-h reveal">Aloita tästä</h3>
+    <h3 data-edit="ecxcjeeo" class="start-h reveal">Aloita tästä</h3>
     <ol class="steps">
       <li class="reveal"><a href="karkihankkeet/alueet/"><i>1</i><b>Tutustu alueisiin</b><span>Kaakkois-, Järvi- ja Pohjois-Suomen maantiede, historia, väestö ja tuotanto.</span></a></li>
       <li class="reveal d1"><a href="karkihankkeet/"><i>2</i><b>Lue kärkihankkeet</b><span>Tavoitteet, kartat ja laskurit. Jokaisessa kohdassa kerrotaan, mikä on mitattua tietoa ja mikä ehdotusta.</span></a></li>
@@ -350,7 +95,7 @@ footer{background:#0d201e}
       <div class="eyebrow reveal">Taustalla</div>
       <blockquote class="reveal d1" style="margin-top:22px">Onko maallamme <em>malttia vaurastua?</em></blockquote>
       <cite class="reveal d1">Urho Kekkonen, 1952</cite>
-      <p class="reveal d2">Yli seitsemän vuosikymmentä myöhemmin kysymys on jälleen ajankohtainen. Monilla alueilla on osaamista, luonnonvaroja, tuotantotiloja ja infrastruktuuria, joiden käyttöastetta voidaan nostaa. Samaan aikaan kasvukeskuksiin rakennetaan kaikkea uutta. SUOMI 2050:n pyrkimyksenä on selvittää, millä edellytyksillä jo olemassa olevat voimavarat voivat tuottaa uutta toimintaa.</p>
+      <p data-edit="eniszbls" class="reveal d2">Yli seitsemän vuosikymmentä myöhemmin kysymys on jälleen ajankohtainen. Monilla alueilla on osaamista, luonnonvaroja, tuotantotiloja ja infrastruktuuria, joiden käyttöastetta voidaan nostaa. Samaan aikaan kasvukeskuksiin rakennetaan kaikkea uutta. SUOMI 2050:n pyrkimyksenä on selvittää, millä edellytyksillä jo olemassa olevat voimavarat voivat tuottaa uutta toimintaa.</p>
     </div>
   </div>
 </section>
@@ -359,7 +104,7 @@ footer{background:#0d201e}
   <div class="wrap atlas-grid">
     <div class="atlas-text">
       <div class="eyebrow reveal">Suomi kartalla</div>
-      <h2 class="reveal d1">Sama maa, eri suunnat.</h2>
+      <h2 data-edit="enkpqihp" class="reveal d1">Sama maa, eri suunnat.</h2>
       <div class="panel reveal d2" aria-live="polite">
         <div class="vcount"><b id="vNum">01</b> / 05 · <span id="vTag">Väestö</span></div>
         <h3 id="vTitle" class="serif">Väestö keskittyy</h3>
@@ -389,14 +134,14 @@ footer{background:#0d201e}
 <section class="regions" id="alueet">
   <div class="wrap">
     <div class="eyebrow reveal">Ensimmäiset kärkihankkeet</div>
-    <h2 class="reveal d1">Kolme aluetta, kolme vahvuutta.</h2>
-    <p class="intro reveal d2">Tutustu ensin alueiden maantieteeseen, historiaan, väestöön ja tuotantoon. Sen jälkeen voit arvioida, miten olemassa olevat vahvuudet voitaisiin yhdistää tulevaisuuden tarpeisiin. <a href="karkihankkeet/alueet/">Avaa alueiden taustoitus →</a></p>
+    <h2 data-edit="efplun8j" class="reveal d1">Kolme aluetta, kolme vahvuutta.</h2>
+    <p data-edit="easqscbc" class="intro reveal d2">Tutustu ensin alueiden maantieteeseen, historiaan, väestöön ja tuotantoon. Sen jälkeen voit arvioida, miten olemassa olevat vahvuudet voitaisiin yhdistää tulevaisuuden tarpeisiin. <a href="karkihankkeet/alueet/">Avaa alueiden taustoitus →</a></p>
     <div class="region-grid">
       <div class="region-list">
-        <div class="region reveal" data-r="ks" style="--rc:#a45d37"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><small>Kaakkois-Suomi</small><h3 data-edit="e4shups2">Energia- ja datakeskusteknologian verkosto</h3><p data-edit="egjwarrt">Energia- ja datakeskusteknologian tuotantoa, hukkalämmön hyötykäyttöä ja teollisia työpaikkoja, joissa myös puolisolle löytyy työtä.</p><p data-edit="el2qgoge" class="vision"><b>Tavoitekuva 2035</b> Kotkalainen insinööripari löytää molemmille työn samalta alueelta, eikä kummankaan tarvitse muuttaa pääkaupunkiseudulle.</p><p><a href="karkihankkeet/alueet/kaakkois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/etela-kymenlaakso.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-kymenlaakso">Ota kantaa →</a></span></span></p></div></div>
-        <div class="region reveal d1" data-r="js" style="--rc:#37765b"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 9h-4l5 7H4l5-7H5z"/><path d="M12 18v4"/></svg></div><div><small>Järvi-Suomi</small><h3 data-edit="exhmpn3l">Puurakentamisen keidas</h3><p data-edit="edwqnwyz">Teollista puurakentamista vientiin entisillä tehdasalueilla ja monisukupolvista yhteisöasumista Etelä-Savossa. Järvimatkailu, vesiliikenne ja laivanrakennus valmistellaan omina kokonaisuuksinaan.</p><p data-edit="eb47vi9t" class="vision"><b>Tavoitekuva 2035</b> Savonlinnalainen perhe asuu kohtuuhintaisessa puukorttelissa, jonka rakennusosat on valmistettu lähiseudun entisellä tehdasalueella.</p><p><a href="karkihankkeet/alueet/jarvi-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/jarvi2050/">Tutustu JÄRVI 2050 -konseptiin →</a> · <a href="karkihankkeet/etela-savo.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-savo">Ota kantaa →</a></span></span></p></div></div>
-        <div class="region reveal d2" data-r="ps" style="--rc:#755b9a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.2 3.6 6 7.2 6 10.8a6 6 0 01-12 0c0-3.6 2.8-7.2 6-10.8z"/><path d="M9 14a3 3 0 003 3"/></svg></div><div><small>Pohjois-Suomi</small><h3 data-edit="emm8qxjy">Ympäristö- ja infrastruktuuriteknologian keskus</h3><p data-edit="ey67cast">Oulun tutkimusosaaminen ja Kemin teollinen tuotanto yhdessä: vientikelpoisia vesi-, energia- ja kiertotalousratkaisuja maailmalle.</p><p data-edit="edarolvf" class="vision"><b>Tavoitekuva 2035</b> Kemissä kootaan Oulussa suunniteltuja vedenpuhdistamoja, ja ne lähtevät Perämeren satamista maailmalle.</p><p><a href="karkihankkeet/alueet/pohjois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/oulu-kemi.html">Lue hanke →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#oulu-kemi">Ota kantaa →</a></span></span></p></div></div>
-        <p class="note reveal">Tavoitteet, kustannukset, kartat ja laskurit: <a href="karkihankkeet/">Avaa kärkihankekokonaisuus</a></p>
+        <div class="region reveal" data-r="ks" style="--rc:#a45d37"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><small>Kaakkois-Suomi</small><h3 data-edit="e4shups2">KAAKKO 2050</h3><p data-edit="egjwarrt">Modulaarinen teollinen lämmöntalteenotto, kotimainen asiakaspilotti ja vienti.</p><p data-edit="el2qgoge" class="vision"><b>Tavoitekuva 2035</b> Kotkalainen insinööripari löytää molemmille työn samalta alueelta, eikä kummankaan tarvitse muuttaa pääkaupunkiseudulle.</p><p><a href="karkihankkeet/alueet/kaakkois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/kaakkois2050/">Avaa konsepti →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-kymenlaakso">Ota kantaa →</a></span></span></p></div></div>
+        <div class="region reveal d1" data-r="js" style="--rc:#37765b"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 9h-4l5 7H4l5-7H5z"/><path d="M12 18v4"/></svg></div><div><small>Järvi-Suomi</small><h3 data-edit="exhmpn3l">JÄRVI 2050</h3><p data-edit="edwqnwyz">Puurakenteinen monisukupolvinen yhteisöasuminen Etelä-Savossa. Tuotanto, kanavapari ja Euroopan markkinat tukevat vientiä; matkailu on mahdollinen jatkohyöty.</p><p data-edit="eb47vi9t" class="vision"><b>Tavoitekuva 2035</b> Savonlinnalainen perhe asuu kohtuuhintaisessa puukorttelissa, jonka rakennusosat on valmistettu lähiseudun entisellä tehdasalueella.</p><p><a href="karkihankkeet/alueet/jarvi-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/jarvi2050/">Avaa konsepti →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#etela-savo">Ota kantaa →</a></span></span></p></div></div>
+        <div class="region reveal d2" data-r="ps" style="--rc:#755b9a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.2 3.6 6 7.2 6 10.8a6 6 0 01-12 0c0-3.6 2.8-7.2 6-10.8z"/><path d="M9 14a3 3 0 003 3"/></svg></div><div><small>Pohjois-Suomi</small><h3 data-edit="emm8qxjy">POHJOINEN 2050</h3><p data-edit="ey67cast">Oulun tutkimusosaaminen ja Kemin mahdollinen teollinen valmistus: modulaarinen vedenkäsittely kotimaisesta pilotista vientiin.</p><p data-edit="edarolvf" class="vision"><b>Tavoitekuva 2035</b> Kemissä kootaan Oulussa suunniteltuja vedenpuhdistamoja, ja ne lähtevät Perämeren satamista maailmalle.</p><p><a href="karkihankkeet/alueet/pohjois-suomi.html">Tutustu alueeseen →</a> · <a href="karkihankkeet/pohjois2050/">Avaa konsepti →</a><span hidden data-auth-only><span hidden data-auth-only> · <a href="tyotila/#oulu-kemi">Ota kantaa →</a></span></span></p></div></div>
+        <p data-edit="ewu5mmok" class="note reveal">Tavoitteet, kustannukset, kartat ja laskurit: <a href="karkihankkeet/">Avaa kärkihankekokonaisuus</a></p>
       </div>
     </div>
   </div>
@@ -406,8 +151,8 @@ footer{background:#0d201e}
 <section class="light brief" id="yhteinen-kokonaisuus"><div class="wrap"><h2 data-edit="es7di6ev">Kolme kärkihanketta, yksi kokonaisuus</h2><p data-edit="eu8lw64s">Energia, puurakenteinen yhteisöasuminen ja ympäristöteknologia voivat täydentää toisiaan tuotantoverkostona. Tammikuun tavoitteena on hankekonseptien valmistelu paikallista arviointia varten.</p><p><a href="karkihankkeet/valmistelutilanne/">Tutustu yhteiseen kokonaisuuteen →</a></p><p hidden data-auth-only><a href="tyotila/#preparation-progress">Katso valmistelun eteneminen →</a></p></div></section><section class="light" id="periaatteet">
   <div class="wrap">
     <div class="eyebrow reveal">Miten tämä toimii</div>
-    <h2 class="reveal d1">Valmistellaan avoimesti. Toteutuksesta päätetään erikseen.</h2>
-    <p class="intro reveal d2">SUOMI 2050 valmistelee perusteltuja, toteuttamiskelpoisia ehdotuksia ja tuo julkaistut aineistot kaikkien nähtäville. Eri poliittisista ja yhteiskunnallisista lähtökohdista tulevat ihmiset ja päättäjät ovat tervetulleita valmisteluun. Ehdotuksia voidaan hyödyntää puolueiden ohjelmatyössä, hallitusohjelmissa ja alueellisessa päätöksenteossa. Rahoituksesta ja toteutuksesta päättävät toimivaltaiset tahot.</p>
+    <h2 data-edit="e8jvniuh" class="reveal d1">Valmistellaan avoimesti. Toteutuksesta päätetään erikseen.</h2>
+    <p data-edit="exgtt6lh" class="intro reveal d2">SUOMI 2050 valmistelee perusteltuja, toteuttamiskelpoisia ehdotuksia ja tuo julkaistut aineistot kaikkien nähtäville. Eri poliittisista ja yhteiskunnallisista lähtökohdista tulevat ihmiset ja päättäjät ovat tervetulleita valmisteluun. Ehdotuksia voidaan hyödyntää puolueiden ohjelmatyössä, hallitusohjelmissa ja alueellisessa päätöksenteossa. Rahoituksesta ja toteutuksesta päättävät toimivaltaiset tahot.</p>
     <ul class="pr-line reveal"><li data-edit="esennrei">Avoin eri näkemyksille, ei sidottu yksittäiseen puolueeseen</li><li data-edit="ei2ugo4t">Näyttö erotetaan tulkinnasta</li><li data-edit="e4vhjnpz">Avoin kaikille</li><li data-edit="ec5gczwt">Ei varainkeruuta</li></ul>
     <p class="reveal"><a class="more-link" href="valmistelu/toimintamalli.html">Näin SUOMI 2050 toimii: strategiat, vaiheet ja periaatteet →</a></p>
   </div>
@@ -416,8 +161,8 @@ footer{background:#0d201e}
 <section class="join light" id="liity" data-public-join data-guest-only>
   <div class="wrap" style="position:relative">
     <div class="eyebrow reveal">Osallistu</div>
-    <h2 class="reveal d1">Suomen seuraava vaihe tehdään yhdessä.</h2>
-    <p class="intro reveal d2">Kärkihankkeista on avattu yhdeksän kysymystä, ja jokaisessa kerrotaan, mitä vaihtoehto maksaisi. Kysymykset ovat kaikkien luettavissa. Vastaaminen ja keskustelu vaativat kirjautumisen sähköpostiosoitteella. Myös eriävä näkemys on tärkeä, eikä poliittinen tausta tai puoluejäsenyys ole este osallistumiselle.</p>
+    <h2 data-edit="e4u65kvc" class="reveal d1">Suomen seuraava vaihe tehdään yhdessä.</h2>
+    <p data-edit="ea57vvuu" class="intro reveal d2">Kärkihankkeista on avattu yhdeksän kysymystä, ja jokaisessa kerrotaan, mitä vaihtoehto maksaisi. Kysymykset ovat kaikkien luettavissa. Vastaaminen ja keskustelu vaativat kirjautumisen sähköpostiosoitteella. Myös eriävä näkemys on tärkeä, eikä poliittinen tausta tai puoluejäsenyys ole este osallistumiselle.</p>
     <div class="ctas reveal d3">
       <a class="btn btn-primary" href="aanestys/">Lue kysymykset ja ota kantaa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -433,8 +178,8 @@ footer{background:#0d201e}
 <section class="join light" id="osallistu" hidden data-auth-only>
   <div class="wrap" style="position:relative">
     <div class="eyebrow reveal">Osallistu</div>
-    <h2 class="reveal d1">Suomen seuraava vaihe tehdään yhdessä.</h2>
-    <p class="intro reveal d2">Ota kantaa kärkihankkeisiin, tuo mukaan paikallistuntemuksesi tai osaamisesi – tai esitä kokonaan uusi idea. Myös eriävä näkemys on tärkeä. Poliittinen tausta tai puoluejäsenyys ei ole este osallistumiselle.</p>
+    <h2 data-edit="equirnca" class="reveal d1">Suomen seuraava vaihe tehdään yhdessä.</h2>
+    <p data-edit="enx9dfjx" class="intro reveal d2">Ota kantaa kärkihankkeisiin, tuo mukaan paikallistuntemuksesi tai osaamisesi – tai esitä kokonaan uusi idea. Myös eriävä näkemys on tärkeä. Poliittinen tausta tai puoluejäsenyys ei ole este osallistumiselle.</p>
     <div class="ctas reveal d3">
       <a class="btn btn-primary" href="tyotila/">Avaa työtila <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="valmistelu/osallistu.html" hidden data-auth-only>Miten osallistun?</a>
@@ -449,135 +194,7 @@ footer{background:#0d201e}
   <div class="lic">Sivuston tekstit ja aineistot: <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a>. Ohjelmakoodi: <a href="https://github.com/SUOMI2050/SUOMI2050.github.io/blob/main/LICENSE">MIT</a>. Lisenssitiedot ja käyttöehdot: <a href="https://github.com/SUOMI2050/SUOMI2050.github.io#lisenssit">README</a>. <a href="https://github.com/SUOMI2050/SUOMI2050.github.io">Tekninen kehittäminen GitHubissa</a>. <a href="tietosuoja.html">Tietosuojaseloste</a>.</div>
 </div></footer>
 
-<script>
-// Nav
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
-// Reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal,#pipe').forEach(el=>io.observe(el));
-// Aikakaari 1850 -> 2050
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function(){
-const svg=document.getElementById('arcSvg');if(!svg)return;
-const NS='http://www.w3.org/2000/svg',X0=34,X1=566,Y0=300,YH=250;
-const X=y=>X0+(y-1850)/200*(X1-X0),Y=h=>Y0-h*YH;
-const P=[[1850,.04],[1870,.07],[1900,.13],[1913,.18],[1918,.13],[1938,.25],[1944,.22],[1950,.29],[1975,.55],[1990,.67],[1993,.59],[2008,.79],[2015,.76],[2025,.8]];
-const F=[{h:[.86,.96,1.04],c:'#f2c36b',w:2.6},{h:[.82,.85,.89],c:'#78acc2',w:1.8},{h:[.79,.78,.77],c:'#8a7f86',w:1.8}];
-const E=[[1850,'Tervan ja metsän Suomi'],[1862,'Rautatie ja höyrysahat'],[1917,'Itsenäisyys'],[1945,'Jälleenrakennus ja sotakorvaukset'],[1965,'Suuri muutto kaupunkeihin'],[1991,'Syvä lama'],[1995,'EU ja tietoyhteiskunta'],[2008,'Finanssikriisi ja pitkä pysähdys'],[2025,'Nyt: valintojen aika'],[2050,'Seuraava vaurastumisen vaihe?']];
-const pts=P.map(([y,h])=>[X(y),Y(h)]);
-function smooth(p){let d='M'+p[0][0]+','+p[0][1];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=' C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+','+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+','+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0].toFixed(1)+','+c[1].toFixed(1)}return d}
-const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
-const defs=el('defs',{});
-const lg=el('linearGradient',{id:'arcLine',x1:0,x2:1,y1:0,y2:0},defs);[['0','#78acc2'],['.75','#9fd1b5'],['1','#f2c36b']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg));
-const ag=el('linearGradient',{id:'arcArea',x1:0,x2:0,y1:0,y2:1},defs);[['0','rgba(159,209,181,.22)'],['1','rgba(159,209,181,0)']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},ag));
-const cp=el('clipPath',{id:'arcClip'},defs);const clipR=el('rect',{x:0,y:-40,width:X0,height:400},cp);
-[1900,1950,2000,2025].forEach(y=>{el('line',{x1:X(y),x2:X(y),y1:20,y2:Y0,stroke:y===2025?'rgba(242,195,107,.35)':'rgba(243,239,230,.07)','stroke-dasharray':y===2025?'3 4':''});});
-el('line',{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:'rgba(243,239,230,.14)'});
-[1850,1900,1950,2000,2050].forEach(y=>{const t=el('text',{x:X(y),y:Y0+20,'text-anchor':'middle',class:'ax'});t.textContent=y});
-const nowT=el('text',{x:X(2025),y:14,'text-anchor':'middle',class:'ax',fill:'#f2c36b'});nowT.textContent='nyt';nowT.style.fill='#c9a45c';
-const g=el('g',{'clip-path':'url(#arcClip)'});
-const dMain=smooth(pts);
-el('path',{d:dMain+' L'+X(2025)+','+Y0+' L'+X0+','+Y0+' Z',fill:'url(#arcArea)'},g);
-const main=el('path',{d:dMain,fill:'none',stroke:'url(#arcLine)','stroke-width':3,'stroke-linecap':'round'},g);
-const futs=F.map(f=>{const fp=[pts[pts.length-2],pts[pts.length-1]].concat(f.h.map((h,i)=>[X(2025+(i+1)*25/3),Y(h)]));const d='M'+pts[pts.length-1].map(v=>v.toFixed(1)).join(',')+' C'+smooth(fp).split(' C').slice(2).join(' C');return el('path',{d:d,fill:'none',stroke:f.c,'stroke-width':f.w,'stroke-dasharray':'5 6','stroke-linecap':'round',opacity:f.c==='#f2c36b'?1:.75},g)});
-const nodes=E.slice(0,-1).map(([y])=>{const c=el('circle',{r:4,class:'node'});return [y,c]});
-const endDot=el('circle',{cx:X(2050),cy:Y(F[0].h[2]),r:6,fill:'#f2c36b',opacity:0});endDot.style.transition='opacity .6s';
-const head=el('circle',{r:6,fill:'#f2c36b'});const halo=el('circle',{r:14,fill:'rgba(242,195,107,.18)'});svg.insertBefore(halo,head);
-// sample x->y
-function sampler(path){const L=path.getTotalLength(),s=[];for(let i=0;i<=300;i++){const p=path.getPointAtLength(L*i/300);s.push([p.x,p.y])}return x=>{for(let i=1;i<s.length;i++)if(s[i][0]>=x){const a=s[i-1],b=s[i],t=(x-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*t}return s[s.length-1][1]}}
-let yMain,yFut;function prep(){yMain=sampler(main);yFut=sampler(futs[0]);nodes.forEach(([y,c])=>{c.setAttribute('cx',X(y));c.setAttribute('cy',yMain(X(y)))})}
-const Yl=document.getElementById('arcY'),Tl=document.getElementById('arcT'),rep=document.getElementById('arcReplay'),leg=document.getElementById('arcLegend');
-let era=-1;
-function setEra(i){if(i===era)return;era=i;Tl.classList.add('out');setTimeout(()=>{Tl.textContent=E[i][1];Tl.classList.remove('out')},reduce?0:180)}
-function frame(year){const x=X(year);clipR.setAttribute('width',Math.max(0,x));
-  const y=year<=2025?yMain(x):yFut(x);head.setAttribute('cx',x);head.setAttribute('cy',y);halo.setAttribute('cx',x);halo.setAttribute('cy',y);
-  Yl.textContent=Math.round(year);Yl.classList.toggle('future',year>2025);
-  nodes.forEach(([ny,c])=>c.classList.toggle('on',year>=ny));
-  let i=0;E.forEach(([ey],k)=>{if(year>=ey)i=k});setEra(i);
-  const done=year>=2050;endDot.setAttribute('opacity',done?1:0);leg.classList.toggle('on',year>2030)}
-let raf=0,started=false;
-function play(){cancelAnimationFrame(raf);rep.classList.remove('on');const t0=performance.now(),D1=11000,D2=3200;
-  (function tick(t){const e=t-t0;let year;if(e<D1){year=1850+175*(e/D1)}else{const p=Math.min(1,(e-D1)/D2);year=2025+25*(1-Math.pow(1-p,2))}
-    frame(year);if(year<2050)raf=requestAnimationFrame(tick);else rep.classList.add('on')})(t0)}
-function start(){if(started)return;started=true;prep();if(reduce){frame(2050)}else{frame(1850);setTimeout(play,600)}}
-rep.addEventListener('click',play);
-const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();start()}},{threshold:.3});o.observe(svg);
-})();
-// Region hover link
-document.querySelectorAll('[data-r]').forEach(el=>{const r=el.dataset.r;el.addEventListener('mouseenter',()=>document.querySelectorAll('.region[data-r="'+r+'"]').forEach(x=>x.classList.add('on')));el.addEventListener('mouseleave',()=>document.querySelectorAll('.region.on').forEach(x=>x.classList.remove('on')))});
-// Atlas: Suomi kartalla
-(function(){
-const N={"MK01": "Uusimaa", "MK02": "Varsinais-Suomi", "MK04": "Satakunta", "MK05": "Kanta-Häme", "MK06": "Pirkanmaa", "MK07": "Päijät-Häme", "MK08": "Kymenlaakso", "MK09": "Etelä-Karjala", "MK10": "Etelä-Savo", "MK11": "Pohjois-Savo", "MK12": "Pohjois-Karjala", "MK13": "Keski-Suomi", "MK14": "Etelä-Pohjanmaa", "MK15": "Pohjanmaa", "MK16": "Keski-Pohjanmaa", "MK17": "Pohjois-Pohjanmaa", "MK18": "Kainuu", "MK19": "Lappi", "MK21": "Ahvenanmaa"},V={"MK01": [46.0, 82.6, 18.6, 113.9], "MK02": [17.1, 76.9, 24.4, 130.6], "MK04": [-12.7, 64.8, 29.2, 147], "MK05": [4.1, 58.6, 28, 140.9], "MK06": [27.5, 73.4, 22.6, 128.3], "MK07": [-0.2, 62.3, 29, 156.9], "MK08": [-16.0, 62, 31.1, 161.1], "MK09": [-11.4, 59.6, 29.9, 162.6], "MK10": [-21.6, 51.3, 34.6, 165.4], "MK11": [-6.2, 61.4, 27.8, 148.2], "MK12": [-11.4, 56.8, 29.8, 167.3], "MK13": [7.5, 63.5, 25.4, 151.3], "MK14": [-8.5, 61.7, 27.7, 141], "MK15": [7.4, 74.5, 23.7, 123.5], "MK16": [-1.0, 58.6, 25.3, 141.8], "MK17": [19.1, 70.2, 21.9, 142.8], "MK18": [-25.2, 49.8, 31.8, 160.5], "MK19": [-12.2, 59.3, 28.1, 137.1], "MK21": [25.3, 92.6, 24.8, 109.9], "SSS": [13.1, 46, 23.8, 132.6]};
-const fin=document.getElementById('fin'),tip=document.getElementById('tip'),dots=document.querySelector('.dots'),btns=[...dots.querySelectorAll('button')];
-const paths=[...fin.querySelectorAll('.mk')];
-const SRC='Lähde: Tilastokeskus, väestörakenne (taulukko 11ra), maakuntarajat 2025.';
-const fmt=(x,d=1)=>x.toLocaleString('fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
-const sgn=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),1)+' %';
-const HK={MK08:'Etelä-Kymenlaakso: energia- ja datakeskusteknologia',MK10:'Etelä-Savo: puurakentamisen keidas',MK17:'Oulu: ympäristö- ja infrastruktuuriteknologia',MK19:'Kemi: ympäristö- ja infrastruktuuriteknologia'};
-const views=[
- {tag:'Väestö',title:'Väestö keskittyy',text:'Väkiluvun muutos 1990–2025. Uusimaa on kasvanut lähes puolella, kun Kainuu on menettänyt neljänneksen asukkaistaan. Samalla monen alueen asunnot, koulut ja tehtaat ovat vajaakäytössä.',i:0,f:sgn,div:true,lo:'#e58a6c',hi:'#9fd1b5',all:true},
- {tag:'Muuttoliike',title:'Moni lähtee synnyinseudultaan',text:'Kuinka suuri osa maakunnassa syntyneistä asuu siellä yhä (2025). Kainuussa ja Etelä-Savossa syntyneistä noin puolet asuu nykyään muualla.',i:1,f:x=>fmt(x)+' %',lo:'#e58a6c',hi:'#9fd1b5',c0:'#3a2a2c',all:false},
- {tag:'Ikärakenne',title:'Ikärakenne vanhenee eri tahtiin',text:'65 vuotta täyttäneiden osuus väestöstä 2025. Etelä-Savossa heitä on joka kolmas asukas, Uudellamaalla vajaa viidesosa.',i:2,f:x=>fmt(x)+' %',c0:'#1d3a35',hi:'#f2c36b',all:true},
- {tag:'Työ',title:'Työllisten harteilla on eri kuorma',text:'Taloudellinen huoltosuhde 2024: ei-työllisten määrä sataa työllistä kohden. Pohjois-Karjalassa ja Etelä-Savossa luku on yli 165, Uudellamaalla 114.',i:3,f:x=>fmt(x,1).replace(',0',''),c0:'#1d3a35',hi:'#f2c36b',all:true},
- {tag:'Kärkihankkeet',title:'Kolme aluetta, joilla on käyttämättömiä vahvuuksia',text:'Ensimmäiset kärkihankkeet kohdistuvat alueisiin, joilla on osaamista, teollisuutta ja infrastruktuuria, joiden käyttöastetta voidaan nostaa.',hk:true}
-];
-const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-const mix=(a,b,t)=>{a=hex(a);b=hex(b);return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
-let cur=0,timer=null,paused=false,visible=false;const DUR=8000;
-function color(v,x,mn,mx){
-  if(v.div){const m=Math.max(Math.abs(mn),Math.abs(mx));return x>=0?mix('#1e3c36',v.hi,x/m):mix('#1e3c36',v.lo,-x/m)}
-  const t=(x-mn)/(mx-mn||1);return v.c0&&!v.lo?mix(v.c0,v.hi,.12+.88*t):mix(v.lo,v.hi,t)}
-function show(n){
-  cur=(n+views.length)%views.length;const v=views[cur];
-  btns.forEach((b,i)=>{b.setAttribute('aria-selected',i===cur);b.tabIndex=i===cur?0:-1;const ic=b.querySelector('i');ic.style.animation='none';ic.offsetWidth;ic.style.animation=''});
-  document.getElementById('vNum').textContent=String(cur+1).padStart(2,'0');
-  document.getElementById('vTag').textContent=v.tag;
-  const T=document.getElementById('vTitle'),P=document.getElementById('vText'),K=document.getElementById('vKpi'),L=document.getElementById('vLegend');
-  T.textContent=v.title;P.textContent=v.text;
-  [T,P,K,L].forEach(e=>{e.classList.remove('fade');e.offsetWidth;e.classList.add('fade')});
-  fin.classList.toggle('show-pins',!!v.hk);
-  if(v.hk){
-    paths.forEach(p=>p.style.fill=HK[p.dataset.k]?(p.dataset.k==='MK17'||p.dataset.k==='MK19'?(p.dataset.k==='MK19'?'rgba(242,195,107,.2)':'rgba(242,195,107,.42)'):'rgba(159,209,181,.42)'):'#173430');
-    K.innerHTML='<a class="btn btn-ghost" style="padding:11px 20px;font-size:.9rem" href="#alueet">Katso kärkihankkeet</a><a class="btn btn-ghost" style="padding:11px 20px;font-size:.9rem" href="karkihankkeet/">Tutustu hankkeisiin</a>';
-    L.style.display='none';document.getElementById('vSrc').textContent='Kärkihankkeet ovat avoimia kehittämiskehyksiä, eivät päätettyjä investointeja.';
-  }else{
-    const ks=Object.keys(N),xs=ks.map(k=>V[k][v.i]);const mn=Math.min(...xs),mx=Math.max(...xs);
-    paths.forEach(p=>p.style.fill=color(v,V[p.dataset.k][v.i],mn,mx));
-    const kmax=ks[xs.indexOf(mx)],kmin=ks[xs.indexOf(mn)];
-    K.innerHTML='<div class="kpi hi" style="--hi:'+v.hi+'"><b>'+v.f(mx)+'</b><span>'+N[kmax]+'</span></div><div class="kpi lo" style="--lo:'+(v.lo||'var(--ink)')+'"><b>'+v.f(mn)+'</b><span>'+N[kmin]+'</span></div>'+(v.all?'<div class="kpi"><b>'+v.f(V.SSS[v.i])+'</b><span>Koko maa</span></div>':'');
-    L.style.display='';
-    const bar=document.getElementById('vBar');
-    bar.style.background=v.div?'linear-gradient(90deg,'+v.lo+',#1e3c36 '+(Math.abs(mn)/(Math.abs(mn)+Math.abs(mx))*100)+'%,'+v.hi+')':'linear-gradient(90deg,'+color(v,mn,mn,mx)+','+color(v,mx,mn,mx)+')';
-    document.getElementById('vMin').textContent=v.f(mn);document.getElementById('vMax').textContent=v.f(mx);
-    document.getElementById('vSrc').textContent=SRC;
-  }
-  schedule();
-}
-function schedule(){clearTimeout(timer);dots.classList.toggle('paused',paused||!visible);if(!paused&&visible&&!reduce)timer=setTimeout(()=>show(cur+1),DUR)}
-btns.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(cur+(e.key==='ArrowRight'?1:-1));btns[cur].focus()}})});
-if(reduce)dots.classList.add('paused');
-const host=document.querySelector('.atlas-grid');
-host.addEventListener('mouseenter',()=>{paused=true;schedule()});host.addEventListener('mouseleave',()=>{paused=false;const ic=btns[cur].querySelector('i');ic.style.animation='none';ic.offsetWidth;ic.style.animation='';schedule()});
-new IntersectionObserver(es=>{const was=visible;visible=es[0].isIntersecting;if(visible&&!was)show(cur);else if(!visible)schedule()},{threshold:.35}).observe(host);
-function tipAt(p,e){const v=views[cur],k=p.dataset.k;const r=fin.getBoundingClientRect();
-  let val=v.hk?(HK[k]||'Ei vielä kärkihanketta'):v.f(V[k][v.i]);
-  tip.innerHTML='<b>'+N[k]+'</b>'+val;tip.hidden=false;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px'}
-paths.forEach(p=>{p.addEventListener('mousemove',e=>tipAt(p,e));p.addEventListener('mouseleave',()=>tip.hidden=true);p.addEventListener('click',e=>{tipAt(p,e)})});
-fin.querySelectorAll('title').forEach(t=>t.remove());
-show(0);
-})();
-// Contour field (järvimaisema) on canvas
-const cv=document.getElementById('field'),cx=cv.getContext('2d');let W,H,DPR,t=0;
-function rs(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
-addEventListener('resize',rs);rs();
-function n(x,y,z){return Math.sin(x*1.7+z)*Math.cos(y*1.3-z*.7)+Math.sin(x*.6-y*.9+z*.5)*.8+Math.cos(x*2.3+y*1.9-z*.3)*.35}
-function draw(){cx.clearRect(0,0,W,H);const rows=34,step=Math.max(10,W/120);
-  for(let i=0;i<rows;i++){const base=H*.18+i*(H*.85/rows);cx.beginPath();
-    for(let x=-20;x<=W+20;x+=step){const nx=x/W*3,ny=i/rows*3;const y=base+n(nx,ny,t)*22*(0.4+i/rows);x<0?cx.moveTo(x,y):cx.lineTo(x,y)}
-    const a=.05+.13*(i/rows);cx.strokeStyle=i%7===3?`rgba(159,209,181,${a+.08})`:`rgba(160,200,220,${a})`;cx.lineWidth=i%7===3?1.2:.8;cx.stroke()}
-  t+=.0035;if(!reduce)requestAnimationFrame(draw)}
-draw();
-</script>
+<script src="etusivu.js"></script>
 <script type="module" src="kirjaudu/auth.js?v=17"></script>
 </body>
 </html>

@@ -445,7 +445,7 @@ footer a{color:var(--ink-2)}
 @media print{.goal-tile,.gproj,.cap{box-shadow:none;break-inside:avoid}.js .gbar i{transform:none}.goal-quote{background:none;color:#000;border:1px solid #999}}
 
 /* Kartat 2026: viralliset maakuntarajat; yhtenäinen vaalea pohja */
-.fi-map .fi-base path{fill:#e9eee9;stroke:#92a49b;stroke-width:.8;stroke-linejoin:round}
+.fi-map .fi-base path,.fi-map .fi-base use{fill:#e9eee9;stroke:#92a49b;stroke-width:.8;stroke-linejoin:round}
 .fi-map .city circle{fill:#16302b;stroke:#fff;stroke-width:1.6}
 .fi-map .city text{font-family:var(--sans);font-weight:700;fill:#16302b;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .fi-map .map-legend text{font:600 15px var(--sans);fill:#dfe8e4}

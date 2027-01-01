@@ -4,7 +4,7 @@ export default defineConfig({
   // Declare your Neon services here
   auth: true,
   buckets: { aineistot: { access: "private" } },
-  preview: { realtime: { allowedOrigins: ["https://suomi2050.fi", "https://tyotila.suomi2050.fi"] } },
+  preview: { realtime: { allowedOrigins: ["https://suomi2050.fi"] } },
   functions: {
     tyotila: {
       name: "SUOMI 2050 valmistelutyötila",

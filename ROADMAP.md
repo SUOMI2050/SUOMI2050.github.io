@@ -12,4 +12,4 @@ Tämä on projektin valmistelun tiekartta. Versiot kuvaavat alustan kehittymist�
 
 **Erilliset toteutus- ja rahoituspäätökset:** mahdollinen pilotti, vaikutusten arviointi ja jatkomahdollisuudet kuuluvat toteuttajille ja päätöksentekijöille. SUOMI 2050 ei rahoita eikä toteuta hankkeita itse.
 
-Seuraavat valmistelutehtävät: perustamiskirjan 0.4 julkinen kommenttikierros ja ensimmäisen vuoden tavoitteiden vahvistaminen, työpakettien lähde- ja aineistokartoitus, JÄRVI-suunnitelman yhteensovittamisen selvittäminen, roolit ja moderointi, mahdollinen GitHub Discussions -käyttöönotto, saavutettavuus ja ehdotuslomake ilman GitHub-tiliä.
+Seuraavat valmistelutehtävät: perustamiskirjan 0.6 julkinen kommenttikierros ja ensimmäisen vuoden tavoitteiden vahvistaminen, työpakettien lähde- ja aineistokartoitus, JÄRVI-suunnitelman yhteensovittamisen selvittäminen, roolit ja moderointi, Neon-työtilan keskustelun, arvioinnin ja ehdotusten kehittäminen sekä saavutettavuus.

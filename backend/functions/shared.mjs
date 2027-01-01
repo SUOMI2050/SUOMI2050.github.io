@@ -21,7 +21,7 @@ export async function identity(request,sql,env=process.env){
   return user?.emailVerified===true?user:null;
  }catch{return null;}
 }
-const origins=new Set(['https://suomi2050.fi','https://tyotila.suomi2050.fi']);
+const origins=new Set(['https://suomi2050.fi']);
 export const originAllowed=request=>!request.headers.has('origin')||origins.has(request.headers.get('origin'));
 // Access is gated by tokens even for requests without an Origin header.
 export function headers(request){

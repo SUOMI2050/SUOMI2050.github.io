@@ -1,16 +1,15 @@
 # Osallistu SUOMI 2050:n valmisteluun
 
-Ohjelmointitaitoja ei tarvita. Ilman tunnusta voit lukea aineiston ja [äänestystulokset](https://suomi2050.fi/aanestys/). GitHub-tilillä voit äänestää, keskustella, avata ehdotuksen tai kommentoida julkista ehdotusta. Osallistuminen ei anna päätös- tai edustusoikeutta.
+Julkiset julkaisut ja konseptit ovat kaikkien luettavissa. Kirjaudu [valmistelutyötilaan](https://suomi2050.fi/tyotila/) sähköpostiosoitteellasi. GitHub-tunnusta tai ohjelmointitaitoja ei tarvita.
 
-1. Tutustu [valmistelupöytään](https://suomi2050.fi/valmistelu/).
-2. Valitse [ehdotuslomake](https://github.com/SUOMI2050/SUOMI2050.github.io/issues/new/choose) tai etsi [keskeneräinen ehdotus](https://github.com/SUOMI2050/SUOMI2050.github.io/issues).
-3. Kuvaile ongelma, ehdotettu ratkaisu tai lähde, mahdollinen vaikutus ja epävarmuus.
-4. Ehdotuksia käsitellään avoimesti. Päätöksenteko ja riippumaton arviointi kuvataan [perustamiskirjan](perustamiskirja.md) kohdissa 7–8.
-5. Kun muutos on perusteltu, se kirjataan valmisteluaineistoon. Perustelut ja eriävät näkemykset dokumentoidaan.
+1. Tutustu [kärkihankkeisiin](https://suomi2050.fi/karkihankkeet/) ja niiden konseptien sisällyksiin.
+2. Kirjautuneena voit keskustella, äänestää ja ilmaista kiinnostuksesi kehitystyöhön.
+3. Vaikuttaja voi ehdottaa muutoksia ja toimittaa aineistoja. Asiantuntija arvioi ehdotuksen; ylläpito viimeistelee hyväksytyn sisällön ja julkaisee tarkistetun version.
+4. Päätöksenteko ja riippumaton arviointi kuvataan [perustamiskirjan 0.6](perustamiskirja.md) kohdissa 7–8. Sisäinen arviointi ei ole virallinen toteutus- tai rahoituspäätös.
 
-Julkinen GitHub ei sovellu luottamukselliselle aineistolle, henkilötiedoille tai yksityisille yhteystiedoille. Älä julkaise niitä. Lue [keskustelun periaatteet](CODE_OF_CONDUCT.md) ja [lisenssit](README.md#lisenssit). Tekstit CC BY 4.0, koodi MIT, ulkopuoliseen aineistoon sen omat käyttöehdot.
+Äänestys ja tulokset kuuluvat Neon-työtilaan. Vanhoihin GitHub-äänestyksiin ei enää vastata. GitHubia käytetään tekniseen ylläpitoon ja julkaisuhistoriaan.
 
-GitHubissa osallistutaan Issues-toiminnon kautta. Ehdotuslomake ilman GitHub-tunnusta on perustamiskirjan ensimmäisen vuoden tavoite.
+Älä julkaise henkilötietoja tai luottamuksellista aineistoa julkisessa repossa. Lue [keskustelun periaatteet](CODE_OF_CONDUCT.md) ja [lisenssit](README.md#lisenssit).
 
 ## Työpakettien muokkaus
-Muokkaa ensisijaisesti [työpakettien JSON-aineistoa](valmistelu/data/tyopaketit.json) ja aja `node scripts/generate-workspace.mjs`, jolloin valmistelupöytä, kaikki neljä näkymää ja Markdown-dokumenttien HTML-sivut päivittyvät. Tarkista `python3 scripts/check-workspace.py`. Muutos voidaan ehdottaa myös Issues-lomakkeella ilman koodia.
+Muokkaa ensisijaisesti [työpakettien JSON-aineistoa](valmistelu/data/tyopaketit.json) ja aja `node scripts/generate-workspace.mjs`, jolloin valmistelupöytä, kaikki neljä näkymää ja Markdown-dokumenttien HTML-sivut päivittyvät. Tarkista `python3 scripts/check-workspace.py`. Varsinaiset sisältöehdotukset tehdään valmistelutyötilassa; GitHub Issues on teknisen ylläpidon kanava.
