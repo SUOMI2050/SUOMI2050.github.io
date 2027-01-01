@@ -111,11 +111,30 @@ assert.equal(projectFromPath('/karkihankkeet/pohjois2050/elinvoima.html'),'pohjo
 assert.match(northIndex,/href="elinvoima.html"/);
 assert.match(northVitality,/toimintavara/i);
 assert.match(northVitality,/hidden data-auth-only/);
-for(const [page,file] of [[northIndex,'index.html'],[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html'],[northLogistics,'logistiikka.html'],[northResearch,'tutkimus.html'],[northSkills,'osaaminen.html'],[northExport,'vienti.html'],[northVitality,'elinvoima.html']]){
+const northImpacts=readFileSync(new URL('../karkihankkeet/pohjois2050/vaikutukset.html',import.meta.url),'utf8');
+assert.equal(projectFromPath('/karkihankkeet/pohjois2050/vaikutukset.html'),'pohjois-suomi');
+assert.match(northIndex,/href="vaikutukset.html"/);
+assert.match(northImpacts,/hidden data-auth-only/);
+const ps=baseline('pohjois-suomi'),psBase=calculate(ps);
+assert.ok(Math.abs(psBase.revenue-20)<1e-8);
+assert.ok(Math.abs(psBase.ebitda-2.2)<1e-8);
+assert.equal(psBase.breakEven,62);
+const psCases=[...[60,80,100,120].map(units=>[units+' toimitusta',calculate({...ps,units}).ebitda]),['Yhdistelmästressi',calculate({...ps,units:80,price:ps.price*.9,cost:ps.cost*1.1}).ebitda]];
+const psRows=[...northImpacts.matchAll(/<div class="stress-row"><span>([^<]+)<\/span><div class="stress-track" aria-hidden="true"><div class="stress-fill(?: loss)?" style="left:([\d.]+)%;width:([\d.]+)%"><\/div><\/div><strong>([^<]+)<\/strong><\/div>/g)];
+assert.equal(psRows.length,psCases.length);
+for(const [i,[label,value]] of psCases.entries()){
+ const [,actualLabel,left,width,shown]=psRows[i];
+ assert.equal(actualLabel,label);
+ assert.ok(Math.abs(Number(left)-(50+Math.min(0,value)*12.5))<1e-8);
+ assert.ok(Math.abs(Number(width)-Math.abs(value)*12.5)<1e-8);
+ assert.equal(shown,(value<0?'−':'+')+Math.abs(value).toFixed(2).replace('.',','));
+}
+console.log('OK: Pohjois-Suomen vaikutussivun herkkyyskaavio vastaa yhteistä laskentamallia.');
+for(const [page,file] of [[northIndex,'index.html'],[north,'lahtotilanne.html'],[northStrategy,'strategia.html'],[northOwnership,'omistus.html'],[northFunding,'rahoitus.html'],[northProduction,'tuotanto.html'],[northLogistics,'logistiikka.html'],[northResearch,'tutkimus.html'],[northSkills,'osaaminen.html'],[northExport,'vienti.html'],[northVitality,'elinvoima.html'],[northImpacts,'vaikutukset.html']]){
  const nav=page.match(/<ul class="stepnav"[^>]*>(.*?)<\/ul>/s)?.[1];
  assert.ok(nav);
  const links=[...nav.matchAll(/<a href="([^"]+)"([^>]*)>/g)];
- assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html','logistiikka.html','tutkimus.html','osaaminen.html','vienti.html','elinvoima.html']);
+ assert.deepEqual(links.map(m=>m[1]),['index.html','lahtotilanne.html','strategia.html','omistus.html','rahoitus.html','tuotanto.html','logistiikka.html','tutkimus.html','osaaminen.html','vienti.html','elinvoima.html','vaikutukset.html']);
  assert.deepEqual(links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]),[file]);
 }
-console.log('OK: Pohjois-Suomen kymmenen valmista osiota, navigointi ja laskentahanke.');
+console.log('OK: Pohjois-Suomen yksitoista valmista osiota, navigointi ja laskentahanke.');
