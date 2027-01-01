@@ -126,3 +126,93 @@ function draw(){cx.clearRect(0,0,W,H);const rows=34,step=Math.max(10,W/120);
     const a=.05+.13*(i/rows);cx.strokeStyle=i%7===3?`rgba(159,209,181,${a+.08})`:`rgba(160,200,220,${a})`;cx.lineWidth=i%7===3?1.2:.8;cx.stroke()}
   t+=.0035;if(!reduce)requestAnimationFrame(draw)}
 draw();
+
+// ===== Etusivu 2027: lukupolku, kärkihankkeet, aikajana ja aineistohaku =====
+(function(){
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Lukemisen edistyminen ja aktiivinen osio valikossa
+const bar=$('#readBar');
+const spy=$$('nav [data-spy]').map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+let ticking=false;
+function onScroll(){ticking=false;
+  const h=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0);
+  let cur=null;for(const [a,s] of spy){if(s.getBoundingClientRect().top<innerHeight*.35)cur=a}
+  spy.forEach(([a])=>{a.classList.toggle('on',a===cur);if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+// Kokonaisuus: askeleet ja sivupolku
+const steps=$$('.step'),rail=$$('.story-rail a');
+if(steps.length){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.25});
+  steps.forEach(s=>seen.observe(s));
+  const act=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const i=steps.indexOf(e.target);
+    steps.forEach((s,j)=>s.classList.toggle('on',j===i));
+    rail.forEach((a,j)=>{a.classList.toggle('on',j===i);a.classList.toggle('done',j<i);if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+  })},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>act.observe(s));
+}
+
+// Kärkihankkeet: välilehdet (ilman JS:ää kaikki näkyvät allekkain)
+const tl=$('.ptabs');
+if(tl){
+  const tabs=$$('[role=tab]',tl),panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  tl.hidden=false;$('.ppanels').classList.add('tabs-on');
+  function sel(i,focus,anim){tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on;if(on&&anim&&!RM){panels[j].classList.remove('enter');void panels[j].offsetWidth;panels[j].classList.add('enter')}});if(focus)tabs[i].focus()}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i,false,true));t.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();sel(n,true,true)}})});
+  const fromHash=()=>{const i=panels.findIndex(p=>'#'+p.id===location.hash);if(i>=0){sel(i,false,false);}};
+  sel(0,false,false);fromHash();addEventListener('hashchange',fromHash);
+}
+
+// Aikajana: luvut laskevat näkyviin
+const fmt=n=>n.toLocaleString('fi-FI').replace(/\u00a0/g,'\u2009');
+const counters=$$('[data-count]');
+if(counters.length&&!RM){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now(),D=1400;
+    (function f(t){const p=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=fmt(v).replace('\u2009',' ');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+  counters.forEach(c=>io.observe(c));
+}
+
+// Aineistohaku: hakemisto on HTML:ssä, haku lukee sen
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const idx=[];const seenHref=new Set();
+$$('.dir-item').forEach(a=>{const g=a.closest('.dir-group');idx.push({a,href:a.getAttribute('href'),title:$('b',a).textContent,desc:$('span',a).textContent,group:$('h3',g).textContent,text:norm(a.textContent+' '+(a.dataset.k||'')+' '+$('h3',g).textContent)});seenHref.add(a.getAttribute('href'))});
+$$('.psections ol a').forEach(a=>{const h=a.getAttribute('href');if(seenHref.has(h))return;seenHref.add(h);const p=a.closest('.ppanel'),name=$('h3',p).textContent,t=a.textContent.replace(/^\d+/,'').trim();idx.push({href:h,title:name+': '+t,desc:'Konseptin osio '+$('i',a).textContent+' · '+$('small',p).textContent,group:'Kärkihankkeen osio',text:norm(name+' '+t+' '+$('small',p).textContent)})});
+function search(q){const w=norm(q).split(/\s+/).filter(Boolean);if(!w.length)return [];return idx.map(it=>{let s=0;for(const x of w){const i=it.text.indexOf(x);if(i<0)return null;s+=(norm(it.title).includes(x)?3:1)}return [s,it]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Hero: pikahaku
+const hi=$('#heroFind'),hl=$('#heroHits');
+if(hi&&hl){
+  let res=[],act=-1;
+  function render(){const q=hi.value.trim();if(!q){hl.hidden=true;hi.setAttribute('aria-expanded','false');return}
+    res=search(q).slice(0,7);act=res.length?0:-1;
+    hl.innerHTML=res.length?res.map((r,i)=>'<li role="option" id="hh'+i+'" aria-selected="'+(i===act)+'"><a href="'+esc(r.href)+'"><small>'+esc(r.group)+'</small><b>'+esc(r.title)+'</b><span>'+esc(r.desc)+'</span></a></li>').join(''):'<li class="none" role="option" aria-disabled="true">Ei osumia. <a href="#aineistot">Selaa kaikkia aineistoja</a></li>';
+    hl.hidden=false;hi.setAttribute('aria-expanded','true');hi.setAttribute('aria-activedescendant',act>=0?'hh'+act:'')}
+  function move(d){if(!res.length)return;act=(act+d+res.length)%res.length;$$('[role=option]',hl).forEach((o,i)=>o.setAttribute('aria-selected',i===act));hi.setAttribute('aria-activedescendant','hh'+act);$('#hh'+act)?.scrollIntoView({block:'nearest'})}
+  hi.addEventListener('input',render);hi.addEventListener('focus',render);
+  hi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'){if(act>=0&&res[act]){e.preventDefault();location.href=res[act].href}else{e.preventDefault();const d=$('#dirFind');d.value=hi.value;d.dispatchEvent(new Event('input'));$('#aineistot').scrollIntoView({behavior:RM?'auto':'smooth'})}}else if(e.key==='Escape'){hi.value='';render()}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.finder')){hl.hidden=true;hi.setAttribute('aria-expanded','false')}});
+}
+
+// Hakemisto: rajaus hakusanalla ja aiheella
+const di=$('#dirFind'),chips=$('.dir-chips'),cnt=$('#dirCount'),empty=$('.dir-empty');
+if(di){
+  chips.hidden=false;let grp='';
+  const items=$$('.dir-item');items.forEach(a=>{a.dataset.t=$('b',a).textContent;a.dataset.d=$('span',a).textContent});
+  function mark(s,w){let out=esc(s);for(const x of w){if(!x)continue;out=out.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')}return out}
+  function apply(){const q=di.value.trim(),w=norm(q).split(/\s+/).filter(Boolean),raw=q.split(/\s+/).filter(Boolean);let n=0;
+    $$('.dir-group').forEach(g=>{let gn=0;const okG=!grp||g.dataset.group===grp;
+      $$('.dir-item',g).forEach(a=>{const t=norm(a.textContent+' '+(a.dataset.k||'')+' '+$('h3',g).textContent);const ok=okG&&w.every(x=>t.includes(x));a.parentElement.hidden=!ok;if(ok){gn++;$('b',a).innerHTML=mark(a.dataset.t,raw);$('span',a).innerHTML=mark(a.dataset.d,raw)}});
+      g.hidden=!gn;n+=gn});
+    empty.hidden=n>0;cnt.textContent=(q||grp)?(n?n+' aineisto'+(n===1?'':'a'):''):items.length+' aineistoa';}
+  di.addEventListener('input',apply);
+  $$('button',chips).forEach(b=>b.addEventListener('click',()=>{grp=b.dataset.g;$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+  $$('[data-try]',empty).forEach(b=>b.addEventListener('click',()=>{di.value=b.dataset.try;grp='';$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===''));apply();di.focus()}));
+  $$('a[href="#aineistot"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>di.focus({preventScroll:true}),RM?0:500)));
+  apply();
+}
+})();
