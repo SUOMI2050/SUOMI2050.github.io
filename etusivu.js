@@ -62,7 +62,7 @@ const paths=[...fin.querySelectorAll('.mk')];
 const SRC='Lähde: Tilastokeskus, väestörakenne (taulukko 11ra), maakuntarajat 2025.';
 const fmt=(x,d=1)=>x.toLocaleString('fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),1)+' %';
-const HK={MK08:'Etelä-Kymenlaakso: energia- ja datakeskusteknologia',MK10:'Etelä-Savo: puurakentamisen keidas',MK17:'Oulu: ympäristö- ja infrastruktuuriteknologia',MK19:'Kemi: ympäristö- ja infrastruktuuriteknologia'};
+const HK={MK08:'Etelä-Kymenlaakso: teollinen lämmöntalteenotto',MK10:'Etelä-Savo: puurakenteinen yhteisöasuminen',MK17:'Oulu: vedenkäsittelyn tutkimus ja tuotekehitys',MK19:'Kemi: modulaarisen vedenkäsittelyn mahdollinen valmistus'};
 const views=[
  {tag:'Väestö',title:'Väestö keskittyy',text:'Väkiluvun muutos 1990–2025. Uusimaa on kasvanut lähes puolella, kun Kainuu on menettänyt neljänneksen asukkaistaan. Samalla monen alueen asunnot, koulut ja tehtaat ovat vajaakäytössä.',i:0,f:sgn,div:true,lo:'#e58a6c',hi:'#9fd1b5',all:true},
  {tag:'Muuttoliike',title:'Moni lähtee synnyinseudultaan',text:'Kuinka suuri osa maakunnassa syntyneistä asuu siellä yhä (2025). Kainuussa ja Etelä-Savossa syntyneistä noin puolet asuu nykyään muualla.',i:1,f:x=>fmt(x)+' %',lo:'#e58a6c',hi:'#9fd1b5',c0:'#3a2a2c',all:false},
@@ -126,3 +126,54 @@ function draw(){cx.clearRect(0,0,W,H);const rows=34,step=Math.max(10,W/120);
     const a=.05+.13*(i/rows);cx.strokeStyle=i%7===3?`rgba(159,209,181,${a+.08})`:`rgba(160,200,220,${a})`;cx.lineWidth=i%7===3?1.2:.8;cx.stroke()}
   t+=.0035;if(!reduce)requestAnimationFrame(draw)}
 draw();
+
+// ===== Etusivu 2027: lukupolku, kärkihankkeet, aikajana ja aineistohaku =====
+(function(){
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Lukemisen edistyminen ja aktiivinen osio valikossa
+const bar=$('#readBar');
+const spy=$$('nav [data-spy]').map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+let ticking=false;
+function onScroll(){ticking=false;
+  const h=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0);
+  let cur=null;for(const [a,s] of spy){if(s.getBoundingClientRect().top<innerHeight*.35)cur=a}
+  spy.forEach(([a])=>{a.classList.toggle('on',a===cur);if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+// Kokonaisuus: askeleet ja sivupolku
+const steps=$$('.step'),rail=$$('.story-rail a');
+if(steps.length){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.25});
+  steps.forEach(s=>seen.observe(s));
+  const act=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const i=steps.indexOf(e.target);
+    steps.forEach((s,j)=>s.classList.toggle('on',j===i));
+    rail.forEach((a,j)=>{a.classList.toggle('on',j===i);a.classList.toggle('done',j<i);if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+  })},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>act.observe(s));
+}
+
+// Kärkihankkeet: välilehdet (ilman JS:ää kaikki näkyvät allekkain)
+const tl=$('.ptabs');
+if(tl){
+  const tabs=$$('[role=tab]',tl),panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  tl.hidden=false;$('.ppanels').classList.add('tabs-on');
+  function sel(i,focus,anim){tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on;if(on&&anim&&!RM){panels[j].classList.remove('enter');void panels[j].offsetWidth;panels[j].classList.add('enter')}});if(focus)tabs[i].focus()}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i,false,true));t.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();sel(n,true,true)}})});
+  const fromHash=()=>{const i=panels.findIndex(p=>'#'+p.id===location.hash);if(i>=0){sel(i,false,false);}};
+  sel(0,false,false);fromHash();addEventListener('hashchange',fromHash);
+}
+
+// Aikajana: luvut laskevat näkyviin
+const fmt=n=>n.toLocaleString('fi-FI').replace(/\u00a0/g,'\u2009');
+const counters=$$('[data-count]');
+if(counters.length&&!RM){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now(),D=1400;
+    (function f(t){const p=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=fmt(v).replace('\u2009',' ');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+  counters.forEach(c=>io.observe(c));
+}
+
+})();
