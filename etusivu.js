@@ -115,18 +115,6 @@ paths.forEach(p=>{p.addEventListener('mousemove',e=>tipAt(p,e));p.addEventListen
 fin.querySelectorAll('title').forEach(t=>t.remove());
 show(0);
 })();
-// Contour field (järvimaisema) on canvas
-const cv=document.getElementById('field'),cx=cv.getContext('2d');let W,H,DPR,t=0;
-function rs(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
-addEventListener('resize',rs);rs();
-function n(x,y,z){return Math.sin(x*1.7+z)*Math.cos(y*1.3-z*.7)+Math.sin(x*.6-y*.9+z*.5)*.8+Math.cos(x*2.3+y*1.9-z*.3)*.35}
-function draw(){cx.clearRect(0,0,W,H);const rows=34,step=Math.max(10,W/120);
-  for(let i=0;i<rows;i++){const base=H*.18+i*(H*.85/rows);cx.beginPath();
-    for(let x=-20;x<=W+20;x+=step){const nx=x/W*3,ny=i/rows*3;const y=base+n(nx,ny,t)*22*(0.4+i/rows);x<0?cx.moveTo(x,y):cx.lineTo(x,y)}
-    const a=.05+.13*(i/rows);cx.strokeStyle=i%7===3?`rgba(159,209,181,${a+.08})`:`rgba(160,200,220,${a})`;cx.lineWidth=i%7===3?1.2:.8;cx.stroke()}
-  t+=.0035;if(!reduce)requestAnimationFrame(draw)}
-draw();
-
 // ===== Etusivu 2027: lukupolku, kärkihankkeet, aikajana ja aineistohaku =====
 (function(){
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -154,17 +142,6 @@ if(steps.length){
     rail.forEach((a,j)=>{a.classList.toggle('on',j===i);a.classList.toggle('done',j<i);if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
   })},{rootMargin:'-45% 0px -45% 0px'});
   steps.forEach(s=>act.observe(s));
-}
-
-// Kärkihankkeet: välilehdet (ilman JS:ää kaikki näkyvät allekkain)
-const tl=$('.ptabs');
-if(tl){
-  const tabs=$$('[role=tab]',tl),panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
-  tl.hidden=false;$('.ppanels').classList.add('tabs-on');
-  function sel(i,focus,anim){tabs.forEach((t,j)=>{const on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on;if(on&&anim&&!RM){panels[j].classList.remove('enter');void panels[j].offsetWidth;panels[j].classList.add('enter')}});if(focus)tabs[i].focus()}
-  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i,false,true));t.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();sel(n,true,true)}})});
-  const fromHash=()=>{const i=panels.findIndex(p=>'#'+p.id===location.hash);if(i>=0){sel(i,false,false);}};
-  sel(0,false,false);fromHash();addEventListener('hashchange',fromHash);
 }
 
 // Aikajana: luvut laskevat näkyviin

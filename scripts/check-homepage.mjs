@@ -22,43 +22,82 @@ assert.equal(searchEntries(entries,'').length,58);
 assert.deepEqual(searchEntries([makeEntry({title:'Puu',groupId:'one'}),makeEntry({title:'Puu',groupId:'two'})],'puu','two').map(e=>e.groupId),['two']);
 assert.match(html,/luvut eivät sisällä Oulua/);
 assert.match(readFileSync('karkihankkeet/index.html','utf8'),/id="aluevertailu"/);
-assert.equal((html.match(/class="tab-picture"/g)||[]).length,3);
+assert.ok((html.match(/class="tab-picture"/g)||[]).length>=3);
 assert.match(html,/hidden data-auth-only>Äänestys/);
 assert.match(html,/id="osallistu" hidden data-auth-only/);
 console.log('OK: etusivu, 58 aineistolinkkiä, 36 konseptiosiota, yhteinen haku, viitemaakunnat ja vierailijan näkymä.');
 
-// Exercise the arrival lifecycle without depending on an animation-capable browser.
+// The opening panel and pagination must work independently of the animation.
+import {pageCount,pageFor,isOnPage} from '../etusivu-projects.mjs';
+for(const [n,p] of [[0,1],[1,1],[3,1],[4,2],[6,2],[7,3]])assert.equal(pageCount(n),p);
+assert.equal(pageFor(6),2);
+assert.deepEqual(Array.from({length:7},(_,i)=>i).filter(i=>isOnPage(i,1)),[3,4,5]);
+assert.match(html,/class="ppanels">\s*<header class="hero project-home" id="hanke-aloitus"/);
+assert.ok(html.indexOf('class="ptabs"')<html.indexOf('id="homeIntro"'));
+assert.match(html,/id="tab-aloitus" aria-controls="hanke-aloitus" aria-selected="true"/);
+assert.match(html,/class="intro-wordmark"><i aria-hidden="true"><\/i>SUOMI 2050/);
+assert.match(html,/class="project-pager"[^>]+hidden/);
+assert.match(html,/src="etusivu-projects\.mjs\?v=1"/);
+assert.match(html,/src="etusivu-intro\.js\?v=4"/);
+assert.doesNotMatch(html,/id="homeEdgeBrand"/);
+assert.equal((html.match(/class="tab-picture"/g)||[]).length,(html.match(/class="ppanel" id="hanke-/g)||[]).length);
+const introCss=readFileSync('etusivu.css','utf8');
+assert.match(introCss,/\.home27 \.home-intro-backdrop\{position:absolute;inset:0/);
+assert.match(introCss,/\.home27 \.ppanels>\[hidden\]/);
 const {runInNewContext}=await import('node:vm');
 const introSource=readFileSync('etusivu-intro.js','utf8');
-assert.match(html,/id="homeIntro" hidden/);
-assert.match(html,/id="homeEdgeBrand" aria-hidden="true" hidden/);
-assert.match(html,/src="etusivu-intro\.js\?v=3"/);
-assert.match(html,/id="homeIntroLogo" aria-hidden="true"><i><\/i>SUOMI 2050</);
-const introCss=readFileSync('etusivu.css','utf8');
-assert.match(introCss,/@keyframes hi-logo/);
-assert.doesNotMatch(introCss,/@keyframes hi-logo\{[^}]*rotate/);
-assert.match(introCss,/rotate\(-90deg\)/);
-function intro({seen=false,reduced=false,hash='',search='',blocked=false}={}){
+function intro({seen=false,reduced=false,hash='',search='',blocked=false,observe=false}={}){
   const events=new Map(),storage=new Map(),classes=new Set();
-  if(seen)storage.set('suomi2050.home-intro.v1','1');
-  let timer;
+  if(seen)storage.set('suomi2050.home-intro.panel.v1','1');
+  let timer,observerCallback;
   const target=(name,extras={})=>({...extras,addEventListener:(type,fn)=>events.set(name+':'+type,fn),removeEventListener:type=>events.delete(name+':'+type)});
-  const backdrop=target('backdrop',{hidden:true,contains:()=>false,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}});
-  const brand=target('brand',{hidden:true,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}});
+  const skip=target('skip'),stage={};
+  const panel={hidden:false,querySelector:()=>stage};
+  const backdrop=target('backdrop',{hidden:true,querySelector:s=>s==='button'?skip:null,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}});
   const motion=target('motion',{matches:reduced});
-  const document=target('doc',{getElementById:id=>id==='homeIntro'?backdrop:brand});
-  runInNewContext(introSource,{document,window:target('window',{matchMedia:()=>motion}),location:{hash,search},URLSearchParams,
+  const document=target('doc',{getElementById:id=>id==='homeIntro'?backdrop:id==='hanke-aloitus'?panel:null});
+  const IntersectionObserver=class{constructor(fn){observerCallback=fn}observe(){}disconnect(){}};
+  const window=target('window',{matchMedia:()=>motion,...(observe?{IntersectionObserver}:{})});
+  runInNewContext(introSource,{document,window,IntersectionObserver,location:{hash,search},URLSearchParams,performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},
     sessionStorage:{getItem:key=>{if(blocked)throw Error('disabled');return storage.get(key)},setItem:(key,v)=>storage.set(key,v)},
     setTimeout:fn=>{timer=fn;return 1},clearTimeout:()=>{timer=undefined}});
-  return {backdrop,brand,classes,storage,fire:(name,event)=>events.get(name)?.(event),expire:()=>timer?.()};
+  return {backdrop,classes,storage,fire:(name,event)=>events.get(name)?.(event),expire:()=>timer?.(),visible:()=>observerCallback?.([{isIntersecting:true}])};
 }
-for(const options of [{seen:true},{reduced:true},{hash:'#alueet'},{search:'?no-intro'},{blocked:true}]){
-  const state=intro(options);assert.equal(state.backdrop.hidden,true);assert.equal(state.brand.hidden,false);assert.equal(state.classes.size,0);
+for(const options of [{seen:true},{reduced:true},{hash:'#hanke-jarvi'},{search:'?no-intro'},{blocked:true}]){
+  const state=intro(options);assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);
 }
-for(const event of ['backdrop:animationend','backdrop:click','doc:keydown','window:hashchange','motion:change','timeout']){
+for(const event of ['backdrop:animationend','skip:click','doc:projectchange','window:pagehide','motion:change','timeout']){
   const state=intro();assert.equal(state.backdrop.hidden,false);assert.equal(state.storage.size,1);
-  if(event==='timeout')state.expire();else state.fire(event,{key:'Escape',target:state.backdrop});
-  assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);assert.equal(state.brand.hidden,false);
+  if(event==='timeout')state.expire();else state.fire(event,{target:state.backdrop});
+  assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);
 }
-{const state=intro();state.fire('backdrop:animationend',{target:{}});assert.equal(state.backdrop.hidden,false);}
-console.log('OK: aloitusanimaatio, logoon liukuva sanamerkki, 90° reunalogo, ohitus, istuntokohtaisuus, syvälinkit ja vähennetty liike.');
+{const state=intro({hash:'#alueet',observe:true});assert.equal(state.backdrop.hidden,true);state.visible();assert.equal(state.backdrop.hidden,false);state.fire('doc:projectchange');assert.equal(state.backdrop.hidden,true);}
+{const state=intro({observe:true});state.fire('doc:projectchange');state.visible();assert.equal(state.backdrop.hidden,true);}
+console.log('OK: yhteinen aloitusikkuna, kolme korttia sivulla, sivutus, rajattu animaatio, ohitus, istuntokohtaisuus, syvälinkit ja vähennetty liike.');
+// Exercise the actual controller with seven simulated regions without adding fictional projects.
+function switcher(n,hash=''){
+  const node=(id,controls)=>({id,hidden:false,attrs:{'aria-controls':controls},handlers:{},classList:{add(){},remove(){}},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.handlers[k]=f},focus(){this.focused=true},scrollIntoView(){this.scrolled=true}});
+  const panels=Array.from({length:n+1},(_,i)=>node('panel-'+i));
+  const tabs=panels.map((p,i)=>node('tab-'+i,p.id));
+  const prev=node('prev'),next=node('next'),count=node('count'),pager=node('pager'),root=node('root'),container=node('panels');
+  pager.querySelector=s=>({'[data-page-prev]':prev,'[data-page-next]':next,'[data-page-count]':count}[s]);
+  root.querySelectorAll=()=>tabs.slice(1);root.querySelector=s=>s==='#tab-aloitus'?tabs[0]:pager;
+  const events={},location={hash};
+  const document={querySelector:s=>s==='.project-switcher'?root:container,getElementById:id=>panels.find(p=>p.id===id),dispatchEvent(){}};
+  runInNewContext(readFileSync('etusivu-projects.mjs','utf8').replaceAll('export const','const'),{document,location,Event,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>f(),addEventListener:(k,f)=>events[k]=f});
+  return {panels,tabs,prev,next,count,pager,location,events};
+}
+{
+  const s=switcher(7);
+  const visible=()=>s.tabs.slice(1).filter(t=>!t.hidden).map(t=>t.id);
+  assert.deepEqual(visible(),['tab-1','tab-2','tab-3']);
+  assert.equal(s.panels[0].hidden,false);assert.equal(s.count.textContent,'1 / 3');
+  s.next.handlers.click();assert.deepEqual(visible(),['tab-4','tab-5','tab-6']);assert.equal(s.panels[0].hidden,false);
+  s.tabs[4].handlers.click();assert.equal(s.panels[4].hidden,false);assert.equal(s.panels[0].hidden,true);
+  s.next.handlers.click();assert.deepEqual(visible(),['tab-7']);assert.equal(s.panels[7].hidden,false);assert.equal(s.next.disabled,true);
+  s.prev.handlers.click();assert.equal(s.panels[4].hidden,false);
+  s.tabs[0].handlers.click();assert.equal(s.panels[0].hidden,false);
+  s.location.hash='#panel-7';s.events.hashchange();assert.equal(s.panels[7].hidden,false);assert.equal(s.panels[7].scrolled,true);
+}
+{const s=switcher(3);assert.equal(s.pager.hidden,true);assert.equal(s.panels.filter(p=>!p.hidden).length,1);}
+console.log('OK: sivutuksen ohjain testattu myös seitsemällä alueella, paluu aloitukseen ja syvälinkki viimeiselle sivulle.');
