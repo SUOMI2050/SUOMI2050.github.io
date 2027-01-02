@@ -6,7 +6,7 @@
     "@neondatabase/serverless": "^1.2.2"
   },
   "scripts": {
-    "build": "npm --prefix backend run build && python3 scripts/check-workspace.py && node scripts/tag-editable.mjs --check && python3 scripts/check-public-view.py && node scripts/check-calculators.cjs && node scripts/check-votes.cjs && node scripts/check-scenarios.mjs && node scripts/check-release-consistency.mjs && node scripts/check-section-rail.mjs && node scripts/check-homepage.mjs && node scripts/check-site-menu.mjs",
+    "build": "npm --prefix backend run build && python3 scripts/check-workspace.py && node scripts/tag-editable.mjs --check && python3 scripts/check-public-view.py && node scripts/check-calculators.cjs && node scripts/check-votes.cjs && node scripts/check-scenarios.mjs && node scripts/check-release-consistency.mjs && node scripts/check-section-rail.mjs && node scripts/check-homepage.mjs && node scripts/check-site-menu.mjs && node scripts/check-english.mjs",
     "start": "node --env-file-if-exists=.env.local backend/functions/local.mjs",
     "test": "npm --prefix backend test"
   },

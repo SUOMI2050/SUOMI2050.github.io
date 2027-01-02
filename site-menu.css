@@ -29,3 +29,9 @@
 }
 @media(prefers-reduced-motion:reduce){.site-menu-toggle span{transition:none}}
 @media print{.site-menu-page .site-menu{display:none!important}}
+/* Compact bilingual navigation; no extra header row. */
+.language-switch{position:fixed;top:calc(13px + env(safe-area-inset-top,0px));right:59px;z-index:1099;display:flex;align-items:center;gap:2px;background:#102e27;border:1px solid #ffffff36;border-radius:8px;padding:2px;font:700 12px/1 system-ui,sans-serif;box-shadow:0 2px 8px #102e2726}
+.language-switch a{display:grid;place-items:center;min-width:32px;height:30px;color:#edf3ed;text-decoration:none;border-radius:5px}
+.language-switch a[aria-current="true"]{background:#a4d5ba;color:#102e27}
+.language-switch a:focus-visible{outline:2px solid #e8c278;outline-offset:2px}
+@media print{.language-switch{display:none!important}}

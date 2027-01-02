@@ -87,7 +87,7 @@ assert.match(html,/<details id="home-menu" class="site-menu">\s*<summary[^>]*ari
 const menuMarkup=html.match(/<details id="home-menu"[\s\S]*?<\/details>/)?.[0];
 assert.ok(menuMarkup);
 for(const item of ['class="brand"','class="navlinks"','id="auth-nav"','class="nav-find"','data-auth-only'])assert.ok(menuMarkup.includes(item));
-assert.match(html,/src="etusivu-menu\.js\?v=2"/);
+assert.match(html,/src="etusivu-menu\.js\?v=3"/);
 assert.match(readFileSync('site-menu.css','utf8'),/\.site-menu:not\(\[open\]\) \.site-menu-panel\{display:none!important\}/);
 {
   const events={},inside={},outside={},toggle={focus(){this.focused=true}};

@@ -25,20 +25,22 @@ export function projectForPath(path) {
   const leaf=path.split('/').pop()?.replace(/(?:-syventava)?\.html$/,'');
   return path.includes('/karkihankkeet/') ? aliases[leaf] : undefined;
 }
-export function linksFor(project) {
-  return sections.map(([file,label,icon],i)=>({number:String(i+1).padStart(2,'0'),label,icon,file:(project==='jarvi2050'&&file==='elinvoima'?'matkailu':file)+'.html'}));
+const englishLabels = ["Regional baseline","Strategic objective","Ownership and governance","Funding and investment","Production and value chain","Logistics and infrastructure","Research and product development","Education, skills and workforce","Markets, exports and promotion","Housing and regional vitality","Impacts, viability and risks","Implementation and partners"];
+export function linksFor(project,english=false) {
+  return sections.map(([file,label,icon],i)=>({number:String(i+1).padStart(2,'0'),label:english?(project==='jarvi2050'&&i===9?'Housing, tourism and regional vitality':englishLabels[i]):label,icon,file:(project==='jarvi2050'&&file==='elinvoima'?'matkailu':file)+'.html'}));
 }
 function mount() {
   const project=projectForPath(location.pathname);
   if (!project || document.querySelector('.section-rail')) return;
   const leaf=location.pathname.split('/').pop();
   const current=project==='jarvi2050'&&['asuminen.html','yhteiso.html'].includes(leaf)?'matkailu.html':leaf;
-  const base='/karkihankkeet/'+project+'/';
+  const english=location.pathname.startsWith('/en/');
+  const base=(english?'/en':'')+'/karkihankkeet/'+project+'/';
   const rail=document.createElement('aside');
   rail.className='section-rail';
-  rail.setAttribute('aria-label',projectNames[project]+' – osiot');
+  rail.setAttribute('aria-label',projectNames[project]+(english?' – sections':' – osiot'));
   const svg=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
-  rail.innerHTML='<button class="section-rail-toggle" type="button" aria-expanded="false" aria-controls="section-rail-links" aria-label="Avaa osiot"><span class="section-rail-name">'+projectNames[project]+'</span>'+svg('M8 5h13 M8 12h13 M8 19h13 M3 5h1 M3 12h1 M3 19h1')+'</button><nav id="section-rail-links" aria-label="12 valmisteluosiota">'+linksFor(project).map(({number,label,icon,file})=>'<a href="'+base+file+'" aria-label="'+number+' '+label+'"'+(file===current?' aria-current="page"':'')+'><span class="section-rail-label">'+number+' '+label+'</span><span class="section-rail-symbol">'+svg(icon)+'<small>'+number+'</small></span></a>').join('')+'</nav>';
+  rail.innerHTML='<button class="section-rail-toggle" type="button" aria-expanded="false" aria-controls="section-rail-links" aria-label="'+(english?'Open sections':'Avaa osiot')+'"><span class="section-rail-name">'+projectNames[project]+'</span>'+svg('M8 5h13 M8 12h13 M8 19h13 M3 5h1 M3 12h1 M3 19h1')+'</button><nav id="section-rail-links" aria-label="'+(english?'12 concept sections':'12 valmisteluosiota')+'">'+linksFor(project,english).map(({number,label,icon,file})=>'<a href="'+base+file+'" aria-label="'+number+' '+label+'"'+(file===current?' aria-current="page"':'')+'><span class="section-rail-label">'+number+' '+label+'</span><span class="section-rail-symbol">'+svg(icon)+'<small>'+number+'</small></span></a>').join('')+'</nav>';
   const toggle=rail.querySelector('button');
   let pinned=false, hovering=false, keyboard=false;
   const expanded=()=>pinned||hovering||keyboard;
@@ -46,7 +48,7 @@ function mount() {
     const open=expanded();
     rail.classList.toggle('is-open',open);
     toggle.setAttribute('aria-expanded',String(open));
-    toggle.setAttribute('aria-label',open?'Sulje osiot':'Avaa osiot');
+    toggle.setAttribute('aria-label',english?(open?'Close sections':'Open sections'):(open?'Sulje osiot':'Avaa osiot'));
   }
   function close(){pinned=hovering=keyboard=false;sync();}
   toggle.addEventListener('click',()=>{if(expanded())close();else{pinned=true;sync();}});

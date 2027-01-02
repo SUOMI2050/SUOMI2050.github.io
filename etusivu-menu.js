@@ -19,3 +19,14 @@
     if(link)close(true);
   });
 })();
+/* Persist explicit language selections without redirecting deep links. */
+if(typeof location!=='undefined'&&typeof document.querySelectorAll==='function'){
+  const key='suomi2050.language';
+  const switches=document.querySelectorAll('.language-switch a[data-language]');
+  switches.forEach(link=>link.addEventListener('click',()=>{
+    try{localStorage.setItem(key,link.dataset.language)}catch{}
+  }));
+  try{
+    if(location.pathname==='/'&&!location.hash&&!location.search&&localStorage.getItem(key)==='en'&&(!document.referrer||new URL(document.referrer).origin!==location.origin))location.replace('/en/');
+  }catch{}
+}

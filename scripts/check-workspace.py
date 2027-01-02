@@ -20,14 +20,14 @@ class Page(HTMLParser):
                 self.links.append(d[attr])
 
 pages={}
-paths=[root/"index.html", *sorted((root/"valmistelu").rglob("*.html")), *sorted((root/"karkihankkeet").rglob("*.html")), *sorted((root/"aanestys").rglob("*.html"))]
+paths=[root/"index.html", *sorted((root/"en").rglob("*.html")), *sorted((root/"valmistelu").rglob("*.html")), *sorted((root/"karkihankkeet").rglob("*.html")), *sorted((root/"aanestys").rglob("*.html"))]
 for p in paths:
     parser=Page(); parser.feed(p.read_text(encoding="utf-8")); pages[p.resolve()]=parser
 for page, parser in pages.items():
     for href in parser.links:
         u=urlsplit(href)
         if u.scheme or u.netloc: continue
-        target=(page.parent / unquote(u.path)).resolve() if u.path else page
+        target=(root / unquote(u.path).lstrip("/")).resolve() if u.path.startswith("/") else ((page.parent / unquote(u.path)).resolve() if u.path else page)
         if target.is_dir(): target=target/"index.html"
         assert target.is_file(), f"Broken local link {page.relative_to(root)}: {href}"
         if u.fragment and target in pages:
