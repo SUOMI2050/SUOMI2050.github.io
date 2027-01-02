@@ -471,3 +471,29 @@ footer{background:#0d201e}
 @media (prefers-reduced-motion:reduce){.step{opacity:1;transform:none}.bar-row b::before,.vis-strat div{transform:none;opacity:1}.net-l{stroke-dashoffset:0}}
 .vis-quote cite{position:relative;z-index:1}
 .vis-quote .vq-year{opacity:.55}
+
+/* Compact public entry and a shared, accessible material directory. */
+.editorial-home.home27 .hero-inner{padding:96px 0 42px}
+.home27 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.home27 .hero-tools{min-width:0}
+.home27 .hero-tools .finder{margin-top:0}
+.home27 .finder-hits{position:relative;top:auto;margin-top:8px;max-height:300px}
+.home27 .finder-all{margin-top:8px;padding:8px 12px;border:1px solid var(--aurora);border-radius:8px;background:transparent;color:var(--aurora);font:inherit;cursor:pointer}
+.home27 .ptabs{margin-top:24px}
+.home27 .ptabs button{padding:0;overflow:hidden}
+.home27 .tab-picture{display:block;width:100%;height:clamp(60px,8vw,108px);object-fit:cover}
+.home27 .tab-copy{display:block;padding:12px}
+.home27 .tab-product{display:block;color:#dbe6e1;font-size:.82rem;margin-top:5px;line-height:1.35}
+.home27 .psections>summary,.home27 .story-history>summary{cursor:pointer;font-weight:650;padding:12px;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
+.home27 .psections[open]>summary{margin-bottom:10px}
+.home27 .story-history{margin-top:20px}
+.home27 .story-history .arc{margin-top:12px;max-width:none}
+.home27 .dir-concept summary{cursor:pointer;color:#153f32;font-weight:650;padding:4px 0}
+.home27 .dir-concept h3{margin-top:12px}
+.home27 .region-source{font-size:.82rem;color:#c0d0c8;margin:8px 0 14px}
+.home27 .region-source a{color:inherit;text-decoration:underline}
+.home27 .legacy-anchor,.home27 #yhteinen-kokonaisuus{scroll-margin-top:96px}
+@media(max-width:900px){.home27 .hero-grid{grid-template-columns:1fr;gap:24px}.editorial-home.home27 .hero-inner{padding:90px 0 32px}.home27 .hero-tools .finder{max-width:none}}
+@media(max-width:620px){.home27 .tab-copy{padding:8px}.home27 .tab-product{font-size:.72rem}.home27 .ptabs button b{font-size:.78rem;overflow-wrap:anywhere}.home27 .story-history .arc{padding:14px}}
+.home27 .story-history .arc{--ink:#f3efe6;--muted:#b5c6bf;--line:rgba(243,239,230,.12);--aurora:#9fd1b5;--sun:#f2c36b;color:var(--ink);background:#15302c}
+.home27 .story-history .arc-note{color:#b5c6bf}

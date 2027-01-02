@@ -62,7 +62,7 @@ const paths=[...fin.querySelectorAll('.mk')];
 const SRC='Lähde: Tilastokeskus, väestörakenne (taulukko 11ra), maakuntarajat 2025.';
 const fmt=(x,d=1)=>x.toLocaleString('fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),1)+' %';
-const HK={MK08:'Etelä-Kymenlaakso: energia- ja datakeskusteknologia',MK10:'Etelä-Savo: puurakentamisen keidas',MK17:'Oulu: ympäristö- ja infrastruktuuriteknologia',MK19:'Kemi: ympäristö- ja infrastruktuuriteknologia'};
+const HK={MK08:'Etelä-Kymenlaakso: teollinen lämmöntalteenotto',MK10:'Etelä-Savo: puurakenteinen yhteisöasuminen',MK17:'Oulu: vedenkäsittelyn tutkimus ja tuotekehitys',MK19:'Kemi: modulaarisen vedenkäsittelyn mahdollinen valmistus'};
 const views=[
  {tag:'Väestö',title:'Väestö keskittyy',text:'Väkiluvun muutos 1990–2025. Uusimaa on kasvanut lähes puolella, kun Kainuu on menettänyt neljänneksen asukkaistaan. Samalla monen alueen asunnot, koulut ja tehtaat ovat vajaakäytössä.',i:0,f:sgn,div:true,lo:'#e58a6c',hi:'#9fd1b5',all:true},
  {tag:'Muuttoliike',title:'Moni lähtee synnyinseudultaan',text:'Kuinka suuri osa maakunnassa syntyneistä asuu siellä yhä (2025). Kainuussa ja Etelä-Savossa syntyneistä noin puolet asuu nykyään muualla.',i:1,f:x=>fmt(x)+' %',lo:'#e58a6c',hi:'#9fd1b5',c0:'#3a2a2c',all:false},
@@ -176,43 +176,4 @@ if(counters.length&&!RM){
   counters.forEach(c=>io.observe(c));
 }
 
-// Aineistohaku: hakemisto on HTML:ssä, haku lukee sen
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const idx=[];const seenHref=new Set();
-$$('.dir-item').forEach(a=>{const g=a.closest('.dir-group');idx.push({a,href:a.getAttribute('href'),title:$('b',a).textContent,desc:$('span',a).textContent,group:$('h3',g).textContent,text:norm(a.textContent+' '+(a.dataset.k||'')+' '+$('h3',g).textContent)});seenHref.add(a.getAttribute('href'))});
-$$('.psections ol a').forEach(a=>{const h=a.getAttribute('href');if(seenHref.has(h))return;seenHref.add(h);const p=a.closest('.ppanel'),name=$('h3',p).textContent,t=a.textContent.replace(/^\d+/,'').trim();idx.push({href:h,title:name+': '+t,desc:'Konseptin osio '+$('i',a).textContent+' · '+$('small',p).textContent,group:'Kärkihankkeen osio',text:norm(name+' '+t+' '+$('small',p).textContent)})});
-function search(q){const w=norm(q).split(/\s+/).filter(Boolean);if(!w.length)return [];return idx.map(it=>{let s=0;for(const x of w){const i=it.text.indexOf(x);if(i<0)return null;s+=(norm(it.title).includes(x)?3:1)}return [s,it]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-// Hero: pikahaku
-const hi=$('#heroFind'),hl=$('#heroHits');
-if(hi&&hl){
-  let res=[],act=-1;
-  function render(){const q=hi.value.trim();if(!q){hl.hidden=true;hi.setAttribute('aria-expanded','false');return}
-    res=search(q).slice(0,7);act=res.length?0:-1;
-    hl.innerHTML=res.length?res.map((r,i)=>'<li role="option" id="hh'+i+'" aria-selected="'+(i===act)+'"><a href="'+esc(r.href)+'"><small>'+esc(r.group)+'</small><b>'+esc(r.title)+'</b><span>'+esc(r.desc)+'</span></a></li>').join(''):'<li class="none" role="option" aria-disabled="true">Ei osumia. <a href="#aineistot">Selaa kaikkia aineistoja</a></li>';
-    hl.hidden=false;hi.setAttribute('aria-expanded','true');hi.setAttribute('aria-activedescendant',act>=0?'hh'+act:'')}
-  function move(d){if(!res.length)return;act=(act+d+res.length)%res.length;$$('[role=option]',hl).forEach((o,i)=>o.setAttribute('aria-selected',i===act));hi.setAttribute('aria-activedescendant','hh'+act);$('#hh'+act)?.scrollIntoView({block:'nearest'})}
-  hi.addEventListener('input',render);hi.addEventListener('focus',render);
-  hi.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'){if(act>=0&&res[act]){e.preventDefault();location.href=res[act].href}else{e.preventDefault();const d=$('#dirFind');d.value=hi.value;d.dispatchEvent(new Event('input'));$('#aineistot').scrollIntoView({behavior:RM?'auto':'smooth'})}}else if(e.key==='Escape'){hi.value='';render()}});
-  document.addEventListener('click',e=>{if(!e.target.closest('.finder')){hl.hidden=true;hi.setAttribute('aria-expanded','false')}});
-}
-
-// Hakemisto: rajaus hakusanalla ja aiheella
-const di=$('#dirFind'),chips=$('.dir-chips'),cnt=$('#dirCount'),empty=$('.dir-empty');
-if(di){
-  chips.hidden=false;let grp='';
-  const items=$$('.dir-item');items.forEach(a=>{a.dataset.t=$('b',a).textContent;a.dataset.d=$('span',a).textContent});
-  function mark(s,w){let out=esc(s);for(const x of w){if(!x)continue;out=out.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')}return out}
-  function apply(){const q=di.value.trim(),w=norm(q).split(/\s+/).filter(Boolean),raw=q.split(/\s+/).filter(Boolean);let n=0;
-    $$('.dir-group').forEach(g=>{let gn=0;const okG=!grp||g.dataset.group===grp;
-      $$('.dir-item',g).forEach(a=>{const t=norm(a.textContent+' '+(a.dataset.k||'')+' '+$('h3',g).textContent);const ok=okG&&w.every(x=>t.includes(x));a.parentElement.hidden=!ok;if(ok){gn++;$('b',a).innerHTML=mark(a.dataset.t,raw);$('span',a).innerHTML=mark(a.dataset.d,raw)}});
-      g.hidden=!gn;n+=gn});
-    empty.hidden=n>0;cnt.textContent=(q||grp)?(n?n+' aineisto'+(n===1?'':'a'):''):items.length+' aineistoa';}
-  di.addEventListener('input',apply);
-  $$('button',chips).forEach(b=>b.addEventListener('click',()=>{grp=b.dataset.g;$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
-  $$('[data-try]',empty).forEach(b=>b.addEventListener('click',()=>{di.value=b.dataset.try;grp='';$$('button',chips).forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===''));apply();di.focus()}));
-  $$('a[href="#aineistot"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>di.focus({preventScroll:true}),RM?0:500)));
-  apply();
-}
 })();
