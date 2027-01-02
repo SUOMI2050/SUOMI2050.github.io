@@ -83,12 +83,12 @@ assert.doesNotMatch(introSource,/sessionStorage/);
 console.log('OK: yhteinen aloitusikkuna, sivutus, animaatio jokaisella latauksella, ohitus, syvälinkit ja vähennetty liike.');
 
 // Navigation remains closed on load; all links and the auth/preview host are inside it.
-assert.match(html,/<details id="home-menu" class="home-menu">\s*<summary[^>]*aria-label="Päävalikko"/);
+assert.match(html,/<details id="home-menu" class="site-menu">\s*<summary[^>]*aria-label="Päävalikko"/);
 const menuMarkup=html.match(/<details id="home-menu"[\s\S]*?<\/details>/)?.[0];
 assert.ok(menuMarkup);
 for(const item of ['class="brand"','class="navlinks"','id="auth-nav"','class="nav-find"','data-auth-only'])assert.ok(menuMarkup.includes(item));
-assert.match(html,/src="etusivu-menu\.js\?v=1"/);
-assert.match(introCss,/\.home27 \.home-menu:not\(\[open\]\) \.home-menu-content\{display:none\}/);
+assert.match(html,/src="etusivu-menu\.js\?v=2"/);
+assert.match(readFileSync('site-menu.css','utf8'),/\.site-menu:not\(\[open\]\) \.site-menu-panel\{display:none!important\}/);
 {
   const events={},inside={},outside={},toggle={focus(){this.focused=true}};
   const menu={open:false,querySelector:()=>toggle,contains:el=>el===inside,addEventListener:(type,fn)=>events['menu:'+type]=fn};

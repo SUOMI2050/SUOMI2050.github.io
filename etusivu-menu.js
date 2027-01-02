@@ -15,7 +15,7 @@
     if(menu.open&&!menu.contains(event.target))close(menu.contains(document.activeElement));
   });
   menu.addEventListener('click',event=>{
-    const link=event.target.closest('a[data-spy],a.nav-find');
+    const link=event.target.closest('a[href^="#"]:not(#auth-nav)');
     if(link)close(true);
   });
 })();
