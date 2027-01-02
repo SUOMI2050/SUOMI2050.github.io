@@ -12,6 +12,9 @@ PAGES={'index.html':'home','karkihankkeet/alueet/index.html':'regions','karkihan
 # The 12 canonical JÄRVI 2050 concept sections (section 10 uses matkailu.html).
 for slug in ('lahtotilanne','strategia','omistus','rahoitus','tuotanto','logistiikka','tutkimus','osaaminen','vienti','matkailu','vaikutukset','toteutus','asuminen','yhteiso'):
  PAGES['karkihankkeet/jarvi2050/'+slug+'.html']='jarvi-'+slug
+# The 12 canonical KAAKKO 2050 concept sections.
+for slug in ('lahtotilanne','strategia','omistus','rahoitus','tuotanto','logistiikka','tutkimus','osaaminen','vienti','elinvoima','vaikutukset','toteutus'):
+ PAGES['karkihankkeet/kaakkois2050/'+slug+'.html']='kaakko-'+slug
 ATTRS={'alt','aria-label','placeholder','title','aria-description'}
 def clean(s):return s.strip()
 class Extract(HTMLParser):
