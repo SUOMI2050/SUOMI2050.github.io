@@ -32,16 +32,18 @@ const {runInNewContext}=await import('node:vm');
 const introSource=readFileSync('etusivu-intro.js','utf8');
 assert.match(html,/id="homeIntro" hidden/);
 assert.match(html,/id="homeEdgeBrand" aria-hidden="true" hidden/);
-assert.match(html,/src="etusivu-intro\.js\?v=2"/);
+assert.match(html,/src="etusivu-intro\.js\?v=3"/);
+assert.match(html,/id="homeIntroLogo" aria-hidden="true"><i><\/i>SUOMI 2050</);
 const introCss=readFileSync('etusivu.css','utf8');
-assert.match(introCss,/@keyframes home-intro-wordmark/);
+assert.match(introCss,/@keyframes hi-logo/);
+assert.doesNotMatch(introCss,/@keyframes hi-logo\{[^}]*rotate/);
 assert.match(introCss,/rotate\(-90deg\)/);
 function intro({seen=false,reduced=false,hash='',search='',blocked=false}={}){
   const events=new Map(),storage=new Map(),classes=new Set();
   if(seen)storage.set('suomi2050.home-intro.v1','1');
   let timer;
   const target=(name,extras={})=>({...extras,addEventListener:(type,fn)=>events.set(name+':'+type,fn),removeEventListener:type=>events.delete(name+':'+type)});
-  const backdrop=target('backdrop',{hidden:true,contains:()=>false});
+  const backdrop=target('backdrop',{hidden:true,contains:()=>false,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}});
   const brand=target('brand',{hidden:true,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}});
   const motion=target('motion',{matches:reduced});
   const document=target('doc',{getElementById:id=>id==='homeIntro'?backdrop:brand});
@@ -53,9 +55,10 @@ function intro({seen=false,reduced=false,hash='',search='',blocked=false}={}){
 for(const options of [{seen:true},{reduced:true},{hash:'#alueet'},{search:'?no-intro'},{blocked:true}]){
   const state=intro(options);assert.equal(state.backdrop.hidden,true);assert.equal(state.brand.hidden,false);assert.equal(state.classes.size,0);
 }
-for(const event of ['brand:animationend','backdrop:click','doc:keydown','window:hashchange','motion:change','timeout']){
-  const state=intro();assert.equal(state.backdrop.hidden,false);assert.ok(state.classes.has('is-arriving'));assert.equal(state.storage.size,1);
-  if(event==='timeout')state.expire();else state.fire(event,{key:'Escape'});
+for(const event of ['backdrop:animationend','backdrop:click','doc:keydown','window:hashchange','motion:change','timeout']){
+  const state=intro();assert.equal(state.backdrop.hidden,false);assert.equal(state.storage.size,1);
+  if(event==='timeout')state.expire();else state.fire(event,{key:'Escape',target:state.backdrop});
   assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);assert.equal(state.brand.hidden,false);
 }
-console.log('OK: aloitusanimaatio, 90° reunalogo, ohitus, istuntokohtaisuus, syvälinkit ja vähennetty liike.');
+{const state=intro();state.fire('backdrop:animationend',{target:{}});assert.equal(state.backdrop.hidden,false);}
+console.log('OK: aloitusanimaatio, logoon liukuva sanamerkki, 90° reunalogo, ohitus, istuntokohtaisuus, syvälinkit ja vähennetty liike.');

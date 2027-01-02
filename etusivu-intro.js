@@ -22,7 +22,6 @@
     ended = true;
     clearTimeout(timeout);
     backdrop.hidden = true;
-    brand.classList.remove('is-arriving');
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('focusin', onFocus);
     window.removeEventListener('pagehide', finish);
@@ -48,6 +47,7 @@
         layer.appendChild(path);
       });
     }
+    placeLogo();
     backdrop.classList.add('is-playing');
     const year = document.getElementById('homeIntroYear');
     if (!year || typeof requestAnimationFrame !== 'function') return;
@@ -62,6 +62,26 @@
       if (t < 3.1) requestAnimationFrame(tick);
     })(start);
   }
+  // Start large in the middle and end exactly on the navigation logo.
+  function placeLogo() {
+    const logo = document.getElementById('homeIntroLogo');
+    const nav = document.querySelector('#nav .brand');
+    if (!logo || !nav || !window.innerWidth) return;
+    const r = nav.getBoundingClientRect();
+    const base = parseFloat(getComputedStyle(nav).fontSize) || 15.2;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const natural = nav.scrollWidth || 140;
+    const s = Math.max(1.6, Math.min(4.2, vw * .72 / natural));
+    logo.style.setProperty('--fs', base * s + 'px');
+    const w = logo.offsetWidth, h = logo.offsetHeight;
+    const x0 = (vw - w) / 2, y0 = (vh - h) / 2 - vh * .02;
+    const onNav = r.width > 0 && r.bottom > 0;
+    logo.style.setProperty('--x0', x0 + 'px');
+    logo.style.setProperty('--y0', y0 + 'px');
+    logo.style.setProperty('--x1', (onNav ? r.left : x0) + 'px');
+    logo.style.setProperty('--y1', (onNav ? r.top + (r.height - h / s) / 2 : y0) + 'px');
+    logo.style.setProperty('--k', onNav ? 1 / s : 1);
+  }
   function onKey(event) {
     // Do not swallow normal keyboard navigation or trap focus.
     if (event.key === 'Escape' || event.key === 'Tab') finish();
@@ -70,17 +90,17 @@
     if (!backdrop.contains(event.target)) finish();
   }
   backdrop.addEventListener('click', finish, {once:true});
-  brand.addEventListener('animationend', finish, {once:true});
+  // The logo lives inside the backdrop, so only the backdrop's own fade ends the scene.
+  backdrop.addEventListener('animationend', event => { if (event.target === backdrop) finish(); });
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('focusin', onFocus);
   window.addEventListener('pagehide', finish);
   window.addEventListener('hashchange', finish);
   motion.addEventListener?.('change', finish);
   backdrop.hidden = false;
-  brand.classList.add('is-arriving');
   document.documentElement?.classList.add('hi-on');
   if (document.readyState && document.readyState !== 'loading') build();
   else document.addEventListener('DOMContentLoaded', build, {once:true});
   // Also releases the screen when CSS or animation events are unavailable.
-  timeout = setTimeout(finish, 6600);
+  timeout = setTimeout(finish, 7200);
 })();
