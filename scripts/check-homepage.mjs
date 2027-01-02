@@ -26,3 +26,36 @@ assert.equal((html.match(/class="tab-picture"/g)||[]).length,3);
 assert.match(html,/hidden data-auth-only>Äänestys/);
 assert.match(html,/id="osallistu" hidden data-auth-only/);
 console.log('OK: etusivu, 58 aineistolinkkiä, 36 konseptiosiota, yhteinen haku, viitemaakunnat ja vierailijan näkymä.');
+
+// Exercise the arrival lifecycle without depending on an animation-capable browser.
+const {runInNewContext}=await import('node:vm');
+const introSource=readFileSync('etusivu-intro.js','utf8');
+assert.match(html,/id="homeIntro" hidden/);
+assert.match(html,/id="homeEdgeBrand" aria-hidden="true" hidden/);
+assert.match(html,/src="etusivu-intro\.js\?v=1"/);
+const introCss=readFileSync('etusivu.css','utf8');
+assert.match(introCss,/@keyframes home-intro-wordmark/);
+assert.match(introCss,/rotate\(-90deg\)/);
+function intro({seen=false,reduced=false,hash='',search='',blocked=false}={}){
+  const events=new Map(),storage=new Map(),classes=new Set();
+  if(seen)storage.set('suomi2050.home-intro.v1','1');
+  let timer;
+  const target=(name,extras={})=>({...extras,addEventListener:(type,fn)=>events.set(name+':'+type,fn),removeEventListener:type=>events.delete(name+':'+type)});
+  const backdrop=target('backdrop',{hidden:true,contains:()=>false});
+  const brand=target('brand',{hidden:true,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}});
+  const motion=target('motion',{matches:reduced});
+  const document=target('doc',{getElementById:id=>id==='homeIntro'?backdrop:brand});
+  runInNewContext(introSource,{document,window:target('window',{matchMedia:()=>motion}),location:{hash,search},URLSearchParams,
+    sessionStorage:{getItem:key=>{if(blocked)throw Error('disabled');return storage.get(key)},setItem:(key,v)=>storage.set(key,v)},
+    setTimeout:fn=>{timer=fn;return 1},clearTimeout:()=>{timer=undefined}});
+  return {backdrop,brand,classes,storage,fire:(name,event)=>events.get(name)?.(event),expire:()=>timer?.()};
+}
+for(const options of [{seen:true},{reduced:true},{hash:'#alueet'},{search:'?no-intro'},{blocked:true}]){
+  const state=intro(options);assert.equal(state.backdrop.hidden,true);assert.equal(state.brand.hidden,false);assert.equal(state.classes.size,0);
+}
+for(const event of ['brand:animationend','backdrop:click','doc:keydown','window:hashchange','motion:change','timeout']){
+  const state=intro();assert.equal(state.backdrop.hidden,false);assert.ok(state.classes.has('is-arriving'));assert.equal(state.storage.size,1);
+  if(event==='timeout')state.expire();else state.fire(event,{key:'Escape'});
+  assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);assert.equal(state.brand.hidden,false);
+}
+console.log('OK: aloitusanimaatio, 90° reunalogo, ohitus, istuntokohtaisuus, syvälinkit ja vähennetty liike.');
