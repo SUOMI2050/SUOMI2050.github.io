@@ -503,12 +503,12 @@ footer{background:#0d201e}
 .home27 .home-intro-backdrop{
   position:fixed;inset:0;z-index:10000;
   background:radial-gradient(ellipse at 50% 43%,#214a40 0%,#142f2b 36%,#0d201e 78%);
-  overflow:hidden;animation:home-intro-backdrop 2.6s ease both
+  overflow:hidden;animation:home-intro-backdrop 6s ease both
 }
 .home27 .home-intro-rays{
   position:absolute;left:50%;top:50%;width:min(68vw,720px);height:min(68vw,720px);
   transform:translate(-50%,-50%);pointer-events:none;
-  animation:home-intro-rays 1.15s cubic-bezier(.2,.7,.25,1) both
+  animation:home-intro-rays 1.6s cubic-bezier(.2,.7,.25,1) 3.2s both
 }
 .home27 .home-intro-rays i{
   position:absolute;inset:11%;border:1px solid #c47a52;border-radius:50%;
@@ -535,7 +535,7 @@ footer{background:#0d201e}
 .home27 .home-edge-brand i{display:block;width:.58em;height:.58em;flex:none;border-radius:50%;background:#f2c36b}
 .home27 .home-edge-brand b{color:#9fd1b5;font-weight:700}
 .home27 .home-edge-brand.is-arriving{
-  z-index:10001;animation:home-intro-wordmark 2.6s cubic-bezier(.25,.75,.25,1) both
+  z-index:10001;animation:home-intro-wordmark 2.6s cubic-bezier(.25,.75,.25,1) 3.4s both
 }
 @keyframes home-intro-wordmark{
   0%{left:50%;top:50%;font-size:clamp(28px,6.8vw,92px);transform:translate(-50%,-50%) scale(.91);opacity:0;letter-spacing:.21em;background:transparent}
@@ -548,14 +548,58 @@ footer{background:#0d201e}
   to{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(18deg)}
 }
 @keyframes home-intro-backdrop{
-  0%,60%{opacity:1;visibility:visible}
+  0%,81%{opacity:1;visibility:visible}
   99%{opacity:0;visibility:visible}
   100%{opacity:0;visibility:hidden;pointer-events:none}
 }
 @media(max-width:620px){
   .home27 .home-edge-brand{--edge-x:max(10px,calc(env(safe-area-inset-left) + 8px));--edge-y:142px}
 }
+/* The arrival scene: regions drawn, three pilots lit, a century counted to 2050. */
+.home27 .hi-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,96px);padding:72px 24px 96px;opacity:0}
+.home27 .is-playing .hi-stage{animation:hi-stage 3.8s ease both}
+.home27 .hi-map{height:min(74vh,620px);width:auto;max-width:46vw;overflow:visible}
+.home27 .hi-mk path{fill:#173a33;fill-opacity:0;stroke:#9fd1b5;stroke-width:.7;stroke-opacity:.55;stroke-dasharray:1;stroke-dashoffset:1}
+.home27 .is-playing .hi-mk path{animation:hi-draw 1.5s cubic-bezier(.45,.1,.25,1) calc(.15s + var(--i)*.045s) forwards,hi-fill .8s ease 1.7s forwards}
+.home27 .is-playing .hi-mk path.lit{animation:hi-draw 1.5s cubic-bezier(.45,.1,.25,1) calc(.15s + var(--i)*.045s) forwards,hi-fill .8s ease 1.7s forwards,hi-lit .7s ease 2.25s forwards}
+.home27 .hi-net path{fill:none;stroke:#f2c36b;stroke-width:1.2;stroke-dasharray:.018 .012;opacity:0}
+.home27 .is-playing .hi-net path{animation:hi-net .9s ease 2.8s forwards}
+.home27 .hi-pt{opacity:0;transform-box:fill-box;transform-origin:center}
+.home27 .hi-pt circle{fill:var(--c);stroke:#f3efe6;stroke-width:1.5}
+.home27 .hi-pt circle.r{fill:none;stroke:var(--c);stroke-width:1.5}
+.home27 .hi-pt text{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.14em;fill:#f3efe6;paint-order:stroke;stroke:#0d201e;stroke-width:4px}
+.home27 .is-playing .hi-pt{animation:hi-pop .6s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+.home27 .is-playing .hi-pt circle.r{transform-box:fill-box;transform-origin:center;animation:hi-ring 1.6s ease-out var(--d) infinite}
+.home27 .hi-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.home27 .hi-year{font:700 clamp(64px,11vw,168px)/.9 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:#f3efe6;letter-spacing:-.02em;transition:color .5s ease,text-shadow .5s ease}
+.home27 .hi-year.is-future{color:#f2c36b;text-shadow:0 0 48px rgba(242,195,107,.35)}
+.home27 .hi-caps{position:relative;height:2.6em;font:400 clamp(18px,2.1vw,28px)/1.3 Fraunces,Georgia,serif;color:#cfe0d7}
+.home27 .hi-cap{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
+.home27 .hi-cap em{color:#9fd1b5}
+.home27 .is-playing .hi-cap1{animation:hi-cap 1.9s ease .45s both}
+.home27 .is-playing .hi-cap2{animation:hi-cap2 1.5s ease 2.45s both}
+html.hi-on .home27 .hero-inner{animation:hi-hero 1.1s cubic-bezier(.2,.7,.2,1) 4.9s both}
+@keyframes hi-stage{0%{opacity:0}8%,82%{opacity:1;transform:none}100%{opacity:0;transform:scale(.94)}}
+@keyframes hi-draw{to{stroke-dashoffset:0}}
+@keyframes hi-fill{to{fill-opacity:.8}}
+@keyframes hi-lit{to{fill:var(--c);fill-opacity:.9;stroke:#f3efe6;stroke-opacity:.8}}
+@keyframes hi-net{to{opacity:.85}}
+@keyframes hi-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes hi-ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
+@keyframes hi-cap{0%{opacity:0;transform:translateY(12px)}20%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes hi-cap2{0%{opacity:0;transform:translateY(12px)}30%,100%{opacity:1;transform:none}}
+@keyframes hi-hero{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .home27 .hi-stage{flex-direction:column;gap:10px;padding:56px 20px 110px}
+  .home27 .hi-map{height:min(54vh,480px);max-width:82vw}
+  .home27 .hi-copy{width:100%;align-items:center;text-align:center;gap:10px}
+  .home27 .hi-map{display:block;margin:0 auto}
+  .home27 .hi-year{font-size:clamp(56px,18vw,96px)}
+  .home27 .hi-caps{width:100%;height:1.5em;font-size:19px}
+  .home27 .hi-cap{right:0;text-align:center;white-space:normal}
+}
 @media(prefers-reduced-motion:reduce){
   .home27 .home-intro-backdrop{display:none!important}
+  html.hi-on .home27 .hero-inner{animation:none}
   .home27 .home-edge-brand.is-arriving{z-index:8;animation:none}
 }

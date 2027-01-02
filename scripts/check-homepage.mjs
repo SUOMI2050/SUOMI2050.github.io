@@ -32,7 +32,7 @@ const {runInNewContext}=await import('node:vm');
 const introSource=readFileSync('etusivu-intro.js','utf8');
 assert.match(html,/id="homeIntro" hidden/);
 assert.match(html,/id="homeEdgeBrand" aria-hidden="true" hidden/);
-assert.match(html,/src="etusivu-intro\.js\?v=1"/);
+assert.match(html,/src="etusivu-intro\.js\?v=2"/);
 const introCss=readFileSync('etusivu.css','utf8');
 assert.match(introCss,/@keyframes home-intro-wordmark/);
 assert.match(introCss,/rotate\(-90deg\)/);
