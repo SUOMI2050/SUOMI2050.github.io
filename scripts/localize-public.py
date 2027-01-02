@@ -18,6 +18,9 @@ for slug in ('lahtotilanne','strategia','omistus','rahoitus','tuotanto','logisti
 # The 12 canonical POHJOINEN 2050 concept sections.
 for slug in ('lahtotilanne','strategia','omistus','rahoitus','tuotanto','logistiikka','tutkimus','osaaminen','vienti','elinvoima','vaikutukset','toteutus'):
  PAGES['karkihankkeet/pohjois2050/'+slug+'.html']='north-'+slug
+# Full project summaries and common flagship overview.
+for slug in ('etela-savo','etela-kymenlaakso','oulu-kemi','index'):
+ PAGES['karkihankkeet/'+slug+'.html']='summary-'+slug
 ATTRS={'alt','aria-label','placeholder','title','aria-description'}
 def clean(s):return s.strip()
 class Extract(HTMLParser):

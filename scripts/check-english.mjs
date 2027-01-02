@@ -15,6 +15,12 @@ files.push("karkihankkeet/jarvi2050/asuminen.html","karkihankkeet/jarvi2050/yhte
 for(const f of files){
  const fi=fs.readFileSync(f,'utf8'),en=fs.readFileSync('en/'+f,'utf8');
  assert.match(en,/<html lang="en">/);
+ assert.ok(!en.includes('English editorial briefing of the Finnish preparation material'),f+' must use the full-layout translation');
+ for(const attr of ['data-auth-only','data-public-join','data-role-min']){
+  const count=html=>(html.match(new RegExp('\\b'+attr+'\\b','g'))||[]).length;
+  assert.equal(count(en),count(fi),f+' access visibility marker '+attr);
+ }
+
  assert.equal((fi.match(/class="language-switch"/g)||[]).length,1,f);
  assert.equal((en.match(/class="language-switch"/g)||[]).length,1,f);
  assert.ok(fi.includes('href="/en/'+f.replace(/index\.html$/,'')+'"'),f);
