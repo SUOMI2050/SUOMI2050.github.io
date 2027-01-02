@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "projects": [
     {
       "id": "etela-kymenlaakso",
@@ -48,6 +48,7 @@
         "Paikallinen nettolisäarvonlisä, pysyvät nettolisätyöpaikat ja toteutuneet vientitilaukset",
         "Kuljetusten kokonaiskustannus (€/toimitettu asuinneliö), päästöt ja toimitusvarmuus",
         "Asumismenot, esteettömyys, käyttöaste ja kotitalouksien toimintavara",
+        "Avustuksella kunnostettujen asuntojen käyttöaste ja muuttaneiden pysyvyys verrokkeihin nähden",
         "Toimintakyky, yksinäisyys, kotihoidon ja raskaan hoivan tarve sekä läheisten palkaton työ",
         "Elinkaaripäästöt, luonnon monimuotoisuus ja julkisen sekä yhteiskunnan kokonaiskustannukset",
         "Kanavakäytävän tavaravirrat (t/v), nettokuljetuskustannusero (€/t) ja erillinen hankearviointi"
@@ -67,6 +68,7 @@
           2035
         ]
       },
+      "randomization": "Arvonta, kun hakijoita on enemmän kuin avustuksia (kunnostus- ja esteettömyysavustus).",
       "portfolioRole": "flagship",
       "structuralMetrics": [
         "Vertailukelpoisen toimitusketjun kustannus, aika ja toimitusvarmuus",
@@ -78,6 +80,7 @@
       "id": "oulu-kemi",
       "status": "proposal",
       "metrics": [
+        "Valmistuneiden pysyvyys alueella ja työllistyminen verrokkeihin nähden (opintolainahyvitys)",
         "Toimipaikkatason jalostusarvo",
         "Alueelliset palkat ja hankinnat",
         "Uusi vienti ja omistustulot",
@@ -102,6 +105,7 @@
           2035
         ]
       },
+      "randomization": "Arvonta, kun hakijoita on enemmän kuin paikkoja (opintolainahyvitys).",
       "portfolioRole": "flagship",
       "structuralMetrics": [
         "Prototyypistä maksavaan tilaukseen kulunut aika",

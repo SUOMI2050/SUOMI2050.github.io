@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "preliminary",
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "projects": [
     {
       "id": "etela-kymenlaakso",
@@ -11,7 +11,7 @@
       "actions": [
         {
           "title": "Kotiseutuvähennys",
-          "implementation": "500 × enintään 100 €/kk × 36 kk; tulosidonnainen etu alueella vakituisesti asuville tai sinne muuttaville nuorille aikuisille; ei syntymäpaikkaan tai lapsiin sidottu. Ikä- ja tulorajat sekä toteutustapa määritellään pilotin valmistelussa.",
+          "implementation": "500 × enintään 100 €/kk × 36 kk; tulosidonnainen etu alueella vakituisesti asuville tai sinne muuttaville nuorille aikuisille; ei syntymäpaikkaan tai lapsiin sidottu. Ikä- ja tulorajat sekä toteutustapa määritellään pilotin valmistelussa. Kokeilukehys ja vaihtoehdot, yhdenvertaisuus mukaan lukien, selvitetään kansallisessa työpaketissa TY-03 ennen toteutusta.",
           "cost": 1.8,
           "mechanism": "Nuorten käytettävissä olevat tulot ja pysyvyys"
         },
@@ -80,25 +80,31 @@
         {
           "title": "Puurakentamisen tuotantopilotti",
           "implementation": "Pilotointi olemassa olevassa teollisuustilassa: puuelementit, tilamoduulit, design ja vientikelpoiset rakennusjärjestelmät; metsäluonto ja hiilivaikutus.",
-          "cost": 3,
+          "cost": 2.7,
           "mechanism": "Paikallinen arvonlisä ja elinkaarikustannus"
         },
         {
           "title": "Yhteisökorttelin demonstraatio",
-          "implementation": "Ensisijaisesti olemassa olevan rakennuksen muunto tai perustellusti puukortteli: esteettömät vuokra-asunnot, nuoret, perheet ja ikäihmiset, yhteiset tilat ja vapaaehtoisuus.",
+          "implementation": "Ensisijaisesti olemassa olevan rakennuksen muunto tai perustellusti puukortteli: esteettömät vuokra-asunnot, nuoret, perheet ja ikäihmiset, yhteiset tilat ja vapaaehtoisuus. Nuorille aikuisille ja lapsiperheille porrastettu vuokra korttelin omalla vuokraperiaatteella, ei erillistä tukea.",
           "cost": 3,
           "mechanism": "Asumiskustannus ja toimintakyky"
         },
         {
+          "title": "Kunnostus- ja esteettömyysavustus",
+          "implementation": "Noin 65 × enintään 15 000 €; tyhjän tai esteellisen asunnon kunnostukseen alueelle muuttavalle tai siellä asuvalle nuorelle aikuiselle tai lapsiperheelle. Ensisijaisesti tuotantopilotin puuelementeillä ja tilamoduuleilla. Arvonta, jos hakijoita on enemmän kuin avustuksia. Ehdot määritellään valmistelussa.",
+          "cost": 1,
+          "mechanism": "Asuntokannan käyttöaste ja muuttajien pysyvyys"
+        },
+        {
           "title": "Logistiikka ja vientikonsepti",
-          "implementation": "Selvitä Vuoksen, Kymijoen ja Kokemäenjoen alueiden tavaravirrat; vertaa vesi-, raide- ja maantieketjuja per toimitettu asuinneliö ja testaa vientikysyntää. Ei uusia kanavia pilotin edellytyksenä.",
-          "cost": 1.2,
+          "implementation": "Selvitä, riittäisikö rahtia: Vuoksen, Kymijoen ja Kokemäenjoen alueiden tavaravirrat; vertaa vesi-, raide- ja maantieketjuja per toimitettu asuinneliö ja testaa vientikysyntää. Ei uusia kanavia pilotin edellytyksenä.",
+          "cost": 0.7,
           "mechanism": "Kuljetusten kokonaiskustannus"
         },
         {
           "title": "Palvelujen ja yhteisön kokeilu",
           "implementation": "Arkituen yhteensovitus, kohtaamiset ja palvelut ilman vastuun siirtoa palkattomille läheisille; seurataan kohtuuhintaisuutta ja kotitalouksien toimintavaraa.",
-          "cost": 1,
+          "cost": 0.8,
           "mechanism": "Hoivatarve ja läheisten ajankäyttö"
         },
         {
@@ -112,7 +118,7 @@
       "perCapitaEur": 78,
       "frameRationale": "Kolmen aktiivisen hankkeen vertailuskenaario 10 M€ per hanke; todellinen mitoitus avoin.",
       "whoPays": "Valtio rahoittaa kokeilun, hyvinvointialue palvelukokeilun ja rakentajat oman osuutensa.",
-      "whoBenefits": "Ikääntyvät asukkaat, läheiset ja omaishoitajat sekä puualan yritykset.",
+      "whoBenefits": "Ikääntyvät asukkaat, läheiset ja omaishoitajat, alueelle muuttavat nuoret aikuiset ja lapsiperheet sekä puualan yritykset.",
       "risk": "Tehdas- ja reittivalinnan elinkaarikustannukset, vientikysyntä ja hoivan kuorman siirtyminen läheisille; ei sitoumuksia ennen näyttöä.",
       "calculatorScenarios": {
         "none": 0,
@@ -142,19 +148,25 @@
         {
           "title": "Pk-toimittajat",
           "implementation": "Avoimet kehityshaasteet ja yhteiset rajapinnat; ei paikallisuuspakkoa.",
-          "cost": 2,
+          "cost": 1.8,
           "mechanism": "Toimittajaverkosto"
         },
         {
           "title": "Osaaminen ja työurat",
           "implementation": "Ammatillinen koulutus, nuorten työuran alku, kahden uran palvelut.",
-          "cost": 1.5,
+          "cost": 1,
           "mechanism": "Pysyvät nettotyöpaikat"
+        },
+        {
+          "title": "Opintolainahyvitys",
+          "implementation": "Noin 250 × noin 1 300 €/v × 3 v; alueelle jääville tai sinne muuttaville korkeakouluista ja ammatillisesta koulutuksesta valmistuneille, jotka työllistyvät Oulun–Kemin–Tornion seudulla. Esikuvana Pohjois-Norjan Finnmarkin ja Pohjois-Tromssan erityisalue (tiltakssonen). Arvonta, jos hakijoita on enemmän kuin paikkoja.",
+          "cost": 1,
+          "mechanism": "Valmistuneiden pysyvyys alueella"
         },
         {
           "title": "Rahoituksen toteutettavuus",
           "implementation": "Tehdasrahoitus erikseen; kohdemaiden pilotit ja hankinnat erikseen, elinkaarikulut ja riskit.",
-          "cost": 1,
+          "cost": 0.7,
           "mechanism": "Riskikorjattu nettovaikutus"
         },
         {
@@ -168,7 +180,7 @@
       "perCapitaEur": 57,
       "frameRationale": "Kolmen aktiivisen hankkeen vertailuskenaario 10 M€ per hanke; todellinen mitoitus avoin.",
       "whoPays": "Ehdollinen pilottirahoitus; kaupallinen tehdas ja kohdemaainvestoinnit erikseen.",
-      "whoBenefits": "Paikalliset toimittajat, työntekijät ja kunnat, jos hankinnat ja palkat jäävät alueelle.",
+      "whoBenefits": "Paikalliset toimittajat, työntekijät, alueelle jäävät valmistuneet ja kunnat, jos hankinnat ja palkat jäävät alueelle.",
       "risk": "Jos tuet päätyvät omistajien voitoiksi eivätkä näy paikallisena arvona, alue ei hyödy niistä.",
       "calculatorScenarios": {
         "none": 0,

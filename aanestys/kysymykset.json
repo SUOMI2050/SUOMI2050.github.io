@@ -37,7 +37,7 @@
       "number": 4,
       "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/4",
       "action": "Vesitie Saimaalta Konniveden kautta Suomenlahdelle: Mäntyharjun ja Kymijoen kanavat. Kokeilussa kanavia ei rakennettaisi, vaan selvitettäisiin, riittäisikö rahtia.",
-      "cost": "Mäntyharju 453–537 milj. € (arvio 2025). Kymijoki noin 1 050 milj. € vuoden 2000 arviona, jota ei ole päivitetty. Kokeilun logistiikkaselvitys 1,2 milj. €."
+      "cost": "Mäntyharju 453–537 milj. € (arvio 2025). Kymijoki noin 1 050 milj. € vuoden 2000 arviona, jota ei ole päivitetty. Kokeilun logistiikkaselvitys 0,7 milj. €."
     },
     {
       "id": "etela-savo-2",
@@ -46,7 +46,7 @@
       "number": 5,
       "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/5",
       "action": "Puuelementtien ja tilamoduulien tuotantokokeilu olemassa olevassa teollisuustilassa sekä tyhjien tehdas- ja asuinrakennusten kartoitus.",
-      "cost": "3,0 milj. € tuotantokokeiluun ja 0,8 milj. € kartoitukseen."
+      "cost": "2,7 milj. € tuotantokokeiluun ja 0,8 milj. € kartoitukseen."
     },
     {
       "id": "etela-savo-3",
@@ -73,7 +73,7 @@
       "number": 8,
       "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/8",
       "action": "Vedenpuhdistus-, mittaus- ja kierrätyslaitteiden prototyypit testattaisiin oikealla asiakkaalla. Kehitysyhteistyön rahoitusmallit selvitettäisiin.",
-      "cost": "3,5 milj. € laitekokeiluihin ja 1,0 milj. € rahoitusselvitykseen. Kohdemaiden hankkeet rahoitettaisiin erikseen."
+      "cost": "3,5 milj. € laitekokeiluihin ja 0,7 milj. € rahoitusselvitykseen. Kohdemaiden hankkeet rahoitettaisiin erikseen."
     },
     {
       "id": "oulu-kemi-3",
@@ -82,7 +82,7 @@
       "number": 9,
       "url": "https://github.com/SUOMI2050/SUOMI2050.github.io/issues/9",
       "action": "Suuryritykset julkaisisivat avoimia kehityshaasteita, joihin pohjoissuomalaiset pk-yritykset voisivat tarjota ratkaisuja. Paikallisuutta ei vaadittaisi.",
-      "cost": "2,0 milj. €."
+      "cost": "1,8 milj. €."
     }
   ],
   "legacyMethod": "github-issue-reactions"

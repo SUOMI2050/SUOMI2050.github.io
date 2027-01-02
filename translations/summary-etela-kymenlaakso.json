@@ -20,7 +20,6 @@
   "Hankkeen tiivistelmä ·": "Project summary ·",
   "KAAKKO 2050 – ensisijainen konsepti (12 osiota) →": "KAAKKO 2050 – primary concept (12 sections) →",
   "Voiko aluepolitiikka olla perhepolitiikkaa?": "Can regional policy also be family policy?",
-  "Kotkan–Haminan seudulle haettaisiin uutta työtä energia- ja datakeskusteknologiasta: jäähdytys- ja lämmöntalteenottolaitteista, energianhallinnasta sekä Lappeenrannassa tehtävästä pienreaktoriturvallisuuden tutkimuksesta.": "The Kotka–Hamina region would seek new jobs in energy and data centre technology: cooling and heat recovery equipment, energy management and small modular reactor safety research in Lappeenranta.",
   "Kolmivuotinen kokeilu 2028–2030 maksaisi valtiolle noin 10 milj. €. Suurin osa menisi yrityskokeiluihin, nuorten aikuisten kotiseutuvähennykseen ja rekrytointeihin.": "An illustrative three-year trial in 2028–2030 would cost the state about €10 million. Most would go to business trials, a proposed home-region deduction for young adults and recruitment.",
   "Tavoitteena on, että nuoret ja perheet voivat jäädä seudulle tai muuttaa sinne, koska työtä löytyy molemmille puolisoille. Jatkosta päätettäisiin vuonna 2031 tulosten perusteella.": "The aim is for young people and families to stay in or move to the region because both partners can find work. Continuation would be decided in 2031 based on results.",
   "Ota kantaa · 3 kysymystä": "Share your view · 3 questions",
@@ -56,7 +55,6 @@
   "Tuotannollinen ydin:": "Production core:",
   "Teolliset energiajärjestelmät.": "Industrial energy systems.",
   "Ensimmäinen arvioitava vientituote:": "First export product for assessment:",
-  "Modulaarinen hukkalämmön talteenotto- ja hyödyntämisjärjestelmä. Teollisuuden ja datakeskusten hukkalämpö. Pienreaktorien laitevalmistus jää erilliseksi tutkimuskysymykseksi.": "Modular waste heat recovery and utilisation system. Waste heat from industry and data centres. Small modular reactor equipment manufacturing remains a separate research question.",
   "Alla oleva laajempi aiempi ehdotusaineisto toimii vaihtoehtojen taustana.": "The broader earlier proposal material below provides background for assessing alternatives.",
   "Valmistelun eteneminen →": "Preparation progress →",
   "Hanke yhdellä silmäyksellä": "Project at a glance",
@@ -75,7 +73,7 @@
   "Rahoituskehyksen jakautuminen": "Allocation of the funding framework",
   "Yritystoiminnan ohjelma": "Business development programme",
   "3 M€": "€3m",
-  "Kotiseutuvähennys": "Local residence deduction",
+  "Kotiseutuvähennys": "Home-region deduction",
   "1,8 M€": "€1.8m",
   "Rekrytointikannustin": "Recruitment incentive",
   "Muut kokeilutoimet": "Other pilot measures",
@@ -125,7 +123,6 @@
   "Kymenlaakson väkiluku on pienentynyt 16 % vuodesta 1990, kun koko Suomen väkiluku on kasvanut 13 %. Alle 15-vuotiaita on 44 % vähemmän, koko maassa 16 % vähemmän.": "Kymenlaakso's population has declined by 16% since 1990, while Finland's population has grown by 13%. The number of under-15s has fallen by 44%, compared with 16% nationally.",
   "2": "2",
   "Mitä kokeillaan?": "What will be tested?",
-  "Kokeillaan, synnyttääkö kysyntälähtöinen teknologia- ja yritysohjelma monipuolisia työpaikkoja ja vahvistavatko kahden uran palvelu, vuorohoito, asumisen tuki ja kotiseutuvähennys nuorten aikuisten mahdollisuuksia jäädä alueelle.": "Test whether a demand-led technology and business programme creates diverse jobs and whether dual-career support, shift-compatible childcare, housing support and a proposed home-region deduction improve young adults' opportunity to stay.",
   "3": "3",
   "Mistä tiedämme, toimiiko?": "How will we know whether it works?",
   "Kun hakijoita on enemmän kuin paikkoja, osa tuista jaetaan arvalla. Näin tuen saaneita voi verrata samanlaisiin hakijoihin. Väliarviossa 2031 päätetään, jatketaanko, muutetaanko vai lopetetaanko.": "When applicants outnumber places, some support would be allocated by lottery. Recipients can then be compared with similar applicants. The 2031 interim evaluation determines whether to continue, modify or stop.",
@@ -173,5 +170,8 @@
   "Työpaketit ja avoimet kysymykset": "Work packages and open questions",
   "Alkuperäinen TTT-aineisto": "Original TTT material",
   "Yhteinen kehys": "Shared framework",
-  "Tutkimustausta": "Research background"
+  "Tutkimustausta": "Research background",
+  "Kotkan–Haminan seudulle haettaisiin uutta työtä energia- ja datakeskusteknologiasta: jäähdytys- ja lämmöntalteenottolaitteista sekä energianhallinnasta.": "The Kotka–Hamina region would seek new jobs in energy and data centre technology: cooling and heat recovery equipment and energy management.",
+  "Modulaarinen hukkalämmön talteenotto- ja hyödyntämisjärjestelmä. Teollisuuden ja datakeskusten hukkalämpö. Lappeenrannassa tehtävä pienreaktoriturvallisuuden tutkimus on tutkimusyhteistyötä, ja pienreaktorien laitevalmistus jää erilliseksi tutkimuskysymykseksi.": "Modular waste heat recovery and utilisation system. Waste heat from industry and data centres. Small modular reactor safety research in Lappeenranta is research cooperation, and small modular reactor equipment manufacturing remains a separate research question.",
+  "Kokeillaan, synnyttääkö kysyntälähtöinen teknologia- ja yritysohjelma monipuolisia työpaikkoja ja vahvistavatko kahden uran palvelu, vuorohoito, asumisen tuki ja kotiseutuvähennys nuorten aikuisten mahdollisuuksia jäädä alueelle. Kotiseutuvähennyksen toteutustapa ja yhdenvertaisuus selvitetään kansallisessa työpaketissa TY-03 ennen kokeilua.": "Test whether a demand-led technology and business programme creates diverse jobs and whether dual-career support, shift-compatible childcare, housing support and a proposed home-region deduction improve young adults' opportunity to stay. The design and equal-treatment implications of the home-region deduction would be assessed in the national work package TY-03 before the trial."
 }
