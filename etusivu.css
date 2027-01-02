@@ -512,12 +512,13 @@ footer{background:#0d201e}
 .home27 .project-home.hero{display:block;position:relative;min-height:0;border:1px solid var(--line);border-top:4px solid var(--aurora);border-radius:22px;background:#15302c;isolation:isolate;overflow:hidden}
 .home27 .project-home.hero::after{display:none}
 .home27 .project-home .glow{z-index:-1}
-.home27 .intro-stage{height:clamp(220px,32vw,350px);position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#294d43,#132d29 74%);border-bottom:1px solid var(--line)}
-.editorial-home.home27 .project-home h1.intro-wordmark{
-  white-space:nowrap;margin:0;color:var(--ink);font-family:Fraunces,Georgia,serif;
-  font-weight:300;font-size:clamp(2.25rem,8vw,6.6rem);line-height:1.04;letter-spacing:-.03em;padding:8px 12px;
-}
-.home27 .intro-wordmark b{font-weight:700;background:linear-gradient(100deg,var(--aurora),var(--aurora2) 55%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Opening panel: the drawn map stays on the left and the logo settles beside it. */
+.home27 .intro-stage{--stage-h:clamp(240px,32vw,350px);--stage-pad:clamp(12px,2vw,24px);height:var(--stage-h);position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,560px);grid-template-rows:100%;align-items:center;justify-content:center;column-gap:clamp(14px,4vw,56px);padding:var(--stage-pad) clamp(14px,3vw,40px);background:radial-gradient(ellipse at 50% 45%,#294d43,#132d29 74%);border-bottom:1px solid var(--line)}
+.editorial-home.home27 .project-home h1.intro-wordmark{grid-area:1/2;margin:0;padding:0;width:100%;line-height:0;font-size:0}
+.home27 .iw-logo{display:block;width:100%;height:auto;overflow:visible}
+/* Fixed optical size keeps the measured widths: Suomi and Finland equally wide, 2050 as tall as both lines. */
+.home27 .iw-logo text{font-family:Fraunces,Georgia,serif;font-optical-sizing:none;font-variation-settings:'opsz' 144;font-weight:300;fill:var(--ink)}
+.home27 .iw-logo .iw-year{font-weight:700;fill:url(#iw-grad)}
 .editorial-home.home27 .project-home .hero-inner{width:auto;padding:clamp(20px,3vw,38px);max-width:1180px;margin:0 auto}
 .home27 .project-home .hero .lede,.editorial-home.home27 .project-home .lede{margin:12px 0 16px}
 .home27 .project-home .hero-grid{align-items:center}
@@ -526,28 +527,31 @@ footer{background:#0d201e}
 .home27 .ppanel .editorial-picture figcaption{bottom:0}
 .home27 .ppanel{align-items:start;grid-template-rows:auto 1fr}
 .home27 .psections{align-self:start}
-.home27 .home-intro-backdrop{position:absolute;inset:0;z-index:3;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#214a40,#0d201e 78%)}
-.home27 .home-intro-backdrop.is-playing{animation:hi-overlay 4.45s ease both}
+/* The intro layer adds only the year, captions, rays and skip button on top of the panel itself. */
+.home27 .home-intro-backdrop{display:contents}
 .home27 .home-intro-rays{position:absolute;left:50%;top:50%;width:min(70%,490px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;animation:hi-rays 1.15s ease both}
 .home27 .home-intro-rays i{position:absolute;inset:11%;border:1px solid #c47a52;border-radius:50%;border-right-color:transparent;border-bottom-color:transparent;transform:rotate(22deg);opacity:.5}
 .home27 .home-intro-rays i:nth-child(2){inset:17%;border-color:#9fd1b5;border-top-color:transparent;border-left-color:transparent}
 .home27 .home-intro-rays i:nth-child(3){inset:23%;border-color:#9a7fc2;border-right-color:transparent;border-top-color:transparent}
-.home27 .home-intro-skip{position:absolute;right:12px;bottom:12px;z-index:2;padding:7px 12px;border:1px solid #7f9b8e;border-radius:999px;background:#0d201e;color:#f3efe6;font:600 .75rem Inter,system-ui,sans-serif;cursor:pointer}
+.home27 .home-intro-skip{position:absolute;right:12px;bottom:12px;z-index:3;padding:7px 12px;border:1px solid #7f9b8e;border-radius:999px;background:#0d201e;color:#f3efe6;font:600 .75rem Inter,system-ui,sans-serif;cursor:pointer}
 .home27 .home-intro-skip:focus-visible{outline:2px solid #f2c36b;outline-offset:3px}
-.home27 .hi-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,48px);padding:16px 20px 36px;opacity:0}
-.home27 .is-playing .hi-stage{animation:hi-stage 3.8s ease both}
-.home27 .hi-map{height:100%;width:auto;max-width:45%;overflow:visible}
-.home27 .hi-mk path{fill:#173a33;fill-opacity:0;stroke:#9fd1b5;stroke-width:.7;stroke-opacity:.55;stroke-dasharray:1;stroke-dashoffset:1}
-.home27 .is-playing .hi-mk path{animation:hi-draw 1.5s cubic-bezier(.45,.1,.25,1) calc(.15s + var(--i)*.045s) forwards,hi-fill .8s ease 1.7s forwards}
-.home27 .is-playing .hi-mk path.lit{animation:hi-draw 1.5s cubic-bezier(.45,.1,.25,1) calc(.15s + var(--i)*.045s) forwards,hi-fill .8s ease 1.7s forwards,hi-lit .7s ease 2.25s forwards}
-.home27 .hi-net path{fill:none;stroke:#f2c36b;stroke-width:1.2;stroke-dasharray:.018 .012;opacity:0}
-.home27 .is-playing .hi-net path{animation:hi-net .9s ease 2.8s forwards}
-.home27 .hi-pt{opacity:0;transform-box:fill-box;transform-origin:center}
+.home27 .hi-map{grid-area:1/1;height:100%;width:auto;aspect-ratio:340/580;overflow:visible}
+.home27 .hi-map:not(.is-built){display:none}
+.home27 .hi-mk path{fill:#173a33;fill-opacity:.8;stroke:#9fd1b5;stroke-width:.7;stroke-opacity:.55;stroke-dasharray:1;stroke-dashoffset:0}
+.home27 .hi-mk path.lit{fill:var(--c);fill-opacity:.9;stroke:#f3efe6;stroke-opacity:.8}
+.home27 .is-playing .hi-mk path{animation:hi-draw 1.5s cubic-bezier(.45,.1,.25,1) calc(.15s + var(--i)*.045s) both,hi-fill .8s ease 1.7s both}
+.home27 .is-playing .hi-mk path.lit{animation:hi-draw 1.5s cubic-bezier(.45,.1,.25,1) calc(.15s + var(--i)*.045s) both,hi-fill .8s ease 1.7s both,hi-lit .7s ease 2.25s both}
+.home27 .hi-net path{fill:none;stroke:#f2c36b;stroke-width:1.2;stroke-dasharray:.018 .012;opacity:.85}
+.home27 .is-playing .hi-net path{animation:hi-net .9s ease 2.8s both}
+.home27 .hi-pt{transform-box:fill-box;transform-origin:center}
 .home27 .hi-pt circle{fill:var(--c);stroke:#f3efe6;stroke-width:1.5}
 .home27 .hi-pt circle.r{fill:none;stroke:var(--c);stroke-width:1.5}
 .home27 .hi-pt text{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.14em;fill:#f3efe6;paint-order:stroke;stroke:#0d201e;stroke-width:4px}
-.home27 .is-playing .hi-pt{animation:hi-pop .6s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
-.home27 .hi-copy{display:flex;flex-direction:column;gap:10px;min-width:0}
+.home27 .is-playing .hi-pt{animation:hi-pop .6s cubic-bezier(.3,1.6,.5,1) var(--d) both}
+/* The finished map holds, the year gives way, and the logo appears in its place. */
+.home27 .intro-stage.is-playing .intro-wordmark{animation:iw-in .8s cubic-bezier(.2,.7,.2,1) 4.05s both}
+.home27 .hi-copy{grid-area:1/2;z-index:2;display:flex;flex-direction:column;gap:10px;min-width:0;justify-self:start}
+.home27 .is-playing .hi-copy{animation:hi-copy 4.9s linear both}
 .home27 .hi-year{font:700 clamp(48px,8vw,112px)/.9 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:#f3efe6;letter-spacing:-.02em}
 .home27 .hi-year.is-future{color:#f2c36b}
 .home27 .hi-caps{position:relative;height:2.6em;width:clamp(140px,30vw,370px);font:400 clamp(14px,1.8vw,24px)/1.3 Fraunces,Georgia,serif;color:#cfe0d7}
@@ -555,22 +559,20 @@ footer{background:#0d201e}
 .home27 .hi-cap em{color:#9fd1b5}
 .home27 .is-playing .hi-cap1{animation:hi-cap 1.9s ease .45s both}
 .home27 .is-playing .hi-cap2{animation:hi-cap2 1.5s ease 2.45s both}
-@keyframes hi-stage{0%{opacity:0}8%,82%{opacity:1;transform:none}100%{opacity:0;transform:scale(.94)}}
-@keyframes hi-draw{to{stroke-dashoffset:0}}
-@keyframes hi-fill{to{fill-opacity:.8}}
-@keyframes hi-lit{to{fill:var(--c);fill-opacity:.9;stroke:#f3efe6;stroke-opacity:.8}}
-@keyframes hi-net{to{opacity:.85}}
+@keyframes hi-copy{0%,78%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes iw-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hi-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hi-fill{from{fill-opacity:0}to{fill-opacity:.8}}
+@keyframes hi-lit{from{fill:#173a33;fill-opacity:.8;stroke:#9fd1b5;stroke-opacity:.55}to{fill:var(--c);fill-opacity:.9;stroke:#f3efe6;stroke-opacity:.8}}
+@keyframes hi-net{from{opacity:0}to{opacity:.85}}
 @keyframes hi-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes hi-cap{0%{opacity:0;transform:translateY(12px)}20%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 @keyframes hi-cap2{0%{opacity:0;transform:translateY(12px)}30%,100%{opacity:1;transform:none}}
 @keyframes hi-rays{from{opacity:0;transform:translate(-50%,-50%) scale(1.13) rotate(-18deg)}38%{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(18deg)}}
-@keyframes hi-overlay{0%,78%{opacity:1}100%{opacity:0;visibility:hidden;pointer-events:none}}
 @media(max-width:980px){.home27 .ppanel{grid-template-rows:auto}}
 @media(max-width:620px){
   .editorial-home.home27 .projects{padding-top:12px}
-  .home27 .intro-stage{height:225px}
-  .home27 .hi-stage{gap:10px;padding:12px 10px 38px}
-  .home27 .hi-map{max-width:42%}
+  .home27 .intro-stage{--stage-h:240px;height:240px;column-gap:12px;padding:12px 12px 14px}
   .home27 .hi-caps{width:125px;font-size:14px}
   .home27 .ppanel{grid-template-rows:auto}
 }
