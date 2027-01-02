@@ -25,14 +25,14 @@ export const questions = [
     "project": "etela-savo",
     "question": "Tulisiko valtion investoida Mäntyharjun ja Kymijoen kanavapariin?",
     "action": "Vesitie Saimaalta Konniveden kautta Suomenlahdelle: Mäntyharjun ja Kymijoen kanavat. Kokeilussa kanavia ei rakennettaisi, vaan selvitettäisiin, riittäisikö rahtia.",
-    "cost": "Mäntyharju 453–537 milj. € (arvio 2025). Kymijoki noin 1 050 milj. € vuoden 2000 arviona, jota ei ole päivitetty. Kokeilun logistiikkaselvitys 1,2 milj. €."
+    "cost": "Mäntyharju 453–537 milj. € (arvio 2025). Kymijoki noin 1 050 milj. € vuoden 2000 arviona, jota ei ole päivitetty. Kokeilun logistiikkaselvitys 0,7 milj. €."
   },
   {
     "id": "etela-savo-2",
     "project": "etela-savo",
     "question": "Tulisiko valtion tukea entisten tehdasalueiden, kuten Savonlinnan, Puhoksen ja Voikkaan, ottamista puurakentamisen tuotantoon?",
     "action": "Puuelementtien ja tilamoduulien tuotantokokeilu olemassa olevassa teollisuustilassa sekä tyhjien tehdas- ja asuinrakennusten kartoitus.",
-    "cost": "3,0 milj. € tuotantokokeiluun ja 0,8 milj. € kartoitukseen."
+    "cost": "2,7 milj. € tuotantokokeiluun ja 0,8 milj. € kartoitukseen."
   },
   {
     "id": "etela-savo-3",
@@ -53,14 +53,14 @@ export const questions = [
     "project": "oulu-kemi",
     "question": "Tulisiko valtion tukea vedenpuhdistus- ja kierrätysteknologian vientiä kehitysyhteistyön rahoituksella?",
     "action": "Vedenpuhdistus-, mittaus- ja kierrätyslaitteiden prototyypit testattaisiin oikealla asiakkaalla. Kehitysyhteistyön rahoitusmallit selvitettäisiin.",
-    "cost": "3,5 milj. € laitekokeiluihin ja 1,0 milj. € rahoitusselvitykseen. Kohdemaiden hankkeet rahoitettaisiin erikseen."
+    "cost": "3,5 milj. € laitekokeiluihin ja 0,7 milj. € rahoitusselvitykseen. Kohdemaiden hankkeet rahoitettaisiin erikseen."
   },
   {
     "id": "oulu-kemi-3",
     "project": "oulu-kemi",
     "question": "Tulisiko valtion tukea pohjoissuomalaisia pk-yrityksiä suuryritysten toimittajiksi?",
     "action": "Suuryritykset julkaisisivat avoimia kehityshaasteita, joihin pohjoissuomalaiset pk-yritykset voisivat tarjota ratkaisuja. Paikallisuutta ei vaadittaisi.",
-    "cost": "2,0 milj. €."
+    "cost": "1,8 milj. €."
   }
 ];
 export const validQuestion = id => questions.some(q=>q.id===id);

@@ -100,6 +100,8 @@ const english = Object.freeze({
   "Pk-toimittajat": "SME suppliers",
   "Osaaminen ja työurat": "Skills and careers",
   "Rahoituksen toteutettavuus": "Financing feasibility",
+  "Kunnostus- ja esteettömyysavustus": "Renovation and accessibility grant",
+  "Opintolainahyvitys": "Student loan compensation",
   "Puollan jatkovalmistelua": "I support further preparation",
   "Palautan täydennettäväksi": "I request further work",
   "En puolla jatkovalmistelua": "I do not support further preparation",

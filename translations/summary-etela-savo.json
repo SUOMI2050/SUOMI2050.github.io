@@ -21,7 +21,6 @@
   "JÄRVI 2050 – ensisijainen konsepti (12 osiota) →": "JÄRVI 2050 – primary concept (12 sections) →",
   "Järvi-Suomen tyhjiä tehdasalueita otettaisiin puurakentamisen tuotantoon: puuelementtejä ja tilamoduuleja kotimaahan ja vientiin.": "Unused industrial sites in Lake Finland would be adapted for timber construction production: timber components and volumetric modules for domestic and export markets.",
   "Etelä-Savoon rakennettaisiin esimerkkikortteli, jossa nuoret, perheet ja ikäihmiset asuvat esteettömästi samassa yhteisössä.": "A demonstration neighbourhood would be built in South Savo where young people, families and older people live in an accessible shared community.",
-  "Kolmivuotinen kokeilu 2028–2030 maksaisi valtiolle noin 10 milj. €. Mäntyharjun ja Kymijoen kanavapari on erillinen ja paljon suurempi kysymys, josta kokeilussa vain kerätään tietoa.": "An illustrative three-year trial in 2028–2030 would cost the state about €10 million. The proposed Mäntyharju and Kymijoki canal pair is a separate, much larger question; the trial would only gather evidence on it.",
   "Ota kantaa · 3 kysymystä": "Share your view · 3 questions",
   "Lue koko konsepti →": "Read the full concept →",
   "Syventävä osa →": "In-depth material →",
@@ -65,7 +64,6 @@
   "Tuotannollinen ydin:": "Production core:",
   "Puurakenteinen yhteisöasuminen ja teollinen modulaarinen rakentaminen.": "Timber-based community housing and industrial modular construction.",
   "Ensimmäinen arvioitava vientituote:": "First export product for assessment:",
-  "Muunneltava puupohjainen asumisjärjestelmä. Kotimainen yhteisökortteli ensin; teollinen tuotantoverkko, Euroopan vienti ja mahdollinen kanavapari jatkossa. Matkailu täydentää kokonaisuutta.": "Adaptable timber-based housing system. Domestic community neighbourhood first; industrial production network, European exports and a potential canal pair later. Tourism complements the whole.",
   "Alla oleva laajempi aiempi ehdotusaineisto toimii vaihtoehtojen taustana.": "The broader earlier proposal material below provides background for assessing alternatives.",
   "Valmistelun eteneminen →": "Preparation progress →",
   "Hanke yhdellä silmäyksellä": "Project at a glance",
@@ -92,7 +90,6 @@
   "Kaikki toimenpiteet ja kustannukset": "All measures and costs",
   "Mitä kehitetään ja investoidaan?": "What will be developed and invested in?",
   "Tehdastilojen ja vesireittien kartoitus, puurakentamisen tuotantopilotti ja Etelä-Savon yhteisökortteli. Varsinaiset tehdas-, asunto- ja väyläinvestoinnit selvitetään erikseen.": "Mapping industrial facilities and waterways, a timber construction production pilot and a community neighbourhood in South Savo. Actual factory, housing and waterway investments are investigated separately.",
-  "Kanavapari ja kuljetusvirtojen laskuri →": "Canal pair and freight-flow calculator →",
   "Erillinen kokonaisinvestointi": "Separate total investment",
   "Arvioidaan pilotissa": "To be assessed during the pilot",
   "Koko ja hinta arvioidaan kokeilun tulosten perusteella, erillään 10 milj. €:n kehyksestä.": "Scale and cost will be assessed on the basis of trial results, separately from the €10 million framework.",
@@ -183,5 +180,12 @@
   "Työpaketit ja avoimet kysymykset": "Work packages and open questions",
   "Alkuperäinen TTT-aineisto": "Original TTT material",
   "Yhteinen kehys": "Shared framework",
-  "Tutkimustausta": "Research background"
+  "Tutkimustausta": "Research background",
+  "Kolmivuotinen kokeilu 2028–2030 maksaisi valtiolle noin 10 milj. €. Alueelle muuttavat tai siellä asuvat nuoret aikuiset ja lapsiperheet voisivat saada avustusta tyhjän tai esteellisen kodin kunnostukseen.": "An illustrative three-year trial in 2028–2030 would cost the state about €10 million. Young adults and families with children moving to or living in the region could receive a grant to renovate an empty or inaccessible home.",
+  "Muunneltava puupohjainen asumisjärjestelmä. Kotimainen yhteisökortteli ensin; teollinen tuotantoverkko ja Euroopan vienti jatkossa. Matkailu täydentää kokonaisuutta. Mäntyharjun ja Kymijoen kanavapari on erillinen pitkän aikavälin avoin kysymys, josta kokeilussa vain kerätään tietoa.": "Adaptable timber-based housing system. Domestic community neighbourhood first; industrial production network and European exports later. Tourism complements the whole. The Mäntyharju and Kymijoki canal pair is a separate, long-term open question; the trial would only gather evidence on it.",
+  "2,7 M€": "€2.7m",
+  "Kunnostus- ja esteettömyysavustus": "Renovation and accessibility grant",
+  "1 M€": "€1m",
+  "3,3 M€": "€3.3m",
+  "Kuljetusvirrat ja logistiikkaselvitys →": "Freight flows and logistics study →"
 }
