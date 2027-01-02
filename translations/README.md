@@ -13,9 +13,9 @@ update the corresponding dictionary, then run
 ## Coverage
 
 Full layout and content: home page, regional overview, three regional
-backgrounds, three concept landing pages, all 12 JÄRVI 2050 and all 12 KAAKKO 2050 concept sections
-(32 of 48 canonical page pairs), plus its two supplementary housing pages.
-The 12 other detailed concept sections, three project summaries and the overall
+backgrounds, three concept landing pages, all 12 JÄRVI 2050 and all 12 KAAKKO 2050 and all 12 POHJOINEN 2050 concept sections
+(44 of 48 canonical page pairs), plus two supplementary JÄRVI 2050 housing pages.
+The three project summaries and the overall
 flagship overview still use clearly marked English editorial briefings.
 Source documents without English counterparts are labelled FI. The signed-in
 workspace, editor, calculator panels and other role-dependent controls are
