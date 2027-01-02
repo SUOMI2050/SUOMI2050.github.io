@@ -13,8 +13,9 @@ update the corresponding dictionary, then run
 ## Coverage
 
 Full layout and content: home page, regional overview, three regional
-backgrounds and three concept landing pages (8 of 48 page pairs).
-The 36 detailed concept sections, three project summaries and the overall
+backgrounds, three concept landing pages, all 12 JÄRVI 2050 concept sections
+(20 of 48 canonical page pairs), plus its two supplementary housing pages.
+The 24 other detailed concept sections, three project summaries and the overall
 flagship overview still use clearly marked English editorial briefings.
 Source documents without English counterparts are labelled FI. The signed-in
 workspace, editor, calculator panels and other role-dependent controls are

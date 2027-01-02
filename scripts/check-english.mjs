@@ -11,6 +11,7 @@ for(const p of projects){
  for(const l of links)files.push(prefix+p.key+'/'+l.file);
 }
 assert.equal(files.length,48);
+files.push("karkihankkeet/jarvi2050/asuminen.html","karkihankkeet/jarvi2050/yhteiso.html");
 for(const f of files){
  const fi=fs.readFileSync(f,'utf8'),en=fs.readFileSync('en/'+f,'utf8');
  assert.match(en,/<html lang="en">/);
@@ -25,4 +26,4 @@ for(const f of files){
   assert.ok(fs.existsSync(dest),f+' -> '+dest);
  }
 }
-console.log('OK: 48 bilingual page pairs, 36 concept sections, language links, English navigation and local assets.');
+console.log('OK: 50 bilingual page pairs, 36 concept sections, language links, English navigation and local assets.');

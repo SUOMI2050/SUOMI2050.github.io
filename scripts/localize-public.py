@@ -9,6 +9,9 @@ from urllib.parse import urlsplit, urlunsplit
 ROOT=Path(__file__).resolve().parents[1]
 TRANSLATIONS=ROOT/'translations'
 PAGES={'index.html':'home','karkihankkeet/alueet/index.html':'regions','karkihankkeet/kaakkois2050/index.html':'kaakko','karkihankkeet/jarvi2050/index.html':'jarvi','karkihankkeet/pohjois2050/index.html':'north','karkihankkeet/alueet/kaakkois-suomi.html':'region-kaakko','karkihankkeet/alueet/jarvi-suomi.html':'region-jarvi','karkihankkeet/alueet/pohjois-suomi.html':'region-north'}
+# The 12 canonical JÄRVI 2050 concept sections (section 10 uses matkailu.html).
+for slug in ('lahtotilanne','strategia','omistus','rahoitus','tuotanto','logistiikka','tutkimus','osaaminen','vienti','matkailu','vaikutukset','toteutus','asuminen','yhteiso'):
+ PAGES['karkihankkeet/jarvi2050/'+slug+'.html']='jarvi-'+slug
 ATTRS={'alt','aria-label','placeholder','title','aria-description'}
 def clean(s):return s.strip()
 class Extract(HTMLParser):
