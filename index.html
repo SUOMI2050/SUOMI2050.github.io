@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d201e'/%3E%3Cpath d='M14 40c10-14 26-14 36 0' stroke='%239fd1b5' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='5' fill='%23f2c36b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="etusivu.css?v=6">
+<link rel="stylesheet" href="etusivu.css?v=7">
 <link rel="stylesheet" href="karkihankkeet/editorial.css?v=1">
 <style>[hidden]{display:none!important}</style>
 <script>document.documentElement.classList.add('js')</script>
@@ -33,27 +33,24 @@
 
 
 
-<section class="regions projects" id="alueet">
+<section class="regions projects" id="alueet" aria-label="Alueet ja kärkihankkeet">
   <div class="wrap">
-    <div class="eyebrow reveal">Kärkihankkeet</div>
-    <h2 data-edit="efplun8j" class="reveal d1">Alueet ja kärkihankkeet</h2>
-    <p data-edit="easqscbc" class="intro reveal d2">Alueellisia kokeiluja, joista voi kasvaa yhteinen tuotanto- ja vientiverkosto.</p>
     <div class="project-switcher" hidden>
-  <div class="project-tablist" role="tablist" aria-label="Valitse aloitus tai kärkihanke">
+  <div class="project-tablist" role="tablist" aria-label="Valitse kärkihanke">
     <div class="ptabs">
 <button role="tab" type="button" id="tab-kaakko" aria-controls="hanke-kaakko" aria-selected="false" style="--rc:#c47a52"><img class="tab-picture" src="karkihankkeet/kaakkois2050/kuvat/hero.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="tab-copy"><small>Kaakkois-Suomi</small><b>KAAKKO 2050</b><span class="tab-product">Lämmöntalteenotto</span></span></button>
 <button role="tab" type="button" id="tab-jarvi" aria-controls="hanke-jarvi" aria-selected="false" style="--rc:#4f9a78"><img class="tab-picture" src="karkihankkeet/jarvi2050/kuvat/hero.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="tab-copy"><small>Järvi-Suomi</small><b>JÄRVI 2050</b><span class="tab-product">Puurakenteinen asuminen</span></span></button>
 <button role="tab" type="button" id="tab-pohjoinen" aria-controls="hanke-pohjoinen" aria-selected="false" style="--rc:#9a7fc2"><img class="tab-picture" src="karkihankkeet/pohjois2050/kuvat/hero.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="tab-copy"><small>Pohjois-Suomi</small><b>POHJOINEN 2050</b><span class="tab-product">Vedenkäsittely</span></span></button>
 </div>
-    <div class="project-actions"><button type="button" class="project-start" role="tab" id="tab-aloitus" aria-controls="hanke-aloitus" aria-selected="true"><span aria-hidden="true">←</span> SUOMI 2050 · Aloitus</button></div>
+
   </div>
   <div class="project-pager" role="group" aria-label="Aluekorttien sivutus" hidden><button type="button" data-page-prev aria-label="Edelliset alueet">←</button><span data-page-count aria-live="polite"></span><button type="button" data-page-next aria-label="Seuraavat alueet">→</button></div>
 </div>
     <div class="ppanels">
-<header class="hero project-home" id="hanke-aloitus" role="tabpanel" aria-labelledby="tab-aloitus">
+<header class="hero project-home" id="hanke-aloitus" aria-labelledby="intro-wordmark">
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="intro-stage">
-    <h1 data-edit="efcqsw2h" class="intro-wordmark"><i aria-hidden="true"></i>SUOMI 2050</h1>
+    <h1 id="intro-wordmark" class="intro-wordmark">Suomi<br><b>2050</b></h1>
 <div class="home-intro-backdrop" id="homeIntro" hidden>
   <div class="home-intro-rays" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hi-stage" aria-hidden="true">
@@ -458,7 +455,7 @@
 
 
 <script src="etusivu.js?v=4"></script>
-<script type="module" src="etusivu-projects.mjs?v=1"></script>
+<script type="module" src="etusivu-projects.mjs?v=2"></script>
 <script defer src="etusivu-intro.js?v=4"></script>
 <script type="module" src="etusivu-haku.mjs?v=1"></script>
 <script defer src="karkihankkeet/editorial.js?v=2"></script>

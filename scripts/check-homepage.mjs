@@ -34,10 +34,12 @@ assert.equal(pageFor(6),2);
 assert.deepEqual(Array.from({length:7},(_,i)=>i).filter(i=>isOnPage(i,1)),[3,4,5]);
 assert.match(html,/class="ppanels">\s*<header class="hero project-home" id="hanke-aloitus"/);
 assert.ok(html.indexOf('class="ptabs"')<html.indexOf('id="homeIntro"'));
-assert.match(html,/id="tab-aloitus" aria-controls="hanke-aloitus" aria-selected="true"/);
-assert.match(html,/class="intro-wordmark"><i aria-hidden="true"><\/i>SUOMI 2050/);
+assert.doesNotMatch(html,/id="tab-aloitus"|class="project-actions"/);
+assert.doesNotMatch(html,/<h2[^>]*>Alueet ja kärkihankkeet<\/h2>|Alueellisia kokeiluja, joista voi kasvaa yhteinen tuotanto- ja vientiverkosto\./);
+assert.match(html,/<a class="brand" href="\.\/">/);
+assert.match(html,/class="intro-wordmark">Suomi<br><b>2050<\/b>/);
 assert.match(html,/class="project-pager"[^>]+hidden/);
-assert.match(html,/src="etusivu-projects\.mjs\?v=1"/);
+assert.match(html,/src="etusivu-projects\.mjs\?v=2"/);
 assert.match(html,/src="etusivu-intro\.js\?v=4"/);
 assert.doesNotMatch(html,/id="homeEdgeBrand"/);
 assert.equal((html.match(/class="tab-picture"/g)||[]).length,(html.match(/class="ppanel" id="hanke-/g)||[]).length);
@@ -81,9 +83,9 @@ function switcher(n,hash=''){
   const tabs=panels.map((p,i)=>node('tab-'+i,p.id));
   const prev=node('prev'),next=node('next'),count=node('count'),pager=node('pager'),root=node('root'),container=node('panels');
   pager.querySelector=s=>({'[data-page-prev]':prev,'[data-page-next]':next,'[data-page-count]':count}[s]);
-  root.querySelectorAll=()=>tabs.slice(1);root.querySelector=s=>s==='#tab-aloitus'?tabs[0]:pager;
+  root.querySelectorAll=()=>tabs.slice(1);root.querySelector=()=>pager;
   const events={},location={hash};
-  const document={querySelector:s=>s==='.project-switcher'?root:container,getElementById:id=>panels.find(p=>p.id===id),dispatchEvent(){}};
+  const document={querySelector:s=>s==='.project-switcher'?root:container,getElementById:id=>id==='hanke-aloitus'?panels[0]:panels.find(p=>p.id===id),dispatchEvent(){}};
   runInNewContext(readFileSync('etusivu-projects.mjs','utf8').replaceAll('export const','const'),{document,location,Event,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>f(),addEventListener:(k,f)=>events[k]=f});
   return {panels,tabs,prev,next,count,pager,location,events};
 }
@@ -96,7 +98,7 @@ function switcher(n,hash=''){
   s.tabs[4].handlers.click();assert.equal(s.panels[4].hidden,false);assert.equal(s.panels[0].hidden,true);
   s.next.handlers.click();assert.deepEqual(visible(),['tab-7']);assert.equal(s.panels[7].hidden,false);assert.equal(s.next.disabled,true);
   s.prev.handlers.click();assert.equal(s.panels[4].hidden,false);
-  s.tabs[0].handlers.click();assert.equal(s.panels[0].hidden,false);
+  s.location.hash='#panel-0';s.events.hashchange();assert.equal(s.panels[0].hidden,false);assert.equal(s.tabs[1].tabIndex,0);
   s.location.hash='#panel-7';s.events.hashchange();assert.equal(s.panels[7].hidden,false);assert.equal(s.panels[7].scrolled,true);
 }
 {const s=switcher(3);assert.equal(s.pager.hidden,true);assert.equal(s.panels.filter(p=>!p.hidden).length,1);}
