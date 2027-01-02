@@ -374,9 +374,9 @@
   "→": "→",
   "Suomi": "Suomi",
   "2050": "2050",
-  "KAAKKO": "KAAKKO",
-  "JÄRVI": "JÄRVI",
-  "POHJOINEN": "POHJOINEN",
+  "KAAKKO": "SOUTHEAST",
+  "JÄRVI": "LAKELAND",
+  "POHJOINEN": "NORTH",
   "1850": "1850",
   "Kymenlaakso": "Kymenlaakso",
   "−16 %": "−16 %",
@@ -420,5 +420,7 @@
   ",": ",",
   "CC BY 4.0": "CC BY 4.0",
   "MIT": "MIT",
-  "README": "README"
+  "README": "README",
+  "Finland": "Finland",
+  "Suomi Finland 2050": "Suomi Finland 2050"
 }
