@@ -3,18 +3,16 @@
   const panel=document.getElementById('hanke-aloitus'),backdrop=document.getElementById('homeIntro');
   if(!panel||!backdrop)return;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const key='suomi2050.home-intro.panel.v1';
   if(motion.matches||location.hash&&location.hash!=='#alueet'||new URLSearchParams(location.search).has('no-intro'))return;
-  try{if(sessionStorage.getItem(key))return;}catch{return;}
-  let observer,timer,ended=false,frame=0;
+  let observer,timer,ended=false,started=false,frame=0;
   function finish(){
     if(ended)return;ended=true;observer?.disconnect();clearTimeout(timer);cancelAnimationFrame(frame);
     backdrop.hidden=true;backdrop.classList.remove('is-playing');
     document.removeEventListener('projectchange',finish);window.removeEventListener('pagehide',finish);motion.removeEventListener?.('change',finish);
   }
   function play(){
-    if(ended||panel.hidden)return;
-    try{sessionStorage.setItem(key,'1')}catch{finish();return}
+    if(ended||started||panel.hidden)return;
+    started=true;
     const layer=backdrop.querySelector('.hi-mk'),lit={MK08:'#c47a52',MK10:'#4f9a78',MK17:'#9a7fc2'};
     if(layer){document.querySelectorAll('#fin path.mk').forEach((src,i)=>{
       const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',src.getAttribute('d'));path.setAttribute('pathLength','1');path.style.setProperty('--i',i);

@@ -40,7 +40,7 @@ assert.match(html,/<a class="brand" href="\.\/">/);
 assert.match(html,/class="intro-wordmark">Suomi<br><b>2050<\/b>/);
 assert.match(html,/class="project-pager"[^>]+hidden/);
 assert.match(html,/src="etusivu-projects\.mjs\?v=2"/);
-assert.match(html,/src="etusivu-intro\.js\?v=4"/);
+assert.match(html,/src="etusivu-intro\.js\?v=5"/);
 assert.doesNotMatch(html,/id="homeEdgeBrand"/);
 assert.equal((html.match(/class="tab-picture"/g)||[]).length,(html.match(/class="ppanel" id="hanke-/g)||[]).length);
 const introCss=readFileSync('etusivu.css','utf8');
@@ -65,17 +65,43 @@ function intro({seen=false,reduced=false,hash='',search='',blocked=false,observe
     setTimeout:fn=>{timer=fn;return 1},clearTimeout:()=>{timer=undefined}});
   return {backdrop,classes,storage,fire:(name,event)=>events.get(name)?.(event),expire:()=>timer?.(),visible:()=>observerCallback?.([{isIntersecting:true}])};
 }
-for(const options of [{seen:true},{reduced:true},{hash:'#hanke-jarvi'},{search:'?no-intro'},{blocked:true}]){
+for(const options of [{reduced:true},{hash:'#hanke-jarvi'},{search:'?no-intro'}]){
   const state=intro(options);assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);
 }
 for(const event of ['backdrop:animationend','skip:click','doc:projectchange','window:pagehide','motion:change','timeout']){
-  const state=intro();assert.equal(state.backdrop.hidden,false);assert.equal(state.storage.size,1);
+  const state=intro();assert.equal(state.backdrop.hidden,false);assert.equal(state.storage.size,0);
   if(event==='timeout')state.expire();else state.fire(event,{target:state.backdrop});
   assert.equal(state.backdrop.hidden,true);assert.equal(state.classes.size,0);
 }
 {const state=intro({hash:'#alueet',observe:true});assert.equal(state.backdrop.hidden,true);state.visible();assert.equal(state.backdrop.hidden,false);state.fire('doc:projectchange');assert.equal(state.backdrop.hidden,true);}
 {const state=intro({observe:true});state.fire('doc:projectchange');state.visible();assert.equal(state.backdrop.hidden,true);}
-console.log('OK: yhteinen aloitusikkuna, kolme korttia sivulla, sivutus, rajattu animaatio, ohitus, istuntokohtaisuus, syvälinkit ja vähennetty liike.');
+for(const options of [{seen:true},{blocked:true},{}]){
+  const state=intro(options);assert.equal(state.backdrop.hidden,false);
+  state.expire();assert.equal(state.backdrop.hidden,true);
+}
+assert.doesNotMatch(introSource,/sessionStorage/);
+console.log('OK: yhteinen aloitusikkuna, sivutus, animaatio jokaisella latauksella, ohitus, syvälinkit ja vähennetty liike.');
+
+// Navigation remains closed on load; all links and the auth/preview host are inside it.
+assert.match(html,/<details id="home-menu" class="home-menu">\s*<summary[^>]*aria-label="Päävalikko"/);
+const menuMarkup=html.match(/<details id="home-menu"[\s\S]*?<\/details>/)?.[0];
+assert.ok(menuMarkup);
+for(const item of ['class="brand"','class="navlinks"','id="auth-nav"','class="nav-find"','data-auth-only'])assert.ok(menuMarkup.includes(item));
+assert.match(html,/src="etusivu-menu\.js\?v=1"/);
+assert.match(introCss,/\.home27 \.home-menu:not\(\[open\]\) \.home-menu-content\{display:none\}/);
+{
+  const events={},inside={},outside={},toggle={focus(){this.focused=true}};
+  const menu={open:false,querySelector:()=>toggle,contains:el=>el===inside,addEventListener:(type,fn)=>events['menu:'+type]=fn};
+  const document={activeElement:outside,getElementById:()=>menu,addEventListener:(type,fn)=>events[type]=fn};
+  runInNewContext(readFileSync('etusivu-menu.js','utf8'),{document});
+  assert.equal(menu.open,false);
+  menu.open=true;events.click({target:inside});assert.equal(menu.open,true);
+  events.click({target:outside});assert.equal(menu.open,false);
+  menu.open=true;events.keydown({key:'Escape',preventDefault(){}});assert.equal(menu.open,false);assert.equal(toggle.focused,true);
+  menu.open=true;events['menu:click']({target:{closest:()=>({})}});assert.equal(menu.open,false);
+  menu.open=true;events['menu:click']({target:{closest:()=>null}});assert.equal(menu.open,true);
+}
+console.log('OK: suljettu kolmen viivan valikko, kirjautumis- ja rooliohjaimet sen sisällä, sulkeminen valinnalla, ulkopuolelta ja Esc-näppäimellä.');
 // Exercise the actual controller with seven simulated regions without adding fictional projects.
 function switcher(n,hash=''){
   const node=(id,controls)=>({id,hidden:false,attrs:{'aria-controls':controls},handlers:{},classList:{add(){},remove(){}},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.handlers[k]=f},focus(){this.focused=true},scrollIntoView(){this.scrolled=true}});
