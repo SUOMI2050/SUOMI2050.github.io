@@ -578,3 +578,6 @@ footer{background:#0d201e}
 }
 @media(prefers-reduced-motion:reduce){.home27 .home-intro-backdrop{display:none!important}}
 
+
+/* Long-term vision stays in the normal homepage reading flow, not in the intro animation. */
+.home27 .home-vision-heading{font-family:var(--serif,Georgia,serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:8px 0 12px;color:#f4f3e9}.home27 .home-vision-copy{font-size:.98rem;line-height:1.58;color:#dbe6e1;margin:0 0 10px}.home27 .home-vision-note{font-size:.82rem;line-height:1.45;color:#a8c0b7;margin:0 0 16px}.vision-long{background:rgba(255,255,255,.085)}
