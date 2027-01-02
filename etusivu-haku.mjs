@@ -10,6 +10,7 @@ export function searchEntries(entries, query='', group='') {
     .sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.e);
 }
 if(typeof document!=='undefined'){
+  const en=document.documentElement.lang==='en';
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const entries=$$('.dir-item').map(a=>{
     const g=a.closest('.dir-group');
@@ -36,7 +37,7 @@ if(typeof document!=='undefined'){
     }
     if(!active&&filtered)detailStates.clear();
     filtered=active;empty.hidden=matches.size!==0;
-    cnt.textContent=matches.size+' aineisto'+(matches.size===1?'':'a');
+    cnt.textContent=en?matches.size+' result'+(matches.size===1?'':'s'):matches.size+' aineisto'+(matches.size===1?'':'a');
   }
   function close(){open=false;res=[];act=-1;hl.hidden=true;all.hidden=true;hi.setAttribute('aria-expanded','false');hi.removeAttribute('aria-activedescendant')}
   function transfer(){
@@ -60,8 +61,8 @@ if(typeof document!=='undefined'){
       for(const [tag,value] of [['small',r.group],['b',r.title],['span',r.desc]]){const el=document.createElement(tag);el.textContent=value;a.append(el)}
       li.append(a);hl.append(li);
     }
-    if(!res.length){const li=document.createElement('li');li.className='none';li.setAttribute('role','option');li.setAttribute('aria-disabled','true');li.textContent='Ei osumia.';hl.append(li)}
-    all.textContent=matches.length?'Näytä kaikki osumat ('+matches.length+')':'Avaa aineistohakemisto';
+    if(!res.length){const li=document.createElement('li');li.className='none';li.setAttribute('role','option');li.setAttribute('aria-disabled','true');li.textContent=en?'No results.':'Ei osumia.';hl.append(li)}
+    all.textContent=matches.length?(en?'Show all results (':'Näytä kaikki osumat (')+matches.length+')':en?'Open material directory':'Avaa aineistohakemisto';
     open=true;hl.hidden=false;all.hidden=false;hi.setAttribute('aria-expanded','true');select(-1);
   }
   if(di&&chips&&cnt&&empty){

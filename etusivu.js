@@ -1,3 +1,4 @@
+const homeEnglish=document.documentElement.lang==="en";const homeText=(fi,en)=>homeEnglish?en:fi;
 
 // Nav
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
@@ -12,7 +13,7 @@ const NS='http://www.w3.org/2000/svg',X0=34,X1=566,Y0=300,YH=250;
 const X=y=>X0+(y-1850)/200*(X1-X0),Y=h=>Y0-h*YH;
 const P=[[1850,.04],[1870,.07],[1900,.13],[1913,.18],[1918,.13],[1938,.25],[1944,.22],[1950,.29],[1975,.55],[1990,.67],[1993,.59],[2008,.79],[2015,.76],[2025,.8]];
 const F=[{h:[.86,.96,1.04],c:'#f2c36b',w:2.6},{h:[.82,.85,.89],c:'#78acc2',w:1.8},{h:[.79,.78,.77],c:'#8a7f86',w:1.8}];
-const E=[[1850,'Tervan ja metsän Suomi'],[1862,'Rautatie ja höyrysahat'],[1917,'Itsenäisyys'],[1945,'Jälleenrakennus ja sotakorvaukset'],[1965,'Suuri muutto kaupunkeihin'],[1991,'Syvä lama'],[1995,'EU ja tietoyhteiskunta'],[2008,'Finanssikriisi ja pitkä pysähdys'],[2025,'Nyt: valintojen aika'],[2050,'Seuraava vaurastumisen vaihe?']];
+const E=[[1850,homeText("Tervan ja metsän Suomi","Finland of tar and forests")],[1862,homeText("Rautatie ja höyrysahat","Railways and steam sawmills")],[1917,homeText("Itsenäisyys","Independence")],[1945,homeText("Jälleenrakennus ja sotakorvaukset","Reconstruction and war reparations")],[1965,homeText("Suuri muutto kaupunkeihin","Large-scale migration to cities")],[1991,homeText("Syvä lama","Deep recession")],[1995,homeText("EU ja tietoyhteiskunta","EU and information society")],[2008,homeText("Finanssikriisi ja pitkä pysähdys","Financial crisis and long stagnation")],[2025,homeText("Nyt: valintojen aika","Now: a time for choices")],[2050,homeText("Seuraava vaurastumisen vaihe?","The next phase of prosperity?")]];
 const pts=P.map(([y,h])=>[X(y),Y(h)]);
 function smooth(p){let d='M'+p[0][0]+','+p[0][1];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=' C'+(b[0]+(c[0]-a[0])/6).toFixed(1)+','+(b[1]+(c[1]-a[1])/6).toFixed(1)+' '+(c[0]-(e[0]-b[0])/6).toFixed(1)+','+(c[1]-(e[1]-b[1])/6).toFixed(1)+' '+c[0].toFixed(1)+','+c[1].toFixed(1)}return d}
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
@@ -23,7 +24,7 @@ const cp=el('clipPath',{id:'arcClip'},defs);const clipR=el('rect',{x:0,y:-40,wid
 [1900,1950,2000,2025].forEach(y=>{el('line',{x1:X(y),x2:X(y),y1:20,y2:Y0,stroke:y===2025?'rgba(242,195,107,.35)':'rgba(243,239,230,.07)','stroke-dasharray':y===2025?'3 4':''});});
 el('line',{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:'rgba(243,239,230,.14)'});
 [1850,1900,1950,2000,2050].forEach(y=>{const t=el('text',{x:X(y),y:Y0+20,'text-anchor':'middle',class:'ax'});t.textContent=y});
-const nowT=el('text',{x:X(2025),y:14,'text-anchor':'middle',class:'ax',fill:'#f2c36b'});nowT.textContent='nyt';nowT.style.fill='#c9a45c';
+const nowT=el('text',{x:X(2025),y:14,'text-anchor':'middle',class:'ax',fill:'#f2c36b'});nowT.textContent=homeText("nyt","now");nowT.style.fill='#c9a45c';
 const g=el('g',{'clip-path':'url(#arcClip)'});
 const dMain=smooth(pts);
 el('path',{d:dMain+' L'+X(2025)+','+Y0+' L'+X0+','+Y0+' Z',fill:'url(#arcArea)'},g);
@@ -57,18 +58,19 @@ document.querySelectorAll('[data-r]').forEach(el=>{const r=el.dataset.r;el.addEv
 // Atlas: Suomi kartalla
 (function(){
 const N={"MK01": "Uusimaa", "MK02": "Varsinais-Suomi", "MK04": "Satakunta", "MK05": "Kanta-Häme", "MK06": "Pirkanmaa", "MK07": "Päijät-Häme", "MK08": "Kymenlaakso", "MK09": "Etelä-Karjala", "MK10": "Etelä-Savo", "MK11": "Pohjois-Savo", "MK12": "Pohjois-Karjala", "MK13": "Keski-Suomi", "MK14": "Etelä-Pohjanmaa", "MK15": "Pohjanmaa", "MK16": "Keski-Pohjanmaa", "MK17": "Pohjois-Pohjanmaa", "MK18": "Kainuu", "MK19": "Lappi", "MK21": "Ahvenanmaa"},V={"MK01": [46.0, 82.6, 18.6, 113.9], "MK02": [17.1, 76.9, 24.4, 130.6], "MK04": [-12.7, 64.8, 29.2, 147], "MK05": [4.1, 58.6, 28, 140.9], "MK06": [27.5, 73.4, 22.6, 128.3], "MK07": [-0.2, 62.3, 29, 156.9], "MK08": [-16.0, 62, 31.1, 161.1], "MK09": [-11.4, 59.6, 29.9, 162.6], "MK10": [-21.6, 51.3, 34.6, 165.4], "MK11": [-6.2, 61.4, 27.8, 148.2], "MK12": [-11.4, 56.8, 29.8, 167.3], "MK13": [7.5, 63.5, 25.4, 151.3], "MK14": [-8.5, 61.7, 27.7, 141], "MK15": [7.4, 74.5, 23.7, 123.5], "MK16": [-1.0, 58.6, 25.3, 141.8], "MK17": [19.1, 70.2, 21.9, 142.8], "MK18": [-25.2, 49.8, 31.8, 160.5], "MK19": [-12.2, 59.3, 28.1, 137.1], "MK21": [25.3, 92.6, 24.8, 109.9], "SSS": [13.1, 46, 23.8, 132.6]};
+if(homeEnglish)Object.assign(N,{"MK02":"Southwest Finland","MK09":"South Karelia","MK10":"South Savo","MK11":"North Savo","MK12":"North Karelia","MK13":"Central Finland","MK14":"South Ostrobothnia","MK15":"Ostrobothnia","MK16":"Central Ostrobothnia","MK17":"North Ostrobothnia","MK19":"Lapland","MK21":"Åland"});
 const fin=document.getElementById('fin'),tip=document.getElementById('tip'),dots=document.querySelector('.dots'),btns=[...dots.querySelectorAll('button')];
 const paths=[...fin.querySelectorAll('.mk')];
-const SRC='Lähde: Tilastokeskus, väestörakenne (taulukko 11ra), maakuntarajat 2025.';
-const fmt=(x,d=1)=>x.toLocaleString('fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SRC=homeText("Lähde: Tilastokeskus, väestörakenne (taulukko 11ra), maakuntarajat 2025.","Source: Statistics Finland, population structure (table 11ra), regional boundaries 2025.");
+const fmt=(x,d=1)=>x.toLocaleString(homeEnglish?'en-GB':'fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),1)+' %';
-const HK={MK08:'Etelä-Kymenlaakso: teollinen lämmöntalteenotto',MK10:'Etelä-Savo: puurakenteinen yhteisöasuminen',MK17:'Oulu: vedenkäsittelyn tutkimus ja tuotekehitys',MK19:'Kemi: modulaarisen vedenkäsittelyn mahdollinen valmistus'};
+const HK={MK08:homeText("Etelä-Kymenlaakso: teollinen lämmöntalteenotto","South Kymenlaakso: industrial heat recovery"),MK10:homeText("Etelä-Savo: puurakenteinen yhteisöasuminen","South Savo: timber-based community housing"),MK17:homeText("Oulu: vedenkäsittelyn tutkimus ja tuotekehitys","Oulu: water treatment research and development"),MK19:homeText("Kemi: modulaarisen vedenkäsittelyn mahdollinen valmistus","Kemi: potential manufacture of modular water treatment systems")};
 const views=[
- {tag:'Väestö',title:'Väestö keskittyy',text:'Väkiluvun muutos 1990–2025. Uusimaa on kasvanut lähes puolella, kun Kainuu on menettänyt neljänneksen asukkaistaan. Samalla monen alueen asunnot, koulut ja tehtaat ovat vajaakäytössä.',i:0,f:sgn,div:true,lo:'#e58a6c',hi:'#9fd1b5',all:true},
- {tag:'Muuttoliike',title:'Moni lähtee synnyinseudultaan',text:'Kuinka suuri osa maakunnassa syntyneistä asuu siellä yhä (2025). Kainuussa ja Etelä-Savossa syntyneistä noin puolet asuu nykyään muualla.',i:1,f:x=>fmt(x)+' %',lo:'#e58a6c',hi:'#9fd1b5',c0:'#3a2a2c',all:false},
- {tag:'Ikärakenne',title:'Ikärakenne vanhenee eri tahtiin',text:'65 vuotta täyttäneiden osuus väestöstä 2025. Etelä-Savossa heitä on joka kolmas asukas, Uudellamaalla vajaa viidesosa.',i:2,f:x=>fmt(x)+' %',c0:'#1d3a35',hi:'#f2c36b',all:true},
- {tag:'Työ',title:'Työllisten harteilla on eri kuorma',text:'Taloudellinen huoltosuhde 2024: ei-työllisten määrä sataa työllistä kohden. Pohjois-Karjalassa ja Etelä-Savossa luku on yli 165, Uudellamaalla 114.',i:3,f:x=>fmt(x,1).replace(',0',''),c0:'#1d3a35',hi:'#f2c36b',all:true},
- {tag:'Kärkihankkeet',title:'Kolme aluetta, joilla on käyttämättömiä vahvuuksia',text:'Ensimmäiset kärkihankkeet kohdistuvat alueisiin, joilla on osaamista, teollisuutta ja infrastruktuuria, joiden käyttöastetta voidaan nostaa.',hk:true}
+ {tag:homeText("Väestö","Population"),title:homeText("Väestö keskittyy","Population is concentrating"),text:homeText("Väkiluvun muutos 1990–2025. Uusimaa on kasvanut lähes puolella, kun Kainuu on menettänyt neljänneksen asukkaistaan. Samalla monen alueen asunnot, koulut ja tehtaat ovat vajaakäytössä.","Population change 1990–2025. Uusimaa has grown by nearly half, while Kainuu has lost a quarter of its residents. Meanwhile, homes, schools and factories in many regions are underused."),i:0,f:sgn,div:true,lo:'#e58a6c',hi:'#9fd1b5',all:true},
+ {tag:homeText("Muuttoliike","Migration"),title:homeText("Moni lähtee synnyinseudultaan","Many leave their region of birth"),text:homeText("Kuinka suuri osa maakunnassa syntyneistä asuu siellä yhä (2025). Kainuussa ja Etelä-Savossa syntyneistä noin puolet asuu nykyään muualla.","Share of people born in the region who still live there (2025). About half of those born in Kainuu and South Savo now live elsewhere."),i:1,f:x=>fmt(x)+' %',lo:'#e58a6c',hi:'#9fd1b5',c0:'#3a2a2c',all:false},
+ {tag:homeText("Ikärakenne","Age structure"),title:homeText("Ikärakenne vanhenee eri tahtiin","Population ageing varies by region"),text:homeText("65 vuotta täyttäneiden osuus väestöstä 2025. Etelä-Savossa heitä on joka kolmas asukas, Uudellamaalla vajaa viidesosa.","Share of residents aged 65 or over in 2025. In South Savo it is one in three, compared with just under one in five in Uusimaa."),i:2,f:x=>fmt(x)+' %',c0:'#1d3a35',hi:'#f2c36b',all:true},
+ {tag:homeText("Työ","Employment"),title:homeText("Työllisten harteilla on eri kuorma","Different burdens on the employed"),text:homeText("Taloudellinen huoltosuhde 2024: ei-työllisten määrä sataa työllistä kohden. Pohjois-Karjalassa ja Etelä-Savossa luku on yli 165, Uudellamaalla 114.","Economic dependency ratio 2024: number of people not in employment per 100 employed people. It exceeds 165 in North Karelia and South Savo, compared with 114 in Uusimaa."),i:3,f:x=>fmt(x,1).replace(homeEnglish?'.0':',0',''),c0:'#1d3a35',hi:'#f2c36b',all:true},
+ {tag:homeText("Kärkihankkeet","Flagship projects"),title:homeText("Kolme aluetta, joilla on käyttämättömiä vahvuuksia","Three regions with untapped strengths"),text:homeText("Ensimmäiset kärkihankkeet kohdistuvat alueisiin, joilla on osaamista, teollisuutta ja infrastruktuuria, joiden käyttöastetta voidaan nostaa.","The first flagship projects focus on regions with skills, industry and infrastructure whose utilisation could be increased."),hk:true}
 ];
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 const mix=(a,b,t)=>{a=hex(a);b=hex(b);return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
@@ -87,13 +89,13 @@ function show(n){
   fin.classList.toggle('show-pins',!!v.hk);
   if(v.hk){
     paths.forEach(p=>p.style.fill=HK[p.dataset.k]?(p.dataset.k==='MK17'||p.dataset.k==='MK19'?(p.dataset.k==='MK19'?'rgba(242,195,107,.2)':'rgba(242,195,107,.42)'):'rgba(159,209,181,.42)'):'#173430');
-    K.innerHTML='<a class="btn btn-ghost" style="padding:11px 20px;font-size:.9rem" href="#alueet">Katso kärkihankkeet</a><a class="btn btn-ghost" style="padding:11px 20px;font-size:.9rem" href="karkihankkeet/">Tutustu hankkeisiin</a>';
-    L.style.display='none';document.getElementById('vSrc').textContent='Kärkihankkeet ovat avoimia kehittämiskehyksiä, eivät päätettyjä investointeja.';
+    K.innerHTML='<a class="btn btn-ghost" style="padding:11px 20px;font-size:.9rem" href="#alueet">'+homeText("Katso kärkihankkeet","View flagship projects")+'</a><a class="btn btn-ghost" style="padding:11px 20px;font-size:.9rem" href="karkihankkeet/">'+homeText("Tutustu hankkeisiin","Explore the projects")+'</a>';
+    L.style.display='none';document.getElementById('vSrc').textContent=homeText("Kärkihankkeet ovat avoimia kehittämiskehyksiä, eivät päätettyjä investointeja.","Flagship projects are open development frameworks, not approved investments.");
   }else{
     const ks=Object.keys(N),xs=ks.map(k=>V[k][v.i]);const mn=Math.min(...xs),mx=Math.max(...xs);
     paths.forEach(p=>p.style.fill=color(v,V[p.dataset.k][v.i],mn,mx));
     const kmax=ks[xs.indexOf(mx)],kmin=ks[xs.indexOf(mn)];
-    K.innerHTML='<div class="kpi hi" style="--hi:'+v.hi+'"><b>'+v.f(mx)+'</b><span>'+N[kmax]+'</span></div><div class="kpi lo" style="--lo:'+(v.lo||'var(--ink)')+'"><b>'+v.f(mn)+'</b><span>'+N[kmin]+'</span></div>'+(v.all?'<div class="kpi"><b>'+v.f(V.SSS[v.i])+'</b><span>Koko maa</span></div>':'');
+    K.innerHTML='<div class="kpi hi" style="--hi:'+v.hi+'"><b>'+v.f(mx)+'</b><span>'+N[kmax]+'</span></div><div class="kpi lo" style="--lo:'+(v.lo||'var(--ink)')+'"><b>'+v.f(mn)+'</b><span>'+N[kmin]+'</span></div>'+(v.all?'<div class="kpi"><b>'+v.f(V.SSS[v.i])+'</b><span>'+homeText("Koko maa","Whole country")+'</span></div>':'');
     L.style.display='';
     const bar=document.getElementById('vBar');
     bar.style.background=v.div?'linear-gradient(90deg,'+v.lo+',#1e3c36 '+(Math.abs(mn)/(Math.abs(mn)+Math.abs(mx))*100)+'%,'+v.hi+')':'linear-gradient(90deg,'+color(v,mn,mn,mx)+','+color(v,mx,mn,mx)+')';
@@ -109,7 +111,7 @@ const host=document.querySelector('.atlas-grid');
 host.addEventListener('mouseenter',()=>{paused=true;schedule()});host.addEventListener('mouseleave',()=>{paused=false;const ic=btns[cur].querySelector('i');ic.style.animation='none';ic.offsetWidth;ic.style.animation='';schedule()});
 new IntersectionObserver(es=>{const was=visible;visible=es[0].isIntersecting;if(visible&&!was)show(cur);else if(!visible)schedule()},{threshold:.35}).observe(host);
 function tipAt(p,e){const v=views[cur],k=p.dataset.k;const r=fin.getBoundingClientRect();
-  let val=v.hk?(HK[k]||'Ei vielä kärkihanketta'):v.f(V[k][v.i]);
+  let val=v.hk?(HK[k]||homeText("Ei vielä kärkihanketta","No flagship project yet")):v.f(V[k][v.i]);
   tip.innerHTML='<b>'+N[k]+'</b>'+val;tip.hidden=false;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px'}
 paths.forEach(p=>{p.addEventListener('mousemove',e=>tipAt(p,e));p.addEventListener('mouseleave',()=>tip.hidden=true);p.addEventListener('click',e=>{tipAt(p,e)})});
 fin.querySelectorAll('title').forEach(t=>t.remove());
@@ -145,7 +147,7 @@ if(steps.length){
 }
 
 // Aikajana: luvut laskevat näkyviin
-const fmt=n=>n.toLocaleString('fi-FI').replace(/\u00a0/g,'\u2009');
+const fmt=n=>n.toLocaleString(homeEnglish?'en-GB':'fi-FI').replace(/\u00a0/g,'\u2009');
 const counters=$$('[data-count]');
 if(counters.length&&!RM){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now(),D=1400;

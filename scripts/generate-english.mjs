@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {projects,topics,slugs} from './english-content.mjs';
 import {addSiteMenu} from './site-menu-template.mjs';
 const root='https://suomi2050.fi';
@@ -51,3 +52,6 @@ for(const f of routes){
  fs.writeFileSync(f,html);
 }
 console.log('Generated '+routes.size+' English pages and paired Finnish pages.');
+
+// Full-layout reviewed translations take precedence over editorial briefings.
+execFileSync('python3',['scripts/localize-public.py'],{stdio:'inherit'});
